@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use Hydro-Shortfall-OCSC in your research, please cite this software and the accompanying manuscript."
+title: "Hydro-Shortfall-OCSC: Dual-Budget Online Conformal Shortfall Control for Daily Streamflow Post-Processing Across Hydro-Climatic Regimes"
+type: software
+version: 1.0.0
+date-released: "2026-12-22"
+license: MIT
+repository-code: "https://github.com/QuantDiviner/Hydro-Shortfall-OCSC-Replication"
+keywords:
+  - streamflow post-processing
+  - conformal risk control
+  - flood safety margins
+  - CAMELS-US
+  - hydrological uncertainty quantification
+authors:
+  - family-names: Shan
+    given-names: Qingsong
+    orcid: "https://orcid.org/0000-0001-9231-5699"
+    email: shanqingsong@jxufe.edu.cn
+    affiliation: "School of Statistics and Data Science, Key Laboratory of Data Science in Finance and Economics, Jiangxi University of Finance and Economics, Nanchang, China"
+  - family-names: Liu
+    given-names: Qianning
+    orcid: "https://orcid.org/0000-0002-7654-6451"
+    email: liuqianning@jxufe.edu.cn
+    affiliation: "School of Statistics and Data Science, Key Laboratory of Data Science in Finance and Economics, Jiangxi University of Finance and Economics, Nanchang, China"

@@ -1,0 +1,1004 @@
+{
+  "status": "post_hoc_supplementary_inference",
+  "pre_registered_exp002_verdicts_unchanged": true,
+  "sealed_shared_trajectories_sha256": "0191c548e6edd58032e640f195d433bcbf95f79240df956b7fdd3ac327e97ee4",
+  "note": "Post-hoc supplementary raw-scale arithmetic mean Z_H non-inferiority inference (zero modification to exp002 sealed outputs and zero hyperparameter retuning). Split provenance: H6_nominal_vs_capped_exp_k20 is computed directly from SHA-256-verified sealed exp002 shared_trajectories.npz (parity <1e-6 vs main_methods_table.json); the 3 shock_35pct comparisons consume M5 deterministic frozen-src seed042 trajectories with automated <1e-12 parity verified against exp002/results/main_methods_table.json. Reported as a supplementary sensitivity analysis alongside the primary log1p(Z_H) evaluation.",
+  "comparisons": {
+    "H6_nominal_vs_capped_exp_k20": {
+      "source_provenance": "sealed_exp002_shared_trajectories_npz_direct",
+      "source_rationale": "Direct read-only extraction from SHA-256-verified sealed exp002 archive (0191c548e6edd580...); zero method re-execution; float32-vs-float64 parity vs exp002/results/main_methods_table.json verified <1e-6.",
+      "parity_vs_exp002_main_methods_table": {
+        "exp002_table_mean_Z_H_db": 0.2551152341683006,
+        "exp002_table_mean_Z_H_ref": 0.2491186387494311,
+        "abs_diff_db": 5.1008142154529423e-11,
+        "abs_diff_ref": 1.1055917292779327e-10,
+        "max_parity_abs_diff_vs_exp002_table": 1.1055917292779327e-10,
+        "tolerance": 1e-06,
+        "parity_verified": true
+      },
+      "estimand": "D_b = Z_H(db_ocsc_max) - 1.05*Z_H(capped_exp_k20); raw-scale 5% non-inferiority requires one-sided 95% upper bound <= 0.",
+      "n_valid_basins": 622,
+      "mean_Z_H_db": 0.25511523421930876,
+      "mean_Z_H_ref": 0.24911863863887193,
+      "point_mean_D_ni": -0.00645933635150675,
+      "point_rel_change_pct": 2.407124417988493,
+      "huc02_cluster_bootstrap": {
+        "B_boot": 1000,
+        "n_clusters": 18,
+        "D_ni_ci95_two_sided": [
+          -0.009035423294216494,
+          -0.0030626530792004633
+        ],
+        "D_ni_one_sided_95_upper": -0.0038213519998462073,
+        "rel_pct_ci95_two_sided": [
+          1.0168993006078597,
+          3.84854779657087
+        ],
+        "rel_pct_one_sided_95_upper": 3.5113465785387574
+      },
+      "wy_block_bootstrap": {
+        "B_boot": 1000,
+        "n_water_years": 14,
+        "D_ni_ci95_two_sided": [
+          -0.01055937783686228,
+          -0.002755705103585635
+        ],
+        "D_ni_one_sided_95_upper": -0.003369593330696141,
+        "rel_pct_ci95_two_sided": [
+          1.0727378773238705,
+          3.8551473254171387
+        ],
+        "rel_pct_one_sided_95_upper": 3.6437563838350813
+      },
+      "raw_scale_5pct_noninferiority_ci_supported_both_dims": true,
+      "claim_scoping_rule": "Supported on raw arithmetic scale in both HUC-02 and WY dimensions (post-hoc supplementary).",
+      "leave_one_huc_out": [
+        {
+          "excluded_huc_02": "01",
+          "n_basins_excluded": 27,
+          "mean_D_ni_without_huc": -0.006447563106099303,
+          "rel_change_pct_without_huc": 2.46483775103592,
+          "huc_mean_D_ni": -0.006718783796596776
+        },
+        {
+          "excluded_huc_02": "02",
+          "n_basins_excluded": 73,
+          "mean_D_ni_without_huc": -0.005988367390765709,
+          "rel_change_pct_without_huc": 2.6633140416110423,
+          "huc_mean_D_ni": -0.010001281001463342
+        },
+        {
+          "excluded_huc_02": "03",
+          "n_basins_excluded": 89,
+          "mean_D_ni_without_huc": -0.006158118060574485,
+          "rel_change_pct_without_huc": 2.618617273327817,
+          "huc_mean_D_ni": -0.00826326162192132
+        },
+        {
+          "excluded_huc_02": "04",
+          "n_basins_excluded": 30,
+          "mean_D_ni_without_huc": -0.0065602160234900855,
+          "rel_change_pct_without_huc": 2.4338437072827013,
+          "huc_mean_D_ni": -0.0044686441577022566
+        },
+        {
+          "excluded_huc_02": "05",
+          "n_basins_excluded": 42,
+          "mean_D_ni_without_huc": -0.006337103023905857,
+          "rel_change_pct_without_huc": 2.509109920773356,
+          "huc_mean_D_ni": -0.008147320399328603
+        },
+        {
+          "excluded_huc_02": "06",
+          "n_basins_excluded": 14,
+          "mean_D_ni_without_huc": -0.006400312505063212,
+          "rel_change_pct_without_huc": 2.447022120479092,
+          "huc_mean_D_ni": -0.00902265768276897
+        },
+        {
+          "excluded_huc_02": "07",
+          "n_basins_excluded": 33,
+          "mean_D_ni_without_huc": -0.006479108383777549,
+          "rel_change_pct_without_huc": 2.4322995832195327,
+          "huc_mean_D_ni": -0.006106435533097624
+        },
+        {
+          "excluded_huc_02": "08",
+          "n_basins_excluded": 12,
+          "mean_D_ni_without_huc": -0.006407348728763041,
+          "rel_change_pct_without_huc": 2.4341709758736396,
+          "huc_mean_D_ni": -0.009102040507645253
+        },
+        {
+          "excluded_huc_02": "09",
+          "n_basins_excluded": 8,
+          "mean_D_ni_without_huc": -0.006779605100492345,
+          "rel_change_pct_without_huc": 2.293572319791104,
+          "huc_mean_D_ni": 0.018121290133137676
+        },
+        {
+          "excluded_huc_02": "10",
+          "n_basins_excluded": 57,
+          "mean_D_ni_without_huc": -0.0064262278084732324,
+          "rel_change_pct_without_huc": 2.372817024267171,
+          "huc_mean_D_ni": -0.006787517523681086
+        },
+        {
+          "excluded_huc_02": "11",
+          "n_basins_excluded": 26,
+          "mean_D_ni_without_huc": -0.007029595246917287,
+          "rel_change_pct_without_huc": 2.172251857338714,
+          "huc_mean_D_ni": 0.006612752174057887
+        },
+        {
+          "excluded_huc_02": "12",
+          "n_basins_excluded": 34,
+          "mean_D_ni_without_huc": -0.0055782397295802665,
+          "rel_change_pct_without_huc": 2.196826213842318,
+          "huc_mean_D_ni": -0.021697124989529453
+        },
+        {
+          "excluded_huc_02": "13",
+          "n_basins_excluded": 6,
+          "mean_D_ni_without_huc": -0.006441965255161068,
+          "rel_change_pct_without_huc": 2.4231712501469493,
+          "huc_mean_D_ni": -0.008242768909663424
+        },
+        {
+          "excluded_huc_02": "14",
+          "n_basins_excluded": 16,
+          "mean_D_ni_without_huc": -0.006530681393703709,
+          "rel_change_pct_without_huc": 2.4231951161831633,
+          "huc_mean_D_ni": -0.0037571428782968647
+        },
+        {
+          "excluded_huc_02": "15",
+          "n_basins_excluded": 16,
+          "mean_D_ni_without_huc": -0.007254646734889201,
+          "rel_change_pct_without_huc": 1.9047734692764218,
+          "huc_mean_D_ni": 0.023663044419103618
+        },
+        {
+          "excluded_huc_02": "16",
+          "n_basins_excluded": 17,
+          "mean_D_ni_without_huc": -0.006500880545412618,
+          "rel_change_pct_without_huc": 2.430040360594421,
+          "huc_mean_D_ni": -0.004980851803680211
+        },
+        {
+          "excluded_huc_02": "17",
+          "n_basins_excluded": 85,
+          "mean_D_ni_without_huc": -0.006667801058284373,
+          "rel_change_pct_without_huc": 2.547756484647201,
+          "huc_mean_D_ni": -0.005142329909864588
+        },
+        {
+          "excluded_huc_02": "18",
+          "n_basins_excluded": 37,
+          "mean_D_ni_without_huc": -0.0061891545135399585,
+          "rel_change_pct_without_huc": 2.523536385498315,
+          "huc_mean_D_ni": -0.010731130276116817
+        }
+      ],
+      "top10_most_influential_basins": [
+        {
+          "basin_id": "08194200",
+          "huc_02": "12",
+          "Z_H_db": 5.100822622298355,
+          "Z_H_ref": 3.75494947988465,
+          "D_ni": 1.1581256684194723
+        },
+        {
+          "basin_id": "07299670",
+          "huc_02": "11",
+          "Z_H_db": 1.4462794927192288,
+          "Z_H_ref": 1.0237234549745775,
+          "D_ni": 0.3713698649959225
+        },
+        {
+          "basin_id": "09513780",
+          "huc_02": "15",
+          "Z_H_db": 1.5771862698743275,
+          "Z_H_ref": 1.2198381128539175,
+          "D_ni": 0.29635625137771404
+        },
+        {
+          "basin_id": "09512280",
+          "huc_02": "15",
+          "Z_H_db": 2.884534742348659,
+          "Z_H_ref": 2.5015953088557787,
+          "D_ni": 0.2578596680500911
+        },
+        {
+          "basin_id": "06468250",
+          "huc_02": "10",
+          "Z_H_db": 0.4399465882629074,
+          "Z_H_ref": 0.31117230284316916,
+          "D_ni": 0.11321567027757978
+        },
+        {
+          "basin_id": "06360500",
+          "huc_02": "10",
+          "Z_H_db": 0.49378840240983746,
+          "Z_H_ref": 0.3731334468646656,
+          "D_ni": 0.10199828320193854
+        },
+        {
+          "basin_id": "09510200",
+          "huc_02": "15",
+          "Z_H_db": 0.6905118570404598,
+          "Z_H_ref": 0.5672800035283436,
+          "D_ni": 0.09486785333569903
+        },
+        {
+          "basin_id": "06468170",
+          "huc_02": "10",
+          "Z_H_db": 0.40743467365432817,
+          "Z_H_ref": 0.3099392394713013,
+          "D_ni": 0.08199847220946177
+        },
+        {
+          "basin_id": "05056000",
+          "huc_02": "09",
+          "Z_H_db": 0.15666362584721485,
+          "Z_H_ref": 0.07723552262899878,
+          "D_ni": 0.07556632708676612
+        },
+        {
+          "basin_id": "08164300",
+          "huc_02": "12",
+          "Z_H_db": 0.7569701444058117,
+          "Z_H_ref": 0.6492519279165795,
+          "D_ni": 0.07525562009340314
+        }
+      ]
+    },
+    "H6_shock_vs_capped_exp_k20": {
+      "source_provenance": "exp005_m5_seed042_frozen_reproduction_parity_verified",
+      "source_rationale": "exp002 sealed shared_trajectories.npz archived nominal upper-bound trajectories (plus u_gpid_clamped_loose_0020_shk) and did not export shock_35pct arrays for db_ocsc_max / capped_exp_k20 / gpid_unclamped_0.015; consumes M5 deterministic frozen-src seed042 shock trajectories with automated <1e-12 parity verified against exp002/results/main_methods_table.json (zero hyperparameter retuning, zero modification of exp002/results/*).",
+      "parity_vs_exp002_main_methods_table": {
+        "exp002_table_mean_Z_H_db": 0.296407965014413,
+        "exp002_table_mean_Z_H_ref": 0.2844372227730382,
+        "abs_diff_db": 3.3306690738754696e-16,
+        "abs_diff_ref": 0.0,
+        "max_parity_abs_diff_vs_exp002_table": 3.3306690738754696e-16,
+        "tolerance": 1e-12,
+        "parity_verified": true
+      },
+      "estimand": "D_b = Z_H(db_ocsc_max) - 1.05*Z_H(capped_exp_k20); raw-scale 5% non-inferiority requires one-sided 95% upper bound <= 0.",
+      "n_valid_basins": 623,
+      "mean_Z_H_db": 0.2964079650144127,
+      "mean_Z_H_ref": 0.2844372227730382,
+      "point_mean_D_ni": -0.002251118897277405,
+      "point_rel_change_pct": 4.208570919329491,
+      "huc02_cluster_bootstrap": {
+        "B_boot": 1000,
+        "n_clusters": 18,
+        "D_ni_ci95_two_sided": [
+          -0.007245853108059432,
+          0.005049057820462134
+        ],
+        "D_ni_one_sided_95_upper": 0.003689067968928961,
+        "rel_pct_ci95_two_sided": [
+          2.2298809217904174,
+          6.662421794040896
+        ],
+        "rel_pct_one_sided_95_upper": 6.214475160768648
+      },
+      "wy_block_bootstrap": {
+        "B_boot": 1000,
+        "n_water_years": 14,
+        "D_ni_ci95_two_sided": [
+          -0.007783377388303826,
+          0.0030006183652005487
+        ],
+        "D_ni_one_sided_95_upper": 0.0023202399349103405,
+        "rel_pct_ci95_two_sided": [
+          2.260709224262703,
+          6.049712265491207
+        ],
+        "rel_pct_one_sided_95_upper": 5.81170085235499
+      },
+      "raw_scale_5pct_noninferiority_ci_supported_both_dims": false,
+      "claim_scoping_rule": "NOT supported by raw-scale one-sided 95% upper CI in at least one dimension: withdraw any claim of raw-scale CI non-inferiority; report only as point-estimate trade-off + pre-registered log1p auxiliary check.",
+      "leave_one_huc_out": [
+        {
+          "excluded_huc_02": "01",
+          "n_basins_excluded": 27,
+          "mean_D_ni_without_huc": -0.002016324902214113,
+          "rel_change_pct_without_huc": 4.305484101325896,
+          "huc_mean_D_ni": -0.007433978936452267
+        },
+        {
+          "excluded_huc_02": "02",
+          "n_basins_excluded": 73,
+          "mean_D_ni_without_huc": -0.0010891148941803153,
+          "rel_change_pct_without_huc": 4.6277211843759325,
+          "huc_mean_D_ni": -0.01100594357814588
+        },
+        {
+          "excluded_huc_02": "03",
+          "n_basins_excluded": 89,
+          "mean_D_ni_without_huc": -0.0013631877759366668,
+          "rel_change_pct_without_huc": 4.537244093655657,
+          "huc_mean_D_ni": -0.007578705625321828
+        },
+        {
+          "excluded_huc_02": "04",
+          "n_basins_excluded": 30,
+          "mean_D_ni_without_huc": -0.0021839196871901233,
+          "rel_change_pct_without_huc": 4.251373327857211,
+          "huc_mean_D_ni": -0.0035794232833359853
+        },
+        {
+          "excluded_huc_02": "05",
+          "n_basins_excluded": 42,
+          "mean_D_ni_without_huc": -0.0018312985083637889,
+          "rel_change_pct_without_huc": 4.369660546771059,
+          "huc_mean_D_ni": -0.008058634277249085
+        },
+        {
+          "excluded_huc_02": "06",
+          "n_basins_excluded": 14,
+          "mean_D_ni_without_huc": -0.0020662228158403895,
+          "rel_change_pct_without_huc": 4.278160582733426,
+          "huc_mean_D_ni": -0.010294098439787543
+        },
+        {
+          "excluded_huc_02": "07",
+          "n_basins_excluded": 33,
+          "mean_D_ni_without_huc": -0.0023772231327193563,
+          "rel_change_pct_without_huc": 4.173018392847139,
+          "huc_mean_D_ni": 3.471978805976767e-06
+        },
+        {
+          "excluded_huc_02": "08",
+          "n_basins_excluded": 12,
+          "mean_D_ni_without_huc": -0.0021581474209793157,
+          "rel_change_pct_without_huc": 4.242255923367533,
+          "huc_mean_D_ni": -0.006984916565455087
+        },
+        {
+          "excluded_huc_02": "09",
+          "n_basins_excluded": 8,
+          "mean_D_ni_without_huc": -0.0027342731294327264,
+          "rel_change_pct_without_huc": 4.044022080554854,
+          "huc_mean_D_ni": 0.034891362699662996
+        },
+        {
+          "excluded_huc_02": "10",
+          "n_basins_excluded": 58,
+          "mean_D_ni_without_huc": -0.0035681020591028035,
+          "rel_change_pct_without_huc": 3.719207758092269,
+          "huc_mean_D_ni": 0.010578113627401058
+        },
+        {
+          "excluded_huc_02": "11",
+          "n_basins_excluded": 26,
+          "mean_D_ni_without_huc": -0.0029562552940280242,
+          "rel_change_pct_without_huc": 3.9567920924168165,
+          "huc_mean_D_ni": 0.013939897597342602
+        },
+        {
+          "excluded_huc_02": "12",
+          "n_basins_excluded": 34,
+          "mean_D_ni_without_huc": -0.0014049638284541492,
+          "rel_change_pct_without_huc": 4.394453878268156,
+          "huc_mean_D_ni": -0.01690951111895085
+        },
+        {
+          "excluded_huc_02": "13",
+          "n_basins_excluded": 6,
+          "mean_D_ni_without_huc": -0.0022031062392479216,
+          "rel_change_pct_without_huc": 4.22789474167804,
+          "huc_mean_D_ni": -0.007188420564642525
+        },
+        {
+          "excluded_huc_02": "14",
+          "n_basins_excluded": 16,
+          "mean_D_ni_without_huc": -0.002201240882631015,
+          "rel_change_pct_without_huc": 4.239604995996493,
+          "huc_mean_D_ni": -0.004143366077924805
+        },
+        {
+          "excluded_huc_02": "15",
+          "n_basins_excluded": 16,
+          "mean_D_ni_without_huc": -0.004367339884139269,
+          "rel_change_pct_without_huc": 3.3621626937284432,
+          "huc_mean_D_ni": 0.07803301479179461
+        },
+        {
+          "excluded_huc_02": "16",
+          "n_basins_excluded": 17,
+          "mean_D_ni_without_huc": -0.002196836680367865,
+          "rel_change_pct_without_huc": 4.239334781840998,
+          "huc_mean_D_ni": -0.004186120276523333
+        },
+        {
+          "excluded_huc_02": "17",
+          "n_basins_excluded": 85,
+          "mean_D_ni_without_huc": -0.001746002898515741,
+          "rel_change_pct_without_huc": 4.436955369312989,
+          "huc_mean_D_ni": -0.005448206042380638
+        },
+        {
+          "excluded_huc_02": "18",
+          "n_basins_excluded": 37,
+          "mean_D_ni_without_huc": -0.0018213404500426252,
+          "rel_change_pct_without_huc": 4.36045420747353,
+          "huc_mean_D_ni": -0.009057880250779578
+        }
+      ],
+      "top10_most_influential_basins": [
+        {
+          "basin_id": "08194200",
+          "huc_02": "12",
+          "Z_H_db": 5.578608908513752,
+          "Z_H_ref": 4.12839922043521,
+          "D_ni": 1.2437897270567824
+        },
+        {
+          "basin_id": "07299670",
+          "huc_02": "11",
+          "Z_H_db": 1.7922526841421262,
+          "Z_H_ref": 1.1904445022183636,
+          "D_ni": 0.5422859568128444
+        },
+        {
+          "basin_id": "09513780",
+          "huc_02": "15",
+          "Z_H_db": 2.204162203254565,
+          "Z_H_ref": 1.6038689641563082,
+          "D_ni": 0.5200997908904412
+        },
+        {
+          "basin_id": "09512280",
+          "huc_02": "15",
+          "Z_H_db": 4.0057710760936525,
+          "Z_H_ref": 3.334752439964009,
+          "D_ni": 0.5042810141314429
+        },
+        {
+          "basin_id": "09510200",
+          "huc_02": "15",
+          "Z_H_db": 0.9824343800695289,
+          "Z_H_ref": 0.6844232349260029,
+          "D_ni": 0.2637899833972258
+        },
+        {
+          "basin_id": "06360500",
+          "huc_02": "10",
+          "Z_H_db": 0.7034718909142255,
+          "Z_H_ref": 0.4687850617304982,
+          "D_ni": 0.2112475760972023
+        },
+        {
+          "basin_id": "06468250",
+          "huc_02": "10",
+          "Z_H_db": 0.5662190397929241,
+          "Z_H_ref": 0.36055412861125574,
+          "D_ni": 0.18763720475110557
+        },
+        {
+          "basin_id": "09508300",
+          "huc_02": "15",
+          "Z_H_db": 1.289409839515936,
+          "Z_H_ref": 1.053696393277355,
+          "D_ni": 0.18302862657471297
+        },
+        {
+          "basin_id": "06468170",
+          "huc_02": "10",
+          "Z_H_db": 0.5420438889814986,
+          "Z_H_ref": 0.38948380491698037,
+          "D_ni": 0.1330858938186692
+        },
+        {
+          "basin_id": "05057200",
+          "huc_02": "09",
+          "Z_H_db": 0.4651420958252402,
+          "Z_H_ref": 0.32396082811383836,
+          "D_ni": 0.1249832263057099
+        }
+      ]
+    },
+    "H3_4_shock_vs_gpid_clamped_loose_0.020": {
+      "source_provenance": "exp005_m5_seed042_frozen_reproduction_parity_verified",
+      "source_rationale": "exp002 sealed shared_trajectories.npz archived nominal upper-bound trajectories (plus u_gpid_clamped_loose_0020_shk) and did not export shock_35pct arrays for db_ocsc_max / capped_exp_k20 / gpid_unclamped_0.015; consumes M5 deterministic frozen-src seed042 shock trajectories with automated <1e-12 parity verified against exp002/results/main_methods_table.json (zero hyperparameter retuning, zero modification of exp002/results/*).",
+      "parity_vs_exp002_main_methods_table": {
+        "exp002_table_mean_Z_H_db": 0.296407965014413,
+        "exp002_table_mean_Z_H_ref": 0.3447257498720139,
+        "abs_diff_db": 3.3306690738754696e-16,
+        "abs_diff_ref": 1.1102230246251565e-16,
+        "max_parity_abs_diff_vs_exp002_table": 3.3306690738754696e-16,
+        "tolerance": 1e-12,
+        "parity_verified": true
+      },
+      "estimand": "D_b = Z_H(db_ocsc_max) - 1.05*Z_H(gpid_clamped_loose_0.020); raw-scale 5% non-inferiority requires one-sided 95% upper bound <= 0.",
+      "n_valid_basins": 623,
+      "mean_Z_H_db": 0.2964079650144127,
+      "mean_Z_H_ref": 0.34472574987201376,
+      "point_mean_D_ni": -0.06555407235120178,
+      "point_rel_change_pct": -14.016296976811283,
+      "huc02_cluster_bootstrap": {
+        "B_boot": 1000,
+        "n_clusters": 18,
+        "D_ni_ci95_two_sided": [
+          -0.08636794191266525,
+          -0.051985967702812136
+        ],
+        "D_ni_one_sided_95_upper": -0.053475862788938726,
+        "rel_pct_ci95_two_sided": [
+          -17.659869445747585,
+          -11.481878874384858
+        ],
+        "rel_pct_one_sided_95_upper": -11.752134177976842
+      },
+      "wy_block_bootstrap": {
+        "B_boot": 1000,
+        "n_water_years": 14,
+        "D_ni_ci95_two_sided": [
+          -0.07603397388014474,
+          -0.05681133328247207
+        ],
+        "D_ni_one_sided_95_upper": -0.05788197140723568,
+        "rel_pct_ci95_two_sided": [
+          -15.562165528662149,
+          -11.957872896176056
+        ],
+        "rel_pct_one_sided_95_upper": -12.228328146665296
+      },
+      "raw_scale_5pct_noninferiority_ci_supported_both_dims": true,
+      "claim_scoping_rule": "Supported on raw arithmetic scale in both HUC-02 and WY dimensions (post-hoc supplementary).",
+      "leave_one_huc_out": [
+        {
+          "excluded_huc_02": "01",
+          "n_basins_excluded": 27,
+          "mean_D_ni_without_huc": -0.06601185288843181,
+          "rel_change_pct_without_huc": -13.792391647532432,
+          "huc_mean_D_ni": -0.05544899086271706
+        },
+        {
+          "excluded_huc_02": "02",
+          "n_basins_excluded": 73,
+          "mean_D_ni_without_huc": -0.06872036741730526,
+          "rel_change_pct_without_huc": -14.251329521196165,
+          "huc_mean_D_ni": -0.041698424592888014
+        },
+        {
+          "excluded_huc_02": "03",
+          "n_basins_excluded": 89,
+          "mean_D_ni_without_huc": -0.06790365381486656,
+          "rel_change_pct_without_huc": -13.970034953905541,
+          "huc_mean_D_ni": -0.051456583569213274
+        },
+        {
+          "excluded_huc_02": "04",
+          "n_basins_excluded": 30,
+          "mean_D_ni_without_huc": -0.06713659127697105,
+          "rel_change_pct_without_huc": -13.987497103390867,
+          "huc_mean_D_ni": -0.034272948251829485
+        },
+        {
+          "excluded_huc_02": "05",
+          "n_basins_excluded": 42,
+          "mean_D_ni_without_huc": -0.06611820929307603,
+          "rel_change_pct_without_huc": -13.79685785640734,
+          "huc_mean_D_ni": -0.05775017798860808
+        },
+        {
+          "excluded_huc_02": "06",
+          "n_basins_excluded": 14,
+          "mean_D_ni_without_huc": -0.06537898657652515,
+          "rel_change_pct_without_huc": -13.866108666829769,
+          "huc_mean_D_ni": -0.07317030354963584
+        },
+        {
+          "excluded_huc_02": "07",
+          "n_basins_excluded": 33,
+          "mean_D_ni_without_huc": -0.06609669060731564,
+          "rel_change_pct_without_huc": -13.985500007953988,
+          "huc_mean_D_ni": -0.05585271565098446
+        },
+        {
+          "excluded_huc_02": "08",
+          "n_basins_excluded": 12,
+          "mean_D_ni_without_huc": -0.06518795326523472,
+          "rel_change_pct_without_huc": -13.903794871273611,
+          "huc_mean_D_ni": -0.08419563581169247
+        },
+        {
+          "excluded_huc_02": "09",
+          "n_basins_excluded": 8,
+          "mean_D_ni_without_huc": -0.06596820126076938,
+          "rel_change_pct_without_huc": -14.05267075186809,
+          "huc_mean_D_ni": -0.033717912428193664
+        },
+        {
+          "excluded_huc_02": "10",
+          "n_basins_excluded": 58,
+          "mean_D_ni_without_huc": -0.06447486362045114,
+          "rel_change_pct_without_huc": -14.155198697317106,
+          "huc_mean_D_ni": -0.07606705395247976
+        },
+        {
+          "excluded_huc_02": "11",
+          "n_basins_excluded": 26,
+          "mean_D_ni_without_huc": -0.06578763821903531,
+          "rel_change_pct_without_huc": -14.167739947937552,
+          "huc_mean_D_ni": -0.06019104069363985
+        },
+        {
+          "excluded_huc_02": "12",
+          "n_basins_excluded": 34,
+          "mean_D_ni_without_huc": -0.0591665029656047,
+          "rel_change_pct_without_huc": -15.613568474880847,
+          "huc_mean_D_ni": -0.17620931847228088
+        },
+        {
+          "excluded_huc_02": "13",
+          "n_basins_excluded": 6,
+          "mean_D_ni_without_huc": -0.06568969149600769,
+          "rel_change_pct_without_huc": -13.99638750187535,
+          "huc_mean_D_ni": -0.0516079036269966
+        },
+        {
+          "excluded_huc_02": "14",
+          "n_basins_excluded": 16,
+          "mean_D_ni_without_huc": -0.06609890623989237,
+          "rel_change_pct_without_huc": -13.866997333944564,
+          "huc_mean_D_ni": -0.044884436699003355
+        },
+        {
+          "excluded_huc_02": "15",
+          "n_basins_excluded": 16,
+          "mean_D_ni_without_huc": -0.06213999272800725,
+          "rel_change_pct_without_huc": -14.317666475149482,
+          "huc_mean_D_ni": -0.19507571805614482
+        },
+        {
+          "excluded_huc_02": "16",
+          "n_basins_excluded": 17,
+          "mean_D_ni_without_huc": -0.06631288328397227,
+          "rel_change_pct_without_huc": -13.9537094888876,
+          "huc_mean_D_ni": -0.0385046943947956
+        },
+        {
+          "excluded_huc_02": "17",
+          "n_basins_excluded": 85,
+          "mean_D_ni_without_huc": -0.068118940355272,
+          "rel_change_pct_without_huc": -13.247158714298035,
+          "huc_mean_D_ni": -0.049319966631322175
+        },
+        {
+          "excluded_huc_02": "18",
+          "n_basins_excluded": 37,
+          "mean_D_ni_without_huc": -0.06431026328704456,
+          "rel_change_pct_without_huc": -13.678564418060335,
+          "huc_mean_D_ni": -0.08525331861055688
+        }
+      ],
+      "top10_most_influential_basins": [
+        {
+          "basin_id": "06406000",
+          "huc_02": "10",
+          "Z_H_db": 0.5678936265965702,
+          "Z_H_ref": 0.30948788495060203,
+          "D_ni": 0.24293134739843802
+        },
+        {
+          "basin_id": "08198500",
+          "huc_02": "12",
+          "Z_H_db": 1.7025605252792964,
+          "Z_H_ref": 1.3934848289007185,
+          "D_ni": 0.23940145493354192
+        },
+        {
+          "basin_id": "07301500",
+          "huc_02": "11",
+          "Z_H_db": 0.31114489696366343,
+          "Z_H_ref": 0.18339110290276167,
+          "D_ni": 0.11858423891576367
+        },
+        {
+          "basin_id": "10310500",
+          "huc_02": "16",
+          "Z_H_db": 0.13331182618169748,
+          "Z_H_ref": 0.015953229346556984,
+          "D_ni": 0.11656093536781265
+        },
+        {
+          "basin_id": "06409000",
+          "huc_02": "10",
+          "Z_H_db": 0.30975983652310646,
+          "Z_H_ref": 0.18808241271670903,
+          "D_ni": 0.11227330317056197
+        },
+        {
+          "basin_id": "08155200",
+          "huc_02": "12",
+          "Z_H_db": 0.3806970243710556,
+          "Z_H_ref": 0.26971406088132427,
+          "D_ni": 0.09749726044566515
+        },
+        {
+          "basin_id": "11124500",
+          "huc_02": "18",
+          "Z_H_db": 0.37802622072036207,
+          "Z_H_ref": 0.26743791573773246,
+          "D_ni": 0.09721640919574298
+        },
+        {
+          "basin_id": "11224500",
+          "huc_02": "18",
+          "Z_H_db": 0.6353346236723945,
+          "Z_H_ref": 0.5158324333237876,
+          "D_ni": 0.09371056868241745
+        },
+        {
+          "basin_id": "11141280",
+          "huc_02": "18",
+          "Z_H_db": 0.3436011628458631,
+          "Z_H_ref": 0.24238389002012253,
+          "D_ni": 0.08909807832473443
+        },
+        {
+          "basin_id": "11274630",
+          "huc_02": "18",
+          "Z_H_db": 0.4801768486109738,
+          "Z_H_ref": 0.3745710506888364,
+          "D_ni": 0.08687724538769559
+        }
+      ]
+    },
+    "H3_4_shock_vs_gpid_unclamped_0.015": {
+      "source_provenance": "exp005_m5_seed042_frozen_reproduction_parity_verified",
+      "source_rationale": "exp002 sealed shared_trajectories.npz archived nominal upper-bound trajectories (plus u_gpid_clamped_loose_0020_shk) and did not export shock_35pct arrays for db_ocsc_max / capped_exp_k20 / gpid_unclamped_0.015; consumes M5 deterministic frozen-src seed042 shock trajectories with automated <1e-12 parity verified against exp002/results/main_methods_table.json (zero hyperparameter retuning, zero modification of exp002/results/*).",
+      "parity_vs_exp002_main_methods_table": {
+        "exp002_table_mean_Z_H_db": 0.296407965014413,
+        "exp002_table_mean_Z_H_ref": 0.34953172900015705,
+        "abs_diff_db": 3.3306690738754696e-16,
+        "abs_diff_ref": 5.551115123125783e-17,
+        "max_parity_abs_diff_vs_exp002_table": 3.3306690738754696e-16,
+        "tolerance": 1e-12,
+        "parity_verified": true
+      },
+      "estimand": "D_b = Z_H(db_ocsc_max) - 1.05*Z_H(gpid_unclamped_0.015); raw-scale 5% non-inferiority requires one-sided 95% upper bound <= 0.",
+      "n_valid_basins": 623,
+      "mean_Z_H_db": 0.2964079650144127,
+      "mean_Z_H_ref": 0.349531729000157,
+      "point_mean_D_ni": -0.07060035043575216,
+      "point_rel_change_pct": -15.198552685819388,
+      "huc02_cluster_bootstrap": {
+        "B_boot": 1000,
+        "n_clusters": 18,
+        "D_ni_ci95_two_sided": [
+          -0.10592545151243019,
+          -0.04114509441094895
+        ],
+        "D_ni_one_sided_95_upper": -0.0461779944885973,
+        "rel_pct_ci95_two_sided": [
+          -20.723162147458833,
+          -10.420214811830036
+        ],
+        "rel_pct_one_sided_95_upper": -11.243948714567107
+      },
+      "wy_block_bootstrap": {
+        "B_boot": 1000,
+        "n_water_years": 14,
+        "D_ni_ci95_two_sided": [
+          -0.08075202378520757,
+          -0.06121514953323902
+        ],
+        "D_ni_one_sided_95_upper": -0.06272674542456032,
+        "rel_pct_ci95_two_sided": [
+          -16.923222000864264,
+          -12.750116840816531
+        ],
+        "rel_pct_one_sided_95_upper": -13.024878910176547
+      },
+      "raw_scale_5pct_noninferiority_ci_supported_both_dims": true,
+      "claim_scoping_rule": "Supported on raw arithmetic scale in both HUC-02 and WY dimensions (post-hoc supplementary).",
+      "leave_one_huc_out": [
+        {
+          "excluded_huc_02": "01",
+          "n_basins_excluded": 27,
+          "mean_D_ni_without_huc": -0.0733344839212286,
+          "rel_change_pct_without_huc": -15.470599592748469,
+          "huc_mean_D_ni": -0.010246885348938797
+        },
+        {
+          "excluded_huc_02": "02",
+          "n_basins_excluded": 73,
+          "mean_D_ni_without_huc": -0.07773790447341228,
+          "rel_change_pct_without_huc": -16.265871837701184,
+          "huc_mean_D_ni": -0.01682425837118973
+        },
+        {
+          "excluded_huc_02": "03",
+          "n_basins_excluded": 89,
+          "mean_D_ni_without_huc": -0.07137651090604785,
+          "rel_change_pct_without_huc": -14.757675176778061,
+          "huc_mean_D_ni": -0.06594338761397806
+        },
+        {
+          "excluded_huc_02": "04",
+          "n_basins_excluded": 30,
+          "mean_D_ni_without_huc": -0.07317240014419858,
+          "rel_change_pct_without_huc": -15.36347805375977,
+          "huc_mean_D_ni": -0.01975950119879475
+        },
+        {
+          "excluded_huc_02": "05",
+          "n_basins_excluded": 42,
+          "mean_D_ni_without_huc": -0.07510818779367877,
+          "rel_change_pct_without_huc": -15.845245676940955,
+          "huc_mean_D_ni": -0.00824193365110083
+        },
+        {
+          "excluded_huc_02": "06",
+          "n_basins_excluded": 14,
+          "mean_D_ni_without_huc": -0.07138548814130966,
+          "rel_change_pct_without_huc": -15.264858354135047,
+          "huc_mean_D_ni": -0.036446860244001504
+        },
+        {
+          "excluded_huc_02": "07",
+          "n_basins_excluded": 33,
+          "mean_D_ni_without_huc": -0.0721277354349458,
+          "rel_change_pct_without_huc": -15.381580601775614,
+          "huc_mean_D_ni": -0.04329255802592674
+        },
+        {
+          "excluded_huc_02": "08",
+          "n_basins_excluded": 12,
+          "mean_D_ni_without_huc": -0.07101687071895951,
+          "rel_change_pct_without_huc": -15.267839366951375,
+          "huc_mean_D_ni": -0.04939252601577845
+        },
+        {
+          "excluded_huc_02": "09",
+          "n_basins_excluded": 8,
+          "mean_D_ni_without_huc": -0.07108468261208266,
+          "rel_change_pct_without_huc": -15.245466965817013,
+          "huc_mean_D_ni": -0.03336731438034612
+        },
+        {
+          "excluded_huc_02": "10",
+          "n_basins_excluded": 58,
+          "mean_D_ni_without_huc": -0.0645623160619615,
+          "rel_change_pct_without_huc": -14.17643531837821,
+          "huc_mean_D_ni": -0.12941913355974732
+        },
+        {
+          "excluded_huc_02": "11",
+          "n_basins_excluded": 26,
+          "mean_D_ni_without_huc": -0.06963902397239596,
+          "rel_change_pct_without_huc": -15.0753268458946,
+          "huc_mean_D_ni": -0.09267388499820035
+        },
+        {
+          "excluded_huc_02": "12",
+          "n_basins_excluded": 34,
+          "mean_D_ni_without_huc": -0.06303154814893848,
+          "rel_change_pct_without_huc": -16.682084284966216,
+          "huc_mean_D_ni": -0.20171871946320089
+        },
+        {
+          "excluded_huc_02": "13",
+          "n_basins_excluded": 6,
+          "mean_D_ni_without_huc": -0.07072444750478074,
+          "rel_change_pct_without_huc": -15.172635511833155,
+          "huc_mean_D_ni": -0.05783903517064706
+        },
+        {
+          "excluded_huc_02": "14",
+          "n_basins_excluded": 16,
+          "mean_D_ni_without_huc": -0.07052534236849796,
+          "rel_change_pct_without_huc": -14.891111413863879,
+          "huc_mean_D_ni": -0.07344596898720858
+        },
+        {
+          "excluded_huc_02": "15",
+          "n_basins_excluded": 16,
+          "mean_D_ni_without_huc": -0.06622042532918962,
+          "rel_change_pct_without_huc": -15.340432797448333,
+          "huc_mean_D_ni": -0.23676375916596876
+        },
+        {
+          "excluded_huc_02": "16",
+          "n_basins_excluded": 17,
+          "mean_D_ni_without_huc": -0.06994001475994056,
+          "rel_change_pct_without_huc": -14.79497966266614,
+          "huc_mean_D_ni": -0.0941393751146832
+        },
+        {
+          "excluded_huc_02": "17",
+          "n_basins_excluded": 85,
+          "mean_D_ni_without_huc": -0.07767925900512956,
+          "rel_change_pct_without_huc": -15.312676050573016,
+          "huc_mean_D_ni": -0.02579502325545758
+        },
+        {
+          "excluded_huc_02": "18",
+          "n_basins_excluded": 37,
+          "mean_D_ni_without_huc": -0.06312100210116323,
+          "rel_change_pct_without_huc": -13.393658911044826,
+          "huc_mean_D_ni": -0.18905705649167429
+        }
+      ],
+      "top10_most_influential_basins": [
+        {
+          "basin_id": "07196900",
+          "huc_02": "11",
+          "Z_H_db": 0.4806312398172248,
+          "Z_H_ref": 0.3708146676886296,
+          "D_ni": 0.09127583874416367
+        },
+        {
+          "basin_id": "01620500",
+          "huc_02": "02",
+          "Z_H_db": 0.22229395158732593,
+          "Z_H_ref": 0.15129141995019962,
+          "D_ni": 0.06343796063961632
+        },
+        {
+          "basin_id": "01435000",
+          "huc_02": "02",
+          "Z_H_db": 0.2864626751520655,
+          "Z_H_ref": 0.2141401835954611,
+          "D_ni": 0.06161548237683134
+        },
+        {
+          "basin_id": "05556500",
+          "huc_02": "07",
+          "Z_H_db": 0.24945701309602064,
+          "Z_H_ref": 0.17954901887946795,
+          "D_ni": 0.060930543272579296
+        },
+        {
+          "basin_id": "03368000",
+          "huc_02": "05",
+          "Z_H_db": 0.576634404949525,
+          "Z_H_ref": 0.494454641445076,
+          "D_ni": 0.05745703143219516
+        },
+        {
+          "basin_id": "01350140",
+          "huc_02": "02",
+          "Z_H_db": 0.3283342013510028,
+          "Z_H_ref": 0.26098093981613757,
+          "D_ni": 0.054304214544058316
+        },
+        {
+          "basin_id": "01567500",
+          "huc_02": "02",
+          "Z_H_db": 0.3795785323523266,
+          "Z_H_ref": 0.31101901973223195,
+          "D_ni": 0.053008561633483
+        },
+        {
+          "basin_id": "05444000",
+          "huc_02": "07",
+          "Z_H_db": 0.3465073951960289,
+          "Z_H_ref": 0.2887003492688313,
+          "D_ni": 0.04337202846375604
+        },
+        {
+          "basin_id": "01413500",
+          "huc_02": "02",
+          "Z_H_db": 0.1735602254340663,
+          "Z_H_ref": 0.12419704311493358,
+          "D_ni": 0.04315333016338602
+        },
+        {
+          "basin_id": "03340800",
+          "huc_02": "05",
+          "Z_H_db": 0.18956690494608164,
+          "Z_H_ref": 0.1402420602107627,
+          "D_ni": 0.042312741724780806
+        }
+      ]
+    }
+  }
+}

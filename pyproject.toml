@@ -1,0 +1,35 @@
+[project]
+name = "hydro-shortfall-ocsc"
+version = "1.0.0"
+description = "Dual-Budget Online Conformal Shortfall Control (DB-OCSC) for daily streamflow post-processing across hydro-climatic regimes."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Qingsong Shan", email = "shanqingsong@jxufe.edu.cn"},
+    {name = "Qianning Liu", email = "liuqianning@jxufe.edu.cn"},
+]
+
+dependencies = [
+    "numpy>=1.24.0",
+    "scipy>=1.10.0",
+    "matplotlib>=3.6.0",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+upstream = [
+    "pandas>=1.5.0",
+    "xarray>=2023.1.0",
+    "neuralhydrology>=1.10.0",
+]
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.package-dir]
+hydro_shortfall_ocsc = "src/ocsc"
+
+[tool.setuptools]
+packages = ["hydro_shortfall_ocsc"]

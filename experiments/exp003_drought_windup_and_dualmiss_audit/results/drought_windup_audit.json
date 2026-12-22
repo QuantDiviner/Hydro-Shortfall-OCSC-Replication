@@ -1,0 +1,1666 @@
+{
+  "experiment_id": "exp003_drought_windup_and_dualmiss_audit",
+  "n_basins": 623,
+  "meteorological_drought_catalog": {
+    "total_drought_episodes_ge60d_z_lt_m1": 4939,
+    "total_drought_to_flood_transition_events": 2135,
+    "basins_with_transition_events": 591,
+    "basins_with_zero_transition_events_null": 32,
+    "total_nondrought_comparator_hf95_days": 102558,
+    "by_tier": {
+      "dry": {
+        "basins_with_events": 72,
+        "total_events": 267
+      },
+      "semi_arid": {
+        "basins_with_events": 62,
+        "total_events": 234
+      },
+      "humid": {
+        "basins_with_events": 385,
+        "total_events": 1418
+      },
+      "snow": {
+        "basins_with_events": 72,
+        "total_events": 216
+      }
+    }
+  },
+  "wy_window_comparison": {
+    "db_ocsc_max": {
+      "early_wy2001_2007": {
+        "hf95_mean": 0.12628793981058117,
+        "hf95_valid_basins": 621,
+        "hf95_untruncated_mean": 0.25169535444076474,
+        "lam_b_entry_mean": 0.314357167864024,
+        "lam_b_exit_mean": 0.1178975545709286,
+        "lam_g_entry_mean": 0.5924275190073154,
+        "lam_g_exit_mean": 0.48616025761903353,
+        "sum_rb_mean": 0.6644441848663918,
+        "sum_rg_mean": 0.07821681443755743,
+        "lam_b_neg_day_frac_mean": 0.0,
+        "lam_g_neg_day_frac_mean": 0.0,
+        "tier_hf95": {
+          "dry": 0.18403251185270186,
+          "semi_arid": 0.12517519628125998,
+          "humid": 0.11818728578042649,
+          "snow": 0.11073556314142556
+        },
+        "tier_hf95_range": 0.0732969487112763,
+        "by_tier": {
+          "dry": {
+            "hf95_mean": 0.18403251185270186,
+            "hf95_valid_basins": 79,
+            "hf95_untruncated_mean": 0.772159471724123,
+            "lam_b_entry_mean": 0.502858329040464,
+            "lam_b_exit_mean": 0.1949341010171338,
+            "lam_g_entry_mean": 1.1345924926921724,
+            "lam_g_exit_mean": 0.9430829118005931,
+            "sum_rb_mean": 0.9478414603818415,
+            "sum_rg_mean": 0.07138263449702435,
+            "lam_b_neg_day_frac_mean": 0.0,
+            "lam_g_neg_day_frac_mean": 0.0
+          },
+          "semi_arid": {
+            "hf95_mean": 0.12517519628125998,
+            "hf95_valid_basins": 64,
+            "hf95_untruncated_mean": 0.30637922220198477,
+            "lam_b_entry_mean": 0.5787928257065896,
+            "lam_b_exit_mean": 0.22133137427556973,
+            "lam_g_entry_mean": 1.0058530663283398,
+            "lam_g_exit_mean": 0.7619076501685553,
+            "sum_rb_mean": 0.620466266050812,
+            "sum_rg_mean": 0.07125878744553539,
+            "lam_b_neg_day_frac_mean": 0.0,
+            "lam_g_neg_day_frac_mean": 0.0
+          },
+          "humid": {
+            "hf95_mean": 0.11818728578042649,
+            "hf95_valid_basins": 395,
+            "hf95_untruncated_mean": 0.1672331357261196,
+            "lam_b_entry_mean": 0.2624719835487725,
+            "lam_b_exit_mean": 0.08601208027755057,
+            "lam_g_entry_mean": 0.47647155328076096,
+            "lam_g_exit_mean": 0.40077917438451366,
+            "sum_rb_mean": 0.5530209489392655,
+            "sum_rg_mean": 0.048017433006169064,
+            "lam_b_neg_day_frac_mean": 0.0,
+            "lam_g_neg_day_frac_mean": 0.0
+          },
+          "snow": {
+            "hf95_mean": 0.11073556314142556,
+            "hf95_valid_basins": 83,
+            "hf95_untruncated_mean": 0.11610672299716818,
+            "lam_b_entry_mean": 0.17250460341393228,
+            "lam_b_exit_mean": 0.11438719733461811,
+            "lam_g_entry_mean": 0.2979305068547108,
+            "lam_g_exit_mean": 0.23613778806953545,
+            "sum_rb_mean": 0.9559979303241218,
+            "sum_rg_mean": 0.23397298088481633,
+            "lam_b_neg_day_frac_mean": 0.0,
+            "lam_g_neg_day_frac_mean": 0.0
+          }
+        }
+      },
+      "late_wy2008_2014": {
+        "hf95_mean": 0.13471327582579348,
+        "hf95_valid_basins": 622,
+        "hf95_untruncated_mean": 0.25538184733730274,
+        "lam_b_entry_mean": 0.1178975545709286,
+        "lam_b_exit_mean": 0.15920501325570185,
+        "lam_g_entry_mean": 0.48616025761903353,
+        "lam_g_exit_mean": 0.5287631085059994,
+        "sum_rb_mean": 0.7162846556424458,
+        "sum_rg_mean": 0.11029278294667835,
+        "lam_b_neg_day_frac_mean": 0.0,
+        "lam_g_neg_day_frac_mean": 0.0,
+        "tier_hf95": {
+          "dry": 0.2070728723379916,
+          "semi_arid": 0.15631523614703585,
+          "humid": 0.12462534721305778,
+          "snow": 0.09632097004862808
+        },
+        "tier_hf95_range": 0.11075190228936352,
+        "by_tier": {
+          "dry": {
+            "hf95_mean": 0.2070728723379916,
+            "hf95_valid_basins": 80,
+            "hf95_untruncated_mean": 0.7891351428341864,
+            "lam_b_entry_mean": 0.1949341010171338,
+            "lam_b_exit_mean": 0.19137503908132203,
+            "lam_g_entry_mean": 0.9430829118005931,
+            "lam_g_exit_mean": 1.074557413160801,
+            "sum_rb_mean": 1.0851122786133807,
+            "sum_rg_mean": 0.06776370731934094,
+            "lam_b_neg_day_frac_mean": 0.0,
+            "lam_g_neg_day_frac_mean": 0.0
+          },
+          "semi_arid": {
+            "hf95_mean": 0.15631523614703585,
+            "hf95_valid_basins": 64,
+            "hf95_untruncated_mean": 0.2777874374563642,
+            "lam_b_entry_mean": 0.22133137427556973,
+            "lam_b_exit_mean": 0.22645885262620422,
+            "lam_g_entry_mean": 0.7619076501685553,
+            "lam_g_exit_mean": 0.7963352083443449,
+            "sum_rb_mean": 0.8050780543712296,
+            "sum_rg_mean": 0.13052281759829873,
+            "lam_b_neg_day_frac_mean": 0.0,
+            "lam_g_neg_day_frac_mean": 0.0
+          },
+          "humid": {
+            "hf95_mean": 0.12462534721305778,
+            "hf95_valid_basins": 395,
+            "hf95_untruncated_mean": 0.17645223675115762,
+            "lam_b_entry_mean": 0.08601208027755057,
+            "lam_b_exit_mean": 0.14377566006716527,
+            "lam_g_entry_mean": 0.40077917438451366,
+            "lam_g_exit_mean": 0.4353929346811197,
+            "sum_rb_mean": 0.6029362409967214,
+            "sum_rg_mean": 0.08340532159253544,
+            "lam_b_neg_day_frac_mean": 0.0,
+            "lam_g_neg_day_frac_mean": 0.0
+          },
+          "snow": {
+            "hf95_mean": 0.09632097004862808,
+            "hf95_valid_basins": 83,
+            "hf95_untruncated_mean": 0.09927310967654143,
+            "lam_b_entry_mean": 0.11438719733461811,
+            "lam_b_exit_mean": 0.14895793957304748,
+            "lam_g_entry_mean": 0.23613778806953545,
+            "lam_g_exit_mean": 0.237503925360829,
+            "sum_rb_mean": 0.8306803547992586,
+            "sum_rg_mean": 0.2634002652685834,
+            "lam_b_neg_day_frac_mean": 0.0,
+            "lam_g_neg_day_frac_mean": 0.0
+          }
+        }
+      }
+    },
+    "p6_explicit_unproj": {
+      "early_wy2001_2007": {
+        "hf95_mean": 0.12895365125400274,
+        "hf95_valid_basins": 621,
+        "hf95_untruncated_mean": 0.25638216589775514,
+        "lam_b_entry_mean": 0.314357167864024,
+        "lam_b_exit_mean": 0.036547604526638744,
+        "lam_g_entry_mean": 0.5924275190073154,
+        "lam_g_exit_mean": 0.4494084835139942,
+        "sum_rb_mean": 0.0,
+        "sum_rg_mean": 0.0,
+        "lam_b_neg_day_frac_mean": 0.3681640404223093,
+        "lam_g_neg_day_frac_mean": 0.07880365840486113,
+        "tier_hf95": {
+          "dry": 0.18735197062509054,
+          "semi_arid": 0.12679056778851983,
+          "humid": 0.11956769594973768,
+          "snow": 0.11970572904508268
+        },
+        "tier_hf95_range": 0.06778427467535286,
+        "by_tier": {
+          "dry": {
+            "hf95_mean": 0.18735197062509054,
+            "hf95_valid_basins": 79,
+            "hf95_untruncated_mean": 0.7880315078747618,
+            "lam_b_entry_mean": 0.502858329040464,
+            "lam_b_exit_mean": -0.10393934917665319,
+            "lam_g_entry_mean": 1.1345924926921724,
+            "lam_g_exit_mean": 0.898803566256538,
+            "sum_rb_mean": 0.0,
+            "sum_rg_mean": 0.0,
+            "lam_b_neg_day_frac_mean": 0.5042057902973396,
+            "lam_g_neg_day_frac_mean": 0.05848004694835681
+          },
+          "semi_arid": {
+            "hf95_mean": 0.12679056778851983,
+            "hf95_valid_basins": 64,
+            "hf95_untruncated_mean": 0.30868361872756556,
+            "lam_b_entry_mean": 0.5787928257065896,
+            "lam_b_exit_mean": 0.123171741142869,
+            "lam_g_entry_mean": 1.0058530663283398,
+            "lam_g_exit_mean": 0.7264467326315263,
+            "sum_rb_mean": 0.0,
+            "sum_rg_mean": 0.0,
+            "lam_b_neg_day_frac_mean": 0.31941133983387515,
+            "lam_g_neg_day_frac_mean": 0.061905621764776694
+          },
+          "humid": {
+            "hf95_mean": 0.11956769594973768,
+            "hf95_valid_basins": 395,
+            "hf95_untruncated_mean": 0.16896044231429724,
+            "lam_b_entry_mean": 0.2624719835487725,
+            "lam_b_exit_mean": 0.04009005994789444,
+            "lam_g_entry_mean": 0.47647155328076096,
+            "lam_g_exit_mean": 0.37626223838829165,
+            "sum_rb_mean": 0.0,
+            "sum_rg_mean": 0.0,
+            "lam_b_neg_day_frac_mean": 0.32547592163388234,
+            "lam_g_neg_day_frac_mean": 0.05387274420078843
+          },
+          "snow": {
+            "hf95_mean": 0.11970572904508268,
+            "hf95_valid_basins": 83,
+            "hf95_untruncated_mean": 0.1260687902131123,
+            "lam_b_entry_mean": 0.17250460341393228,
+            "lam_b_exit_mean": 0.0872598638617278,
+            "lam_g_entry_mean": 0.2979305068547108,
+            "lam_g_exit_mean": 0.1474045559550714,
+            "sum_rb_mean": 0.0,
+            "sum_rg_mean": 0.0,
+            "lam_b_neg_day_frac_mean": 0.4783735882497123,
+            "lam_g_neg_day_frac_mean": 0.2302732054980485
+          }
+        }
+      },
+      "late_wy2008_2014": {
+        "hf95_mean": 0.1391262177693361,
+        "hf95_valid_basins": 622,
+        "hf95_untruncated_mean": 0.26188217422388854,
+        "lam_b_entry_mean": 0.036547604526638744,
+        "lam_b_exit_mean": 0.03422464276726558,
+        "lam_g_entry_mean": 0.4494084835139942,
+        "lam_g_exit_mean": 0.45521237056642205,
+        "sum_rb_mean": 0.0,
+        "sum_rg_mean": 0.0,
+        "lam_b_neg_day_frac_mean": 0.4197988009473673,
+        "lam_g_neg_day_frac_mean": 0.13639259597435313,
+        "tier_hf95": {
+          "dry": 0.21338610190632665,
+          "semi_arid": 0.16061072032376172,
+          "humid": 0.12746193076688517,
+          "snow": 0.10649482586000439
+        },
+        "tier_hf95_range": 0.10689127604632226,
+        "by_tier": {
+          "dry": {
+            "hf95_mean": 0.21338610190632665,
+            "hf95_valid_basins": 80,
+            "hf95_untruncated_mean": 0.8060753477150706,
+            "lam_b_entry_mean": -0.10393934917665319,
+            "lam_b_exit_mean": -0.39091258583648597,
+            "lam_g_entry_mean": 0.898803566256538,
+            "lam_g_exit_mean": 1.006515337061137,
+            "sum_rb_mean": 0.0,
+            "sum_rg_mean": 0.0,
+            "lam_b_neg_day_frac_mean": 0.5896696891849702,
+            "lam_g_neg_day_frac_mean": 0.11187915526007038
+          },
+          "semi_arid": {
+            "hf95_mean": 0.16061072032376172,
+            "hf95_valid_basins": 64,
+            "hf95_untruncated_mean": 0.2843533256257838,
+            "lam_b_entry_mean": 0.123171741142869,
+            "lam_b_exit_mean": 0.020071538307820446,
+            "lam_g_entry_mean": 0.7264467326315263,
+            "lam_g_exit_mean": 0.7012732560244891,
+            "sum_rb_mean": 0.0,
+            "sum_rg_mean": 0.0,
+            "lam_b_neg_day_frac_mean": 0.440695741592701,
+            "lam_g_neg_day_frac_mean": 0.1482085376492885
+          },
+          "humid": {
+            "hf95_mean": 0.12746193076688517,
+            "hf95_valid_basins": 395,
+            "hf95_untruncated_mean": 0.17997065634702333,
+            "lam_b_entry_mean": 0.04009005994789444,
+            "lam_b_exit_mean": 0.10951250747757628,
+            "lam_g_entry_mean": 0.37626223838829165,
+            "lam_g_exit_mean": 0.3809613555049394,
+            "sum_rb_mean": 0.0,
+            "sum_rg_mean": 0.0,
+            "lam_b_neg_day_frac_mean": 0.37852656380504623,
+            "lam_g_neg_day_frac_mean": 0.11287149765666855
+          },
+          "snow": {
+            "hf95_mean": 0.10649482586000439,
+            "hf95_valid_basins": 83,
+            "hf95_untruncated_mean": 0.1098513548545606,
+            "lam_b_entry_mean": 0.0872598638617278,
+            "lam_b_exit_mean": 0.09678155261776354,
+            "lam_g_entry_mean": 0.1474045559550714,
+            "lam_g_exit_mean": 0.08450099797526667,
+            "sum_rb_mean": 0.0,
+            "sum_rg_mean": 0.0,
+            "lam_b_neg_day_frac_mean": 0.43611881866136715,
+            "lam_g_neg_day_frac_mean": 0.26270431746540324
+          }
+        }
+      }
+    },
+    "p6_eq3_unproj": {
+      "early_wy2001_2007": {
+        "hf95_mean": 0.12934128160619554,
+        "hf95_valid_basins": 621,
+        "hf95_untruncated_mean": 0.2566005489963192,
+        "lam_b_entry_mean": 0.314357167864024,
+        "lam_b_exit_mean": -0.3568861921412054,
+        "lam_g_entry_mean": 0.5924275190073154,
+        "lam_g_exit_mean": 0.46937238996927694,
+        "sum_rb_mean": 0.0,
+        "sum_rg_mean": 0.0,
+        "lam_b_neg_day_frac_mean": 0.5026802512955383,
+        "lam_g_neg_day_frac_mean": 0.06855992383765765,
+        "tier_hf95": {
+          "dry": 0.18668857043782963,
+          "semi_arid": 0.12704244796781686,
+          "humid": 0.1202396167296812,
+          "snow": 0.11984546427342706
+        },
+        "tier_hf95_range": 0.06684310616440257,
+        "by_tier": {
+          "dry": {
+            "hf95_mean": 0.18668857043782963,
+            "hf95_valid_basins": 79,
+            "hf95_untruncated_mean": 0.7859153521731824,
+            "lam_b_entry_mean": 0.502858329040464,
+            "lam_b_exit_mean": -0.6649446801282466,
+            "lam_g_entry_mean": 1.1345924926921724,
+            "lam_g_exit_mean": 0.9068520169239491,
+            "sum_rb_mean": 0.0,
+            "sum_rg_mean": 0.0,
+            "lam_b_neg_day_frac_mean": 0.5677621283255087,
+            "lam_g_neg_day_frac_mean": 0.05670481220657277
+          },
+          "semi_arid": {
+            "hf95_mean": 0.12704244796781686,
+            "hf95_valid_basins": 64,
+            "hf95_untruncated_mean": 0.30848896768136674,
+            "lam_b_entry_mean": 0.5787928257065896,
+            "lam_b_exit_mean": -0.28651133684011604,
+            "lam_g_entry_mean": 1.0058530663283398,
+            "lam_g_exit_mean": 0.7468633897996579,
+            "sum_rb_mean": 0.0,
+            "sum_rg_mean": 0.0,
+            "lam_b_neg_day_frac_mean": 0.3852834958468762,
+            "lam_g_neg_day_frac_mean": 0.05455037919826653
+          },
+          "humid": {
+            "hf95_mean": 0.1202396167296812,
+            "hf95_valid_basins": 395,
+            "hf95_untruncated_mean": 0.1696444662929819,
+            "lam_b_entry_mean": 0.2624719835487725,
+            "lam_b_exit_mean": -0.27564904488375574,
+            "lam_g_entry_mean": 0.47647155328076096,
+            "lam_g_exit_mean": 0.3881472716956765,
+            "sum_rb_mean": 0.0,
+            "sum_rg_mean": 0.0,
+            "lam_b_neg_day_frac_mean": 0.46767397634753677,
+            "lam_g_neg_day_frac_mean": 0.04701868029555675
+          },
+          "snow": {
+            "hf95_mean": 0.11984546427342706,
+            "hf95_valid_basins": 83,
+            "hf95_untruncated_mean": 0.12661168659876676,
+            "lam_b_entry_mean": 0.17250460341393228,
+            "lam_b_exit_mean": -0.501685706867713,
+            "lam_g_entry_mean": 0.2979305068547108,
+            "lam_g_exit_mean": 0.21694632458040514,
+            "sum_rb_mean": 0.0,
+            "sum_rg_mean": 0.0,
+            "lam_b_neg_day_frac_mean": 0.6984840771536852,
+            "lam_g_neg_day_frac_mean": 0.193473424213285
+          }
+        }
+      },
+      "late_wy2008_2014": {
+        "hf95_mean": 0.1399233900406164,
+        "hf95_valid_basins": 622,
+        "hf95_untruncated_mean": 0.262635476551295,
+        "lam_b_entry_mean": -0.3568861921412054,
+        "lam_b_exit_mean": -0.7106813791002047,
+        "lam_g_entry_mean": 0.46937238996927694,
+        "lam_g_exit_mean": 0.4989625461384653,
+        "sum_rb_mean": 0.0,
+        "sum_rg_mean": 0.0,
+        "lam_b_neg_day_frac_mean": 0.6548986002201559,
+        "lam_g_neg_day_frac_mean": 0.1100774280286535,
+        "tier_hf95": {
+          "dry": 0.21730790774321102,
+          "semi_arid": 0.15988313144187968,
+          "humid": 0.1282080556078068,
+          "snow": 0.10569895913786162
+        },
+        "tier_hf95_range": 0.1116089486053494,
+        "by_tier": {
+          "dry": {
+            "hf95_mean": 0.21730790774321102,
+            "hf95_valid_basins": 80,
+            "hf95_untruncated_mean": 0.8102384667485584,
+            "lam_b_entry_mean": -0.6649446801282466,
+            "lam_b_exit_mean": -1.4334605396259577,
+            "lam_g_entry_mean": 0.9068520169239491,
+            "lam_g_exit_mean": 1.0276889951666817,
+            "sum_rb_mean": 0.0,
+            "sum_rg_mean": 0.0,
+            "lam_b_neg_day_frac_mean": 0.7839952989147061,
+            "lam_g_neg_day_frac_mean": 0.10428236214313649
+          },
+          "semi_arid": {
+            "hf95_mean": 0.15988313144187968,
+            "hf95_valid_basins": 64,
+            "hf95_untruncated_mean": 0.2825358854639276,
+            "lam_b_entry_mean": -0.28651133684011604,
+            "lam_b_exit_mean": -0.7994986739296179,
+            "lam_g_entry_mean": 0.7468633897996579,
+            "lam_g_exit_mean": 0.759510663002416,
+            "sum_rb_mean": 0.0,
+            "sum_rg_mean": 0.0,
+            "lam_b_neg_day_frac_mean": 0.5968003936852324,
+            "lam_g_neg_day_frac_mean": 0.12189765650852863
+          },
+          "humid": {
+            "hf95_mean": 0.1282080556078068,
+            "hf95_valid_basins": 395,
+            "hf95_untruncated_mean": 0.1807833268386242,
+            "lam_b_entry_mean": -0.27564904488375574,
+            "lam_b_exit_mean": -0.5255230275728398,
+            "lam_g_entry_mean": 0.3881472716956765,
+            "lam_g_exit_mean": 0.41161538608979337,
+            "sum_rb_mean": 0.0,
+            "sum_rg_mean": 0.0,
+            "lam_b_neg_day_frac_mean": 0.6236098877095386,
+            "lam_g_neg_day_frac_mean": 0.08971069645329842
+          },
+          "snow": {
+            "hf95_mean": 0.10569895913786162,
+            "hf95_valid_basins": 83,
+            "hf95_untruncated_mean": 0.10901781089244363,
+            "lam_b_entry_mean": -0.501685706867713,
+            "lam_b_exit_mean": -0.8256463411163135,
+            "lam_g_entry_mean": 0.21694632458040514,
+            "lam_g_exit_mean": 0.2009912774735411,
+            "sum_rb_mean": 0.0,
+            "sum_rg_mean": 0.0,
+            "lam_b_neg_day_frac_mean": 0.7248707564960584,
+            "lam_g_neg_day_frac_mean": 0.2033322399794331
+          }
+        }
+      }
+    },
+    "db_ocsc_add": {
+      "early_wy2001_2007": {
+        "hf95_mean": 0.13243005370223038,
+        "hf95_valid_basins": 621,
+        "hf95_untruncated_mean": 0.26356299032223285,
+        "lam_b_entry_mean": 0.314357167864024,
+        "lam_b_exit_mean": 0.11696393319191097,
+        "lam_g_entry_mean": 0.2780703508558969,
+        "lam_g_exit_mean": 0.3181356318497935,
+        "sum_rb_mean": 0.6298634392759394,
+        "sum_rg_mean": 0.1557255514049515,
+        "lam_b_neg_day_frac_mean": 0.0,
+        "lam_g_neg_day_frac_mean": 0.0,
+        "tier_hf95": {
+          "dry": 0.20057149293487245,
+          "semi_arid": 0.14330116655886913,
+          "humid": 0.1228743524295191,
+          "snow": 0.1046659221421992
+        },
+        "tier_hf95_range": 0.09590557079267324,
+        "by_tier": {
+          "dry": {
+            "hf95_mean": 0.20057149293487245,
+            "hf95_valid_basins": 79,
+            "hf95_untruncated_mean": 0.7984739361101719,
+            "lam_b_entry_mean": 0.502858329040464,
+            "lam_b_exit_mean": 0.19580813263746677,
+            "lam_g_entry_mean": 0.6317341595888137,
+            "lam_g_exit_mean": 0.6650763611913135,
+            "sum_rb_mean": 0.8969902512397049,
+            "sum_rg_mean": 0.1666196542893843,
+            "lam_b_neg_day_frac_mean": 0.0,
+            "lam_g_neg_day_frac_mean": 0.0
+          },
+          "semi_arid": {
+            "hf95_mean": 0.14330116655886913,
+            "hf95_valid_basins": 64,
+            "hf95_untruncated_mean": 0.34834504207933176,
+            "lam_b_entry_mean": 0.5787928257065896,
+            "lam_b_exit_mean": 0.2373546909254331,
+            "lam_g_entry_mean": 0.4270602335436986,
+            "lam_g_exit_mean": 0.4732065269401154,
+            "sum_rb_mean": 0.5657080290235207,
+            "sum_rg_mean": 0.1744839216791241,
+            "lam_b_neg_day_frac_mean": 0.0,
+            "lam_g_neg_day_frac_mean": 0.0
+          },
+          "humid": {
+            "hf95_mean": 0.1228743524295191,
+            "hf95_valid_basins": 395,
+            "hf95_untruncated_mean": 0.17511225645540696,
+            "lam_b_entry_mean": 0.2624719835487725,
+            "lam_b_exit_mean": 0.0835855091765414,
+            "lam_g_entry_mean": 0.21399957137477077,
+            "lam_g_exit_mean": 0.26047595542151175,
+            "sum_rb_mean": 0.5176286345731979,
+            "sum_rg_mean": 0.10975808715282041,
+            "lam_b_neg_day_frac_mean": 0.0,
+            "lam_g_neg_day_frac_mean": 0.0
+          },
+          "snow": {
+            "hf95_mean": 0.1046659221421992,
+            "hf95_valid_basins": 83,
+            "hf95_untruncated_mean": 0.1099970125836111,
+            "lam_b_entry_mean": 0.17250460341393228,
+            "lam_b_exit_mean": 0.10553673171899029,
+            "lam_g_entry_mean": 0.12542590292462383,
+            "lam_g_exit_mean": 0.1366983506567664,
+            "sum_rb_mean": 0.9567634942986963,
+            "sum_rg_mean": 0.3492957451521316,
+            "lam_b_neg_day_frac_mean": 0.0,
+            "lam_g_neg_day_frac_mean": 0.0
+          }
+        }
+      },
+      "late_wy2008_2014": {
+        "hf95_mean": 0.13202542032771966,
+        "hf95_valid_basins": 622,
+        "hf95_untruncated_mean": 0.25326846273143305,
+        "lam_b_entry_mean": 0.11696393319191097,
+        "lam_b_exit_mean": 0.15105490827080909,
+        "lam_g_entry_mean": 0.3181356318497935,
+        "lam_g_exit_mean": 0.36975847875096207,
+        "sum_rb_mean": 0.7061078567686803,
+        "sum_rg_mean": 0.16549021853140883,
+        "lam_b_neg_day_frac_mean": 0.0,
+        "lam_g_neg_day_frac_mean": 0.0,
+        "tier_hf95": {
+          "dry": 0.2066006785493332,
+          "semi_arid": 0.15712731820570236,
+          "humid": 0.12220898520787675,
+          "snow": 0.08750674262191238
+        },
+        "tier_hf95_range": 0.11909393592742082,
+        "by_tier": {
+          "dry": {
+            "hf95_mean": 0.2066006785493332,
+            "hf95_valid_basins": 80,
+            "hf95_untruncated_mean": 0.7906262539716854,
+            "lam_b_entry_mean": 0.19580813263746677,
+            "lam_b_exit_mean": 0.18078528102487326,
+            "lam_g_entry_mean": 0.6650763611913135,
+            "lam_g_exit_mean": 0.806004092656076,
+            "sum_rb_mean": 1.0660339941073722,
+            "sum_rg_mean": 0.10027351679239019,
+            "lam_b_neg_day_frac_mean": 0.0,
+            "lam_g_neg_day_frac_mean": 0.0
+          },
+          "semi_arid": {
+            "hf95_mean": 0.15712731820570236,
+            "hf95_valid_basins": 64,
+            "hf95_untruncated_mean": 0.2820691260640062,
+            "lam_b_entry_mean": 0.2373546909254331,
+            "lam_b_exit_mean": 0.22092522620492114,
+            "lam_g_entry_mean": 0.4732065269401154,
+            "lam_g_exit_mean": 0.5271168562153784,
+            "sum_rb_mean": 0.7806455588310607,
+            "sum_rg_mean": 0.17372958975391575,
+            "lam_b_neg_day_frac_mean": 0.0,
+            "lam_g_neg_day_frac_mean": 0.0
+          },
+          "humid": {
+            "hf95_mean": 0.12220898520787675,
+            "hf95_valid_basins": 395,
+            "hf95_untruncated_mean": 0.174026703947575,
+            "lam_b_entry_mean": 0.0835855091765414,
+            "lam_b_exit_mean": 0.135114457915547,
+            "lam_g_entry_mean": 0.26047595542151175,
+            "lam_g_exit_mean": 0.30476534094755786,
+            "sum_rb_mean": 0.5908588185415871,
+            "sum_rg_mean": 0.13284364396317638,
+            "lam_b_neg_day_frac_mean": 0.0,
+            "lam_g_neg_day_frac_mean": 0.0
+          },
+          "snow": {
+            "hf95_mean": 0.08750674262191238,
+            "hf95_valid_basins": 83,
+            "hf95_untruncated_mean": 0.09023989607021626,
+            "lam_b_entry_mean": 0.10553673171899029,
+            "lam_b_exit_mean": 0.14354258784052112,
+            "lam_g_entry_mean": 0.1366983506567664,
+            "lam_g_exit_mean": 0.13535300627805247,
+            "sum_rb_mean": 0.8492925372331585,
+            "sum_rg_mean": 0.37726339882189514,
+            "lam_b_neg_day_frac_mean": 0.0,
+            "lam_g_neg_day_frac_mean": 0.0
+          }
+        }
+      }
+    }
+  },
+  "prop3_anti_windup_dichotomy": {
+    "db_ocsc_max": {
+      "total_valid_days": 3148956,
+      "lam_b_neg_day_frac": 0.0,
+      "lam_g_neg_day_frac": 0.0,
+      "min_lam_b": 0.0,
+      "min_lam_g": 0.0,
+      "n_days_u_below_qt": 0,
+      "n_days_u_below_qt_inactive": 0,
+      "n_days_u_below_qt_active": 0,
+      "u_below_qt_day_frac": 0.0,
+      "n_days_u_zero_collapse": 0,
+      "u_zero_collapse_day_frac": 0.0,
+      "sum_rb_mean_per_basin": 1.3807288405088376,
+      "sum_rg_mean_per_basin": 0.18850959738423578,
+      "max_consec_lb_neg_days_quantiles": {
+        "n": 623,
+        "mean": 0.0,
+        "median": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "hf95_lockout_lb_neg_frac": 0.0,
+      "hf95_lockout_lg_neg_frac": 0.0,
+      "drought_transition_events": {
+        "n_events": 2135,
+        "n_valid_basins": 591,
+        "n_zero_event_basins_null": 32,
+        "event_mean_ell": 0.20107280325349644,
+        "event_mean_z": 0.6700431944258112,
+        "event_entry_lam_b_mean": 0.13319333593442495,
+        "event_entry_lam_g_mean": 0.5700452126485593,
+        "event_entry_lb_neg_lockout_rate": 0.0,
+        "event_entry_lg_neg_lockout_rate": 0.0,
+        "basin_mean_ell": 0.20302056082404338,
+        "basin_mean_z": 0.6919001543038444,
+        "nondrought_comparator_valid_basins": 622,
+        "nondrought_comparator_basin_mean_ell": 0.11954475186584838,
+        "nondrought_comparator_basin_mean_z": 0.23663084886467964
+      },
+      "post_onset_recession_0_to_3d_descriptive": {
+        "t_plus_0": {
+          "n_days": 2135,
+          "mean_ell": 0.20107280325349644,
+          "mean_z": 0.6700431944258112,
+          "lb_neg_lockout_rate": 0.0,
+          "u_below_qt_rate": 0.0
+        },
+        "t_plus_1": {
+          "n_days": 2134,
+          "mean_ell": 0.10608320779378033,
+          "mean_z": 0.2634769101072835,
+          "lb_neg_lockout_rate": 0.0,
+          "u_below_qt_rate": 0.0
+        },
+        "t_plus_2": {
+          "n_days": 2133,
+          "mean_ell": 0.07330524081685252,
+          "mean_z": 0.1417305805719763,
+          "lb_neg_lockout_rate": 0.0,
+          "u_below_qt_rate": 0.0
+        },
+        "t_plus_3": {
+          "n_days": 2130,
+          "mean_ell": 0.05811213402605341,
+          "mean_z": 0.08822019479214668,
+          "lb_neg_lockout_rate": 0.0,
+          "u_below_qt_rate": 0.0
+        }
+      },
+      "drought_transition_by_tier": {
+        "dry": {
+          "n_events": 267,
+          "n_valid_basins": 72,
+          "n_zero_event_basins_null": 8,
+          "event_mean_ell": 0.33216956436965717,
+          "event_mean_z": 3.5180269150378494,
+          "event_entry_lam_b_mean": 0.15223084388811783,
+          "event_entry_lam_g_mean": 1.238298348280207,
+          "event_entry_lb_neg_lockout_rate": 0.0,
+          "event_entry_lg_neg_lockout_rate": 0.0,
+          "basin_mean_ell": 0.3340237107263435,
+          "basin_mean_z": 3.7727189729115764,
+          "nondrought_comparator_valid_basins": 80,
+          "nondrought_comparator_basin_mean_ell": 0.15537073963862108,
+          "nondrought_comparator_basin_mean_z": 0.6912298025718022,
+          "post_onset_recession_0_to_3d_descriptive": {
+            "t_plus_0": {
+              "n_days": 267,
+              "mean_ell": 0.33216956436965717,
+              "mean_z": 3.5180269150378494,
+              "lb_neg_lockout_rate": 0.0,
+              "u_below_qt_rate": 0.0
+            },
+            "t_plus_1": {
+              "n_days": 267,
+              "mean_ell": 0.19536820443430813,
+              "mean_z": 1.214927734627325,
+              "lb_neg_lockout_rate": 0.0,
+              "u_below_qt_rate": 0.0
+            },
+            "t_plus_2": {
+              "n_days": 267,
+              "mean_ell": 0.1378451103417699,
+              "mean_z": 0.5556565846260445,
+              "lb_neg_lockout_rate": 0.0,
+              "u_below_qt_rate": 0.0
+            },
+            "t_plus_3": {
+              "n_days": 266,
+              "mean_ell": 0.08764592070053352,
+              "mean_z": 0.2441813750162966,
+              "lb_neg_lockout_rate": 0.0,
+              "u_below_qt_rate": 0.0
+            }
+          }
+        },
+        "semi_arid": {
+          "n_events": 234,
+          "n_valid_basins": 62,
+          "n_zero_event_basins_null": 3,
+          "event_mean_ell": 0.24860100829377108,
+          "event_mean_z": 0.4657486062058121,
+          "event_entry_lam_b_mean": 0.24432893638888936,
+          "event_entry_lam_g_mean": 0.8191073761425085,
+          "event_entry_lb_neg_lockout_rate": 0.0,
+          "event_entry_lg_neg_lockout_rate": 0.0,
+          "basin_mean_ell": 0.267619900174054,
+          "basin_mean_z": 0.491942048313025,
+          "nondrought_comparator_valid_basins": 64,
+          "nondrought_comparator_basin_mean_ell": 0.12709453470296445,
+          "nondrought_comparator_basin_mean_z": 0.28450198276004135,
+          "post_onset_recession_0_to_3d_descriptive": {
+            "t_plus_0": {
+              "n_days": 234,
+              "mean_ell": 0.24860100829377108,
+              "mean_z": 0.4657486062058121,
+              "lb_neg_lockout_rate": 0.0,
+              "u_below_qt_rate": 0.0
+            },
+            "t_plus_1": {
+              "n_days": 234,
+              "mean_ell": 0.11995387163015227,
+              "mean_z": 0.2161402628911223,
+              "lb_neg_lockout_rate": 0.0,
+              "u_below_qt_rate": 0.0
+            },
+            "t_plus_2": {
+              "n_days": 234,
+              "mean_ell": 0.07583639659926786,
+              "mean_z": 0.1385337252935156,
+              "lb_neg_lockout_rate": 0.0,
+              "u_below_qt_rate": 0.0
+            },
+            "t_plus_3": {
+              "n_days": 234,
+              "mean_ell": 0.05506079140303561,
+              "mean_z": 0.09016191112277899,
+              "lb_neg_lockout_rate": 0.0,
+              "u_below_qt_rate": 0.0
+            }
+          }
+        },
+        "humid": {
+          "n_events": 1418,
+          "n_valid_basins": 385,
+          "n_zero_event_basins_null": 10,
+          "event_mean_ell": 0.17548675996663196,
+          "event_mean_z": 0.2457454672270272,
+          "event_entry_lam_b_mean": 0.11771042611451722,
+          "event_entry_lam_g_mean": 0.45247375535870005,
+          "event_entry_lb_neg_lockout_rate": 0.0,
+          "event_entry_lg_neg_lockout_rate": 0.0,
+          "basin_mean_ell": 0.1779350386563459,
+          "basin_mean_z": 0.24909376629542254,
+          "nondrought_comparator_valid_basins": 395,
+          "nondrought_comparator_basin_mean_ell": 0.1162450032985022,
+          "nondrought_comparator_basin_mean_z": 0.16599425419455835,
+          "post_onset_recession_0_to_3d_descriptive": {
+            "t_plus_0": {
+              "n_days": 1418,
+              "mean_ell": 0.17548675996663196,
+              "mean_z": 0.2457454672270272,
+              "lb_neg_lockout_rate": 0.0,
+              "u_below_qt_rate": 0.0
+            },
+            "t_plus_1": {
+              "n_days": 1417,
+              "mean_ell": 0.07756420142240544,
+              "mean_z": 0.1062564782826332,
+              "lb_neg_lockout_rate": 0.0,
+              "u_below_qt_rate": 0.0
+            },
+            "t_plus_2": {
+              "n_days": 1416,
+              "mean_ell": 0.050837210662253524,
+              "mean_z": 0.0627012796631329,
+              "lb_neg_lockout_rate": 0.0,
+              "u_below_qt_rate": 0.0
+            },
+            "t_plus_3": {
+              "n_days": 1414,
+              "mean_ell": 0.044903415596425744,
+              "mean_z": 0.05415049292551837,
+              "lb_neg_lockout_rate": 0.0,
+              "u_below_qt_rate": 0.0
+            }
+          }
+        },
+        "snow": {
+          "n_events": 216,
+          "n_valid_basins": 72,
+          "n_zero_event_basins_null": 11,
+          "event_mean_ell": 0.15550138743560304,
+          "event_mean_z": 0.15637401575887008,
+          "event_entry_lam_b_mean": 0.09090639609483467,
+          "event_entry_lam_g_mean": 0.24602758749016276,
+          "event_entry_lb_neg_lockout_rate": 0.0,
+          "event_entry_lg_neg_lockout_rate": 0.0,
+          "basin_mean_ell": 0.15052806362817228,
+          "basin_mean_z": 0.1510516406221325,
+          "nondrought_comparator_valid_basins": 83,
+          "nondrought_comparator_basin_mean_ell": 0.09489578271770888,
+          "nondrought_comparator_basin_mean_z": 0.09771260824811417,
+          "post_onset_recession_0_to_3d_descriptive": {
+            "t_plus_0": {
+              "n_days": 216,
+              "mean_ell": 0.15550138743560304,
+              "mean_z": 0.15637401575887008,
+              "lb_neg_lockout_rate": 0.0,
+              "u_below_qt_rate": 0.0
+            },
+            "t_plus_1": {
+              "n_days": 216,
+              "mean_ell": 0.16778044199519812,
+              "mean_z": 0.17005448972423085,
+              "lb_neg_lockout_rate": 0.0,
+              "u_below_qt_rate": 0.0
+            },
+            "t_plus_2": {
+              "n_days": 216,
+              "mean_ell": 0.13807512545886216,
+              "mean_z": 0.15161628029255994,
+              "lb_neg_lockout_rate": 0.0,
+              "u_below_qt_rate": 0.0
+            },
+            "t_plus_3": {
+              "n_days": 216,
+              "mean_ell": 0.11151562836803443,
+              "mean_z": 0.11708372663668577,
+              "lb_neg_lockout_rate": 0.0,
+              "u_below_qt_rate": 0.0
+            }
+          }
+        }
+      }
+    },
+    "p6_explicit_unproj": {
+      "total_valid_days": 3148956,
+      "lam_b_neg_day_frac": 0.3939781946778551,
+      "lam_g_neg_day_frac": 0.10752992420345028,
+      "min_lam_b": -4.287103176116943,
+      "min_lam_g": -2.24688982963562,
+      "n_days_u_below_qt": 1040679,
+      "n_days_u_below_qt_inactive": 999370,
+      "n_days_u_below_qt_active": 41309,
+      "u_below_qt_day_frac": 0.33048381749379796,
+      "n_days_u_zero_collapse": 328671,
+      "u_zero_collapse_day_frac": 0.10437459272215935,
+      "sum_rb_mean_per_basin": 0.0,
+      "sum_rg_mean_per_basin": 0.0,
+      "max_consec_lb_neg_days_quantiles": {
+        "n": 623,
+        "mean": 879.2520064205457,
+        "median": 607.0,
+        "p75": 1028.5,
+        "p90": 1932.0000000000023,
+        "p95": 3157.4999999999995,
+        "max": 5112.0
+      },
+      "hf95_lockout_lb_neg_frac": 0.28226150632314295,
+      "hf95_lockout_lg_neg_frac": 0.09242495713440703,
+      "drought_transition_events": {
+        "n_events": 2135,
+        "n_valid_basins": 591,
+        "n_zero_event_basins_null": 32,
+        "event_mean_ell": 0.20358078556778525,
+        "event_mean_z": 0.6751500280357186,
+        "event_entry_lam_b_mean": 0.0512759481022706,
+        "event_entry_lam_g_mean": 0.5520996440108092,
+        "event_entry_lb_neg_lockout_rate": 0.49086651053864166,
+        "event_entry_lg_neg_lockout_rate": 0.07213114754098361,
+        "basin_mean_ell": 0.20605863018386325,
+        "basin_mean_z": 0.6974206436463019,
+        "nondrought_comparator_valid_basins": 622,
+        "nondrought_comparator_basin_mean_ell": 0.12307627418495241,
+        "nondrought_comparator_basin_mean_z": 0.24235659590308403
+      },
+      "post_onset_recession_0_to_3d_descriptive": {
+        "t_plus_0": {
+          "n_days": 2135,
+          "mean_ell": 0.20358078556778525,
+          "mean_z": 0.6751500280357186,
+          "lb_neg_lockout_rate": 0.49086651053864166,
+          "u_below_qt_rate": 0.06791569086651054
+        },
+        "t_plus_1": {
+          "n_days": 2134,
+          "mean_ell": 0.10860828553415831,
+          "mean_z": 0.26675542777689815,
+          "lb_neg_lockout_rate": 0.4611059044048735,
+          "u_below_qt_rate": 0.04967197750702906
+        },
+        "t_plus_2": {
+          "n_days": 2133,
+          "mean_ell": 0.0762472236798409,
+          "mean_z": 0.145688394142259,
+          "lb_neg_lockout_rate": 0.4477262072198781,
+          "u_below_qt_rate": 0.06938584153774027
+        },
+        "t_plus_3": {
+          "n_days": 2130,
+          "mean_ell": 0.06471918772381766,
+          "mean_z": 0.09492583881206783,
+          "lb_neg_lockout_rate": 0.44272300469483566,
+          "u_below_qt_rate": 0.17370892018779344
+        }
+      },
+      "drought_transition_by_tier": {
+        "dry": {
+          "n_events": 267,
+          "n_valid_basins": 72,
+          "n_zero_event_basins_null": 8,
+          "event_mean_ell": 0.33602973344342746,
+          "event_mean_z": 3.536629990084848,
+          "event_entry_lam_b_mean": -0.13555813924285623,
+          "event_entry_lam_g_mean": 1.2124802472579121,
+          "event_entry_lb_neg_lockout_rate": 0.6142322097378277,
+          "event_entry_lg_neg_lockout_rate": 0.0749063670411985,
+          "basin_mean_ell": 0.33781919305056923,
+          "basin_mean_z": 3.79164250039312,
+          "nondrought_comparator_valid_basins": 80,
+          "nondrought_comparator_basin_mean_ell": 0.16029602806535032,
+          "nondrought_comparator_basin_mean_z": 0.7086860081296061,
+          "post_onset_recession_0_to_3d_descriptive": {
+            "t_plus_0": {
+              "n_days": 267,
+              "mean_ell": 0.33602973344342746,
+              "mean_z": 3.536629990084848,
+              "lb_neg_lockout_rate": 0.6142322097378277,
+              "u_below_qt_rate": 0.11610486891385768
+            },
+            "t_plus_1": {
+              "n_days": 267,
+              "mean_ell": 0.1983764032389684,
+              "mean_z": 1.2231190163116668,
+              "lb_neg_lockout_rate": 0.5655430711610487,
+              "u_below_qt_rate": 0.06741573033707865
+            },
+            "t_plus_2": {
+              "n_days": 267,
+              "mean_ell": 0.14026764319029641,
+              "mean_z": 0.5642292678930084,
+              "lb_neg_lockout_rate": 0.5468164794007491,
+              "u_below_qt_rate": 0.056179775280898875
+            },
+            "t_plus_3": {
+              "n_days": 266,
+              "mean_ell": 0.0967270279118151,
+              "mean_z": 0.25362565906484097,
+              "lb_neg_lockout_rate": 0.5413533834586466,
+              "u_below_qt_rate": 0.14661654135338345
+            }
+          }
+        },
+        "semi_arid": {
+          "n_events": 234,
+          "n_valid_basins": 62,
+          "n_zero_event_basins_null": 3,
+          "event_mean_ell": 0.2506046396302485,
+          "event_mean_z": 0.46857282493108626,
+          "event_entry_lam_b_mean": 0.1203742760196766,
+          "event_entry_lam_g_mean": 0.8003707347103418,
+          "event_entry_lb_neg_lockout_rate": 0.4700854700854701,
+          "event_entry_lg_neg_lockout_rate": 0.07692307692307693,
+          "basin_mean_ell": 0.2700782290508252,
+          "basin_mean_z": 0.4955315603994189,
+          "nondrought_comparator_valid_basins": 64,
+          "nondrought_comparator_basin_mean_ell": 0.12954940405278567,
+          "nondrought_comparator_basin_mean_z": 0.2881547593890472,
+          "post_onset_recession_0_to_3d_descriptive": {
+            "t_plus_0": {
+              "n_days": 234,
+              "mean_ell": 0.2506046396302485,
+              "mean_z": 0.46857282493108626,
+              "lb_neg_lockout_rate": 0.4700854700854701,
+              "u_below_qt_rate": 0.05128205128205128
+            },
+            "t_plus_1": {
+              "n_days": 234,
+              "mean_ell": 0.12052002922454624,
+              "mean_z": 0.2172055195420715,
+              "lb_neg_lockout_rate": 0.44871794871794873,
+              "u_below_qt_rate": 0.029914529914529916
+            },
+            "t_plus_2": {
+              "n_days": 234,
+              "mean_ell": 0.07716208025534549,
+              "mean_z": 0.14161789841406508,
+              "lb_neg_lockout_rate": 0.44017094017094016,
+              "u_below_qt_rate": 0.05982905982905983
+            },
+            "t_plus_3": {
+              "n_days": 234,
+              "mean_ell": 0.06353863815005585,
+              "mean_z": 0.09863975786979921,
+              "lb_neg_lockout_rate": 0.44017094017094016,
+              "u_below_qt_rate": 0.1794871794871795
+            }
+          }
+        },
+        "humid": {
+          "n_events": 1418,
+          "n_valid_basins": 385,
+          "n_zero_event_basins_null": 10,
+          "event_mean_ell": 0.17701834195229815,
+          "event_mean_z": 0.24827858247948842,
+          "event_entry_lam_b_mean": 0.07545305831102644,
+          "event_entry_lam_g_mean": 0.4400058229228651,
+          "event_entry_lb_neg_lockout_rate": 0.46685472496473907,
+          "event_entry_lg_neg_lockout_rate": 0.0465444287729196,
+          "basin_mean_ell": 0.17973628733586394,
+          "basin_mean_z": 0.25169438536303257,
+          "nondrought_comparator_valid_basins": 395,
+          "nondrought_comparator_basin_mean_ell": 0.11844536742541567,
+          "nondrought_comparator_basin_mean_z": 0.16869150667636454,
+          "post_onset_recession_0_to_3d_descriptive": {
+            "t_plus_0": {
+              "n_days": 1418,
+              "mean_ell": 0.17701834195229815,
+              "mean_z": 0.24827858247948842,
+              "lb_neg_lockout_rate": 0.46685472496473907,
+              "u_below_qt_rate": 0.045133991537376586
+            },
+            "t_plus_1": {
+              "n_days": 1417,
+              "mean_ell": 0.07970265032607103,
+              "mean_z": 0.10843970194570139,
+              "lb_neg_lockout_rate": 0.43754410726887794,
+              "u_below_qt_rate": 0.032462949894142556
+            },
+            "t_plus_2": {
+              "n_days": 1416,
+              "mean_ell": 0.05331879360768575,
+              "mean_z": 0.06523086811906136,
+              "lb_neg_lockout_rate": 0.4265536723163842,
+              "u_below_qt_rate": 0.062146892655367235
+            },
+            "t_plus_3": {
+              "n_days": 1414,
+              "mean_ell": 0.050321802722744786,
+              "mean_z": 0.05958357403453596,
+              "lb_neg_lockout_rate": 0.4229137199434229,
+              "u_below_qt_rate": 0.18387553041018387
+            }
+          }
+        },
+        "snow": {
+          "n_events": 216,
+          "n_valid_basins": 72,
+          "n_zero_event_basins_null": 11,
+          "event_mean_ell": 0.16329418424069445,
+          "event_mean_z": 0.16416681256396148,
+          "event_entry_lam_b_mean": 0.048648866215511656,
+          "event_entry_lam_g_mean": 0.2027106718443166,
+          "event_entry_lb_neg_lockout_rate": 0.5185185185185185,
+          "event_entry_lg_neg_lockout_rate": 0.23148148148148148,
+          "basin_mean_ell": 0.15992149602171474,
+          "basin_mean_z": 0.16044507301567498,
+          "nondrought_comparator_valid_basins": 83,
+          "nondrought_comparator_basin_mean_ell": 0.10424913620957639,
+          "nondrought_comparator_basin_mean_z": 0.10814303931670838,
+          "post_onset_recession_0_to_3d_descriptive": {
+            "t_plus_0": {
+              "n_days": 216,
+              "mean_ell": 0.16329418424069445,
+              "mean_z": 0.16416681256396148,
+              "lb_neg_lockout_rate": 0.5185185185185185,
+              "u_below_qt_rate": 0.17592592592592593
+            },
+            "t_plus_1": {
+              "n_days": 216,
+              "mean_ell": 0.17436684867825353,
+              "mean_z": 0.17684331616102686,
+              "lb_neg_lockout_rate": 0.5,
+              "u_below_qt_rate": 0.16203703703703703
+            },
+            "t_plus_2": {
+              "n_days": 216,
+              "mean_ell": 0.14642837430119224,
+              "mean_z": 0.16017885505797674,
+              "lb_neg_lockout_rate": 0.4722222222222222,
+              "u_below_qt_rate": 0.14351851851851852
+            },
+            "t_plus_3": {
+              "n_days": 216,
+              "mean_ell": 0.1208306020838629,
+              "mean_z": 0.12682747375967432,
+              "lb_neg_lockout_rate": 0.4537037037037037,
+              "u_below_qt_rate": 0.13425925925925927
+            }
+          }
+        }
+      }
+    },
+    "p6_eq3_unproj": {
+      "total_valid_days": 3148956,
+      "lam_b_neg_day_frac": 0.5776308084330172,
+      "lam_g_neg_day_frac": 0.08923624210690781,
+      "min_lam_b": -4.287159442901611,
+      "min_lam_g": -1.2633185386657715,
+      "n_days_u_below_qt": 43433,
+      "n_days_u_below_qt_inactive": 0,
+      "n_days_u_below_qt_active": 43433,
+      "u_below_qt_day_frac": 0.01379282530464065,
+      "n_days_u_zero_collapse": 2716,
+      "u_zero_collapse_day_frac": 0.0008625080820436995,
+      "sum_rb_mean_per_basin": 0.0,
+      "sum_rg_mean_per_basin": 0.0,
+      "max_consec_lb_neg_days_quantiles": {
+        "n": 623,
+        "mean": 2488.6227929373995,
+        "median": 2511.0,
+        "p75": 4326.0,
+        "p90": 4930.6,
+        "p95": 5061.7,
+        "max": 5112.0
+      },
+      "hf95_lockout_lb_neg_frac": 0.5396946622041525,
+      "hf95_lockout_lg_neg_frac": 0.07137776380122345,
+      "drought_transition_events": {
+        "n_events": 2135,
+        "n_valid_basins": 591,
+        "n_zero_event_basins_null": 32,
+        "event_mean_ell": 0.2032283148693427,
+        "event_mean_z": 0.6740215808683824,
+        "event_entry_lam_b_mean": -0.2784469388036845,
+        "event_entry_lam_g_mean": 0.5608716879412031,
+        "event_entry_lb_neg_lockout_rate": 0.5995316159250585,
+        "event_entry_lg_neg_lockout_rate": 0.06229508196721312,
+        "basin_mean_ell": 0.20610509104853994,
+        "basin_mean_z": 0.6968073614317891,
+        "nondrought_comparator_valid_basins": 622,
+        "nondrought_comparator_basin_mean_ell": 0.1235619157859865,
+        "nondrought_comparator_basin_mean_z": 0.24287896678548243
+      },
+      "post_onset_recession_0_to_3d_descriptive": {
+        "t_plus_0": {
+          "n_days": 2135,
+          "mean_ell": 0.2032283148693427,
+          "mean_z": 0.6740215808683824,
+          "lb_neg_lockout_rate": 0.5995316159250585,
+          "u_below_qt_rate": 0.04309133489461359
+        },
+        "t_plus_1": {
+          "n_days": 2134,
+          "mean_ell": 0.10830389480547482,
+          "mean_z": 0.26618067861983274,
+          "lb_neg_lockout_rate": 0.5895032802249297,
+          "u_below_qt_rate": 0.038425492033739454
+        },
+        "t_plus_2": {
+          "n_days": 2133,
+          "mean_ell": 0.07525611026261228,
+          "mean_z": 0.14470651939318027,
+          "lb_neg_lockout_rate": 0.586966713548992,
+          "u_below_qt_rate": 0.035161744022503515
+        },
+        "t_plus_3": {
+          "n_days": 2130,
+          "mean_ell": 0.060774563277609196,
+          "mean_z": 0.09116195805965954,
+          "lb_neg_lockout_rate": 0.5854460093896714,
+          "u_below_qt_rate": 0.02910798122065728
+        }
+      },
+      "drought_transition_by_tier": {
+        "dry": {
+          "n_events": 267,
+          "n_valid_basins": 72,
+          "n_zero_event_basins_null": 8,
+          "event_mean_ell": 0.33447043165846985,
+          "event_mean_z": 3.529524603087326,
+          "event_entry_lam_b_mean": -0.6474672296391416,
+          "event_entry_lam_g_mean": 1.214072704719805,
+          "event_entry_lb_neg_lockout_rate": 0.6816479400749064,
+          "event_entry_lg_neg_lockout_rate": 0.0749063670411985,
+          "basin_mean_ell": 0.3362374047851534,
+          "basin_mean_z": 3.785923783053464,
+          "nondrought_comparator_valid_basins": 80,
+          "nondrought_comparator_basin_mean_ell": 0.1605284334371802,
+          "nondrought_comparator_basin_mean_z": 0.7082202394143496,
+          "post_onset_recession_0_to_3d_descriptive": {
+            "t_plus_0": {
+              "n_days": 267,
+              "mean_ell": 0.33447043165846985,
+              "mean_z": 3.529524603087326,
+              "lb_neg_lockout_rate": 0.6816479400749064,
+              "u_below_qt_rate": 0.04868913857677903
+            },
+            "t_plus_1": {
+              "n_days": 267,
+              "mean_ell": 0.19799013678116517,
+              "mean_z": 1.2222539981256777,
+              "lb_neg_lockout_rate": 0.6704119850187266,
+              "u_below_qt_rate": 0.04119850187265917
+            },
+            "t_plus_2": {
+              "n_days": 267,
+              "mean_ell": 0.13926079984342973,
+              "mean_z": 0.5632695270464364,
+              "lb_neg_lockout_rate": 0.6629213483146067,
+              "u_below_qt_rate": 0.0299625468164794
+            },
+            "t_plus_3": {
+              "n_days": 266,
+              "mean_ell": 0.08869377863532459,
+              "mean_z": 0.24570014890266784,
+              "lb_neg_lockout_rate": 0.6616541353383458,
+              "u_below_qt_rate": 0.018796992481203006
+            }
+          }
+        },
+        "semi_arid": {
+          "n_events": 234,
+          "n_valid_basins": 62,
+          "n_zero_event_basins_null": 3,
+          "event_mean_ell": 0.25061533345208986,
+          "event_mean_z": 0.4682344401623031,
+          "event_entry_lam_b_mean": -0.2525931020699139,
+          "event_entry_lam_g_mean": 0.8057555213658155,
+          "event_entry_lb_neg_lockout_rate": 0.5384615384615384,
+          "event_entry_lg_neg_lockout_rate": 0.07692307692307693,
+          "basin_mean_ell": 0.26950856109385074,
+          "basin_mean_z": 0.49418863353163056,
+          "nondrought_comparator_valid_basins": 64,
+          "nondrought_comparator_basin_mean_ell": 0.1295465040812261,
+          "nondrought_comparator_basin_mean_z": 0.28771778942982357,
+          "post_onset_recession_0_to_3d_descriptive": {
+            "t_plus_0": {
+              "n_days": 234,
+              "mean_ell": 0.25061533345208986,
+              "mean_z": 0.4682344401623031,
+              "lb_neg_lockout_rate": 0.5384615384615384,
+              "u_below_qt_rate": 0.038461538461538464
+            },
+            "t_plus_1": {
+              "n_days": 234,
+              "mean_ell": 0.12089542393122883,
+              "mean_z": 0.21739342453406707,
+              "lb_neg_lockout_rate": 0.5299145299145299,
+              "u_below_qt_rate": 0.029914529914529916
+            },
+            "t_plus_2": {
+              "n_days": 234,
+              "mean_ell": 0.07692241384332832,
+              "mean_z": 0.13992292773791387,
+              "lb_neg_lockout_rate": 0.5256410256410257,
+              "u_below_qt_rate": 0.029914529914529916
+            },
+            "t_plus_3": {
+              "n_days": 234,
+              "mean_ell": 0.05788549294423389,
+              "mean_z": 0.09298661266397723,
+              "lb_neg_lockout_rate": 0.5256410256410257,
+              "u_below_qt_rate": 0.02564102564102564
+            }
+          }
+        },
+        "humid": {
+          "n_events": 1418,
+          "n_valid_basins": 385,
+          "n_zero_event_basins_null": 10,
+          "event_mean_ell": 0.17645913642873287,
+          "event_mean_z": 0.2476529308211366,
+          "event_entry_lam_b_mean": -0.18917286111568482,
+          "event_entry_lam_g_mean": 0.44749467002774684,
+          "event_entry_lb_neg_lockout_rate": 0.5782792665726375,
+          "event_entry_lg_neg_lockout_rate": 0.039492242595204514,
+          "basin_mean_ell": 0.17950901984256898,
+          "basin_mean_z": 0.2513525536775677,
+          "nondrought_comparator_valid_basins": 395,
+          "nondrought_comparator_basin_mean_ell": 0.1192966894563478,
+          "nondrought_comparator_basin_mean_z": 0.16972266448747572,
+          "post_onset_recession_0_to_3d_descriptive": {
+            "t_plus_0": {
+              "n_days": 1418,
+              "mean_ell": 0.17645913642873287,
+              "mean_z": 0.2476529308211366,
+              "lb_neg_lockout_rate": 0.5782792665726375,
+              "u_below_qt_rate": 0.02538787023977433
+            },
+            "t_plus_1": {
+              "n_days": 1417,
+              "mean_ell": 0.07917694553084105,
+              "mean_z": 0.10760685903464645,
+              "lb_neg_lockout_rate": 0.5688073394495413,
+              "u_below_qt_rate": 0.02328863796753705
+            },
+            "t_plus_2": {
+              "n_days": 1416,
+              "mean_ell": 0.05199261435977399,
+              "mean_z": 0.06392449036244262,
+              "lb_neg_lockout_rate": 0.5677966101694916,
+              "u_below_qt_rate": 0.021892655367231638
+            },
+            "t_plus_3": {
+              "n_days": 1414,
+              "mean_ell": 0.04687363670950434,
+              "mean_z": 0.05615891206227701,
+              "lb_neg_lockout_rate": 0.5664780763790664,
+              "u_below_qt_rate": 0.021216407355021217
+            }
+          }
+        },
+        "snow": {
+          "n_events": 216,
+          "n_valid_basins": 72,
+          "n_zero_event_basins_null": 11,
+          "event_mean_ell": 0.16539723846992402,
+          "event_mean_z": 0.16626986679319103,
+          "event_entry_lam_b_mean": -0.43637296798988245,
+          "event_entry_lam_g_mean": 0.23245096062654974,
+          "event_entry_lb_neg_lockout_rate": 0.7037037037037037,
+          "event_entry_lg_neg_lockout_rate": 0.18055555555555555,
+          "basin_mean_ell": 0.16359044774928166,
+          "basin_mean_z": 0.16411402474324188,
+          "nondrought_comparator_valid_basins": 83,
+          "nondrought_comparator_basin_mean_ell": 0.1036152812946191,
+          "nondrought_comparator_basin_mean_z": 0.10793623122121199,
+          "post_onset_recession_0_to_3d_descriptive": {
+            "t_plus_0": {
+              "n_days": 216,
+              "mean_ell": 0.16539723846992402,
+              "mean_z": 0.16626986679319103,
+              "lb_neg_lockout_rate": 0.7037037037037037,
+              "u_below_qt_rate": 0.1574074074074074
+            },
+            "t_plus_1": {
+              "n_days": 216,
+              "mean_ell": 0.17487909248705014,
+              "mean_z": 0.1774943059356538,
+              "lb_neg_lockout_rate": 0.6898148148148148,
+              "u_below_qt_rate": 0.14351851851851852
+            },
+            "t_plus_2": {
+              "n_days": 216,
+              "mean_ell": 0.14683917990359943,
+              "mean_z": 0.16206943842761323,
+              "lb_neg_lockout_rate": 0.6851851851851852,
+              "u_below_qt_rate": 0.13425925925925927
+            },
+            "t_plus_3": {
+              "n_days": 216,
+              "mean_ell": 0.12052197688945042,
+              "mean_z": 0.1280146390719198,
+              "lb_neg_lockout_rate": 0.6805555555555556,
+              "u_below_qt_rate": 0.09722222222222222
+            }
+          }
+        }
+      }
+    },
+    "db_ocsc_add": {
+      "total_valid_days": 3148956,
+      "lam_b_neg_day_frac": 0.0,
+      "lam_g_neg_day_frac": 0.0,
+      "min_lam_b": 0.0,
+      "min_lam_g": 0.0,
+      "n_days_u_below_qt": 0,
+      "n_days_u_below_qt_inactive": 0,
+      "n_days_u_below_qt_active": 0,
+      "u_below_qt_day_frac": 0.0,
+      "n_days_u_zero_collapse": 0,
+      "u_zero_collapse_day_frac": 0.0,
+      "sum_rb_mean_per_basin": 1.3359712960446193,
+      "sum_rg_mean_per_basin": 0.3212157699363604,
+      "max_consec_lb_neg_days_quantiles": {
+        "n": 623,
+        "mean": 0.0,
+        "median": 0.0,
+        "p75": 0.0,
+        "p90": 0.0,
+        "p95": 0.0,
+        "max": 0.0
+      },
+      "hf95_lockout_lb_neg_frac": 0.0,
+      "hf95_lockout_lg_neg_frac": 0.0,
+      "drought_transition_events": {
+        "n_events": 2135,
+        "n_valid_basins": 591,
+        "n_zero_event_basins_null": 32,
+        "event_mean_ell": 0.2271443949007623,
+        "event_mean_z": 0.7076969114679805,
+        "event_entry_lam_b_mean": 0.1326753183672278,
+        "event_entry_lam_g_mean": 0.3560794014204648,
+        "event_entry_lb_neg_lockout_rate": 0.0,
+        "event_entry_lg_neg_lockout_rate": 0.0,
+        "basin_mean_ell": 0.22982240112317337,
+        "basin_mean_z": 0.7299361235152658,
+        "nondrought_comparator_valid_basins": 622,
+        "nondrought_comparator_basin_mean_ell": 0.1184917902251399,
+        "nondrought_comparator_basin_mean_z": 0.2378736348581893
+      },
+      "post_onset_recession_0_to_3d_descriptive": {
+        "t_plus_0": {
+          "n_days": 2135,
+          "mean_ell": 0.2271443949007623,
+          "mean_z": 0.7076969114679805,
+          "lb_neg_lockout_rate": 0.0,
+          "u_below_qt_rate": 0.0
+        },
+        "t_plus_1": {
+          "n_days": 2134,
+          "mean_ell": 0.11966275697854585,
+          "mean_z": 0.2854081558642104,
+          "lb_neg_lockout_rate": 0.0,
+          "u_below_qt_rate": 0.0
+        },
+        "t_plus_2": {
+          "n_days": 2133,
+          "mean_ell": 0.0799605359970585,
+          "mean_z": 0.15251652279636463,
+          "lb_neg_lockout_rate": 0.0,
+          "u_below_qt_rate": 0.0
+        },
+        "t_plus_3": {
+          "n_days": 2130,
+          "mean_ell": 0.06097695381273603,
+          "mean_z": 0.0907028000641733,
+          "lb_neg_lockout_rate": 0.0,
+          "u_below_qt_rate": 0.0
+        }
+      },
+      "drought_transition_by_tier": {
+        "dry": {
+          "n_events": 267,
+          "n_valid_basins": 72,
+          "n_zero_event_basins_null": 8,
+          "event_mean_ell": 0.3721210633551277,
+          "event_mean_z": 3.5825409860811432,
+          "event_entry_lam_b_mean": 0.15348533179640617,
+          "event_entry_lam_g_mean": 0.8935596242668901,
+          "event_entry_lb_neg_lockout_rate": 0.0,
+          "event_entry_lg_neg_lockout_rate": 0.0,
+          "basin_mean_ell": 0.38315520605796777,
+          "basin_mean_z": 3.8429419841129606,
+          "nondrought_comparator_valid_basins": 80,
+          "nondrought_comparator_basin_mean_ell": 0.15956728832710323,
+          "nondrought_comparator_basin_mean_z": 0.7000478497092815,
+          "post_onset_recession_0_to_3d_descriptive": {
+            "t_plus_0": {
+              "n_days": 267,
+              "mean_ell": 0.3721210633551277,
+              "mean_z": 3.5825409860811432,
+              "lb_neg_lockout_rate": 0.0,
+              "u_below_qt_rate": 0.0
+            },
+            "t_plus_1": {
+              "n_days": 267,
+              "mean_ell": 0.2270043577853913,
+              "mean_z": 1.2685215898519002,
+              "lb_neg_lockout_rate": 0.0,
+              "u_below_qt_rate": 0.0
+            },
+            "t_plus_2": {
+              "n_days": 267,
+              "mean_ell": 0.15019420765516167,
+              "mean_z": 0.5809309634361649,
+              "lb_neg_lockout_rate": 0.0,
+              "u_below_qt_rate": 0.0
+            },
+            "t_plus_3": {
+              "n_days": 266,
+              "mean_ell": 0.092493924032968,
+              "mean_z": 0.2436331319446683,
+              "lb_neg_lockout_rate": 0.0,
+              "u_below_qt_rate": 0.0
+            }
+          }
+        },
+        "semi_arid": {
+          "n_events": 234,
+          "n_valid_basins": 62,
+          "n_zero_event_basins_null": 3,
+          "event_mean_ell": 0.28223365045700965,
+          "event_mean_z": 0.5234021953300919,
+          "event_entry_lam_b_mean": 0.2473588318497115,
+          "event_entry_lam_g_mean": 0.46016987724006814,
+          "event_entry_lb_neg_lockout_rate": 0.0,
+          "event_entry_lg_neg_lockout_rate": 0.0,
+          "basin_mean_ell": 0.3061967501910919,
+          "basin_mean_z": 0.5571767562989286,
+          "nondrought_comparator_valid_basins": 64,
+          "nondrought_comparator_basin_mean_ell": 0.13328187871368488,
+          "nondrought_comparator_basin_mean_z": 0.302333779101716,
+          "post_onset_recession_0_to_3d_descriptive": {
+            "t_plus_0": {
+              "n_days": 234,
+              "mean_ell": 0.28223365045700965,
+              "mean_z": 0.5234021953300919,
+              "lb_neg_lockout_rate": 0.0,
+              "u_below_qt_rate": 0.0
+            },
+            "t_plus_1": {
+              "n_days": 234,
+              "mean_ell": 0.14381171980458682,
+              "mean_z": 0.27216317495237147,
+              "lb_neg_lockout_rate": 0.0,
+              "u_below_qt_rate": 0.0
+            },
+            "t_plus_2": {
+              "n_days": 234,
+              "mean_ell": 0.09080351366236411,
+              "mean_z": 0.17089057397434101,
+              "lb_neg_lockout_rate": 0.0,
+              "u_below_qt_rate": 0.0
+            },
+            "t_plus_3": {
+              "n_days": 234,
+              "mean_ell": 0.062163951580622434,
+              "mean_z": 0.10274707450477191,
+              "lb_neg_lockout_rate": 0.0,
+              "u_below_qt_rate": 0.0
+            }
+          }
+        },
+        "humid": {
+          "n_events": 1418,
+          "n_valid_basins": 385,
+          "n_zero_event_basins_null": 10,
+          "event_mean_ell": 0.19860133051784493,
+          "event_mean_z": 0.2774652871777085,
+          "event_entry_lam_b_mean": 0.11642690874493815,
+          "event_entry_lam_g_mean": 0.2730432447788702,
+          "event_entry_lb_neg_lockout_rate": 0.0,
+          "event_entry_lg_neg_lockout_rate": 0.0,
+          "basin_mean_ell": 0.2009138764089709,
+          "basin_mean_z": 0.28086746439335303,
+          "nondrought_comparator_valid_basins": 395,
+          "nondrought_comparator_basin_mean_ell": 0.11466547975504358,
+          "nondrought_comparator_basin_mean_z": 0.16521649881737357,
+          "post_onset_recession_0_to_3d_descriptive": {
+            "t_plus_0": {
+              "n_days": 1418,
+              "mean_ell": 0.19860133051784493,
+              "mean_z": 0.2774652871777085,
+              "lb_neg_lockout_rate": 0.0,
+              "u_below_qt_rate": 0.0
+            },
+            "t_plus_1": {
+              "n_days": 1417,
+              "mean_ell": 0.0864845592946285,
+              "mean_z": 0.11804326463517577,
+              "lb_neg_lockout_rate": 0.0,
+              "u_below_qt_rate": 0.0
+            },
+            "t_plus_2": {
+              "n_days": 1416,
+              "mean_ell": 0.05528225483451608,
+              "mean_z": 0.06815217424100208,
+              "lb_neg_lockout_rate": 0.0,
+              "u_below_qt_rate": 0.0
+            },
+            "t_plus_3": {
+              "n_days": 1414,
+              "mean_ell": 0.04753290796542515,
+              "mean_z": 0.056420327845029004,
+              "lb_neg_lockout_rate": 0.0,
+              "u_below_qt_rate": 0.0
+            }
+          }
+        },
+        "snow": {
+          "n_events": 216,
+          "n_valid_basins": 72,
+          "n_zero_event_basins_null": 11,
+          "event_mean_ell": 0.17563702924103733,
+          "event_mean_z": 0.17811375821870085,
+          "event_entry_lam_b_mean": 0.08937915681127817,
+          "event_entry_lam_g_mean": 0.1240464351056424,
+          "event_entry_lb_neg_lockout_rate": 0.0,
+          "event_entry_lg_neg_lockout_rate": 0.0,
+          "basin_mean_ell": 0.1653031013655593,
+          "basin_mean_z": 0.16696518693631154,
+          "nondrought_comparator_valid_basins": 83,
+          "nondrought_comparator_basin_mean_ell": 0.0857060929271166,
+          "nondrought_comparator_basin_mean_z": 0.08847824108046864,
+          "post_onset_recession_0_to_3d_descriptive": {
+            "t_plus_0": {
+              "n_days": 216,
+              "mean_ell": 0.17563702924103733,
+              "mean_z": 0.17811375821870085,
+              "lb_neg_lockout_rate": 0.0,
+              "u_below_qt_rate": 0.0
+            },
+            "t_plus_1": {
+              "n_days": 216,
+              "mean_ell": 0.17847035605905315,
+              "mean_z": 0.18246412591142766,
+              "lb_neg_lockout_rate": 0.0,
+              "u_below_qt_rate": 0.0
+            },
+            "t_plus_2": {
+              "n_days": 216,
+              "mean_ell": 0.14317719812560037,
+              "mean_z": 0.15609862431451493,
+              "lb_neg_lockout_rate": 0.0,
+              "u_below_qt_rate": 0.0
+            },
+            "t_plus_3": {
+              "n_days": 216,
+              "mean_ell": 0.10888718192306246,
+              "mean_z": 0.11374718533527715,
+              "lb_neg_lockout_rate": 0.0,
+              "u_below_qt_rate": 0.0
+            }
+          }
+        }
+      }
+    }
+  },
+  "terminology_boundary": "p6_explicit_unproj and p6_eq3_unproj are gated unprojected ablations isolating Supplementary Proposition S3 lower-projection anti-windup, strictly distinct from original ungated Rolling RC (Feldman et al., 2023). Post-onset t..t+3 trajectories are descriptive recession profiles, not causal identification of controller recovery speed."
+}

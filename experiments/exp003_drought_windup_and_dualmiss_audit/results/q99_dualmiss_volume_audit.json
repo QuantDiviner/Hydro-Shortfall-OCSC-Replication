@@ -1,0 +1,2358 @@
+{
+  "experiment_id": "exp003_drought_windup_and_dualmiss_audit",
+  "n_basins": 623,
+  "physical_scope_boundary": "V_deficit (Mm3) quantifies daily excess runoff volume above U_t (1e-3 * area_km2 * (Q_t - U_t)_+) during Q99 dual-miss events; it is NOT reservoir flood-routing storage adequacy.",
+  "event_merging_rule": "gap <= 1 day (t_{k+1} - t_k <= 2) via frozen src/evaluation/metrics.py::detect_dual_miss_q99_events",
+  "regime_comparability_note": "Only the 7 nominal_comparable_methods are directly comparable on nominal 623-basin trajectories. gpid_clamped_loose_0.020_shock_regime reads u_gpid_clamped_loose_0020_shk (+35% bias-shock run from exp002) and should not be compared directly against nominal-regime methods.",
+  "zero_event_basins_strictly_null": true,
+  "nominal_comparable_methods": [
+    "db_ocsc_max",
+    "p6_explicit_unproj",
+    "p6_eq3_unproj",
+    "db_ocsc_add",
+    "gpid_unclamped_0.015",
+    "off_dual_0.020_0.030",
+    "capped_exp_k20"
+  ],
+  "shock_reference_only_methods": [
+    "gpid_clamped_loose_0.020_shock_regime"
+  ],
+  "methods": {
+    "db_ocsc_max": {
+      "regime": "nominal",
+      "source_npz_prefix": "u_db_ocsc_max",
+      "comparable_to_nominal": true,
+      "total_dual_miss_days": 328,
+      "total_events": 290,
+      "basins_with_events": 155,
+      "basins_zero_events_null": 468,
+      "total_deficit_mm3_primary": 850.1334659864807,
+      "total_deficit_mm3_inclusive": 858.8744165558957,
+      "inclusive_minus_primary_mm3": 8.740950569414963,
+      "per_event_basin_primary_mm3": {
+        "n": 155,
+        "mean": 5.484732038622456,
+        "median": 3.280520515508652,
+        "p75": 7.6149870382779845,
+        "p90": 14.362204645315881,
+        "p95": 20.366750513065337,
+        "max": 35.85048055304945
+      },
+      "per_event_basin_inclusive_mm3": {
+        "n": 155,
+        "mean": 5.541125268102554,
+        "median": 3.280520515508652,
+        "p75": 7.632701439989805,
+        "p90": 14.855857888880967,
+        "p95": 20.366750513065337,
+        "max": 35.85048055304945
+      },
+      "per_event_primary_mm3": {
+        "n": 290,
+        "mean": 2.9314947102982094,
+        "median": 1.5824616714131834,
+        "p75": 3.6434145535683635,
+        "p90": 7.003072492527249,
+        "p95": 10.557785483863062,
+        "max": 35.85048055304945
+      },
+      "per_event_inclusive_mm3": {
+        "n": 290,
+        "mean": 2.9616359191582613,
+        "median": 1.5824616714131834,
+        "p75": 3.772955746476948,
+        "p90": 7.0835870356999076,
+        "p95": 10.587943045928126,
+        "max": 35.85048055304945
+      },
+      "by_tier": {
+        "dry": {
+          "basins_with_events": 25,
+          "total_events": 49,
+          "total_deficit_mm3_primary": 165.50572872253616,
+          "total_deficit_mm3_inclusive": 173.2198613576814,
+          "per_event_basin_primary_quantiles": {
+            "n": 25,
+            "mean": 6.620229148901447,
+            "median": 2.766514470624924,
+            "p75": 7.629372341405154,
+            "p90": 20.287921339043155,
+            "p95": 25.009931348595615,
+            "max": 35.595037550013664
+          }
+        },
+        "semi_arid": {
+          "basins_with_events": 13,
+          "total_events": 18,
+          "total_deficit_mm3_primary": 79.1169316673699,
+          "total_deficit_mm3_inclusive": 79.1169316673699,
+          "per_event_basin_primary_quantiles": {
+            "n": 13,
+            "mean": 6.085917820566916,
+            "median": 4.062028265414238,
+            "p75": 8.456060084619521,
+            "p90": 13.57743220403338,
+            "p95": 17.095864016561023,
+            "max": 20.590264338947534
+          }
+        },
+        "humid": {
+          "basins_with_events": 110,
+          "total_events": 213,
+          "total_deficit_mm3_primary": 588.5074186375322,
+          "total_deficit_mm3_inclusive": 588.5074186375322,
+          "per_event_basin_primary_quantiles": {
+            "n": 110,
+            "mean": 5.350067442159383,
+            "median": 3.5443281899625063,
+            "p75": 7.546238525081873,
+            "p90": 13.162005053277321,
+            "p95": 18.879686730892896,
+            "max": 35.85048055304945
+          }
+        },
+        "snow": {
+          "basins_with_events": 7,
+          "total_events": 10,
+          "total_deficit_mm3_primary": 17.00338695904255,
+          "total_deficit_mm3_inclusive": 18.030204893312455,
+          "per_event_basin_primary_quantiles": {
+            "n": 7,
+            "mean": 2.4290552798632215,
+            "median": 0.28435888355970385,
+            "p75": 2.7532882919454575,
+            "p90": 7.104157886615756,
+            "p95": 8.956270774972912,
+            "max": 10.80838366333008
+          }
+        }
+      },
+      "top_15_events_by_primary_mm3": [
+        {
+          "basin_id": "03237500",
+          "tier": "humid",
+          "huc_02": "05",
+          "area_km2": 1003.21,
+          "start_date": "2003-08-22",
+          "end_date": "2003-08-23",
+          "n_dm_days": 2,
+          "duration_span_days": 2,
+          "deficit_mm3_primary": 35.85048055304945,
+          "deficit_mm3_inclusive": 35.85048055304945
+        },
+        {
+          "basin_id": "06447000",
+          "tier": "dry",
+          "huc_02": "10",
+          "area_km2": 12849.71,
+          "start_date": "2013-10-08",
+          "end_date": "2013-10-10",
+          "n_dm_days": 3,
+          "duration_span_days": 3,
+          "deficit_mm3_primary": 35.595037550013664,
+          "deficit_mm3_inclusive": 35.595037550013664
+        },
+        {
+          "basin_id": "06452000",
+          "tier": "dry",
+          "huc_02": "10",
+          "area_km2": 25791.04,
+          "start_date": "2013-10-17",
+          "end_date": "2013-10-17",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 23.869477378153803,
+          "deficit_mm3_inclusive": 23.869477378153803
+        },
+        {
+          "basin_id": "08066200",
+          "tier": "semi_arid",
+          "huc_02": "12",
+          "area_km2": 364.12,
+          "start_date": "2009-05-03",
+          "end_date": "2009-05-04",
+          "n_dm_days": 2,
+          "duration_span_days": 2,
+          "deficit_mm3_primary": 20.590264338947534,
+          "deficit_mm3_inclusive": 20.590264338947534
+        },
+        {
+          "basin_id": "05466500",
+          "tier": "humid",
+          "huc_02": "07",
+          "area_km2": 1151.57,
+          "start_date": "2008-02-20",
+          "end_date": "2008-02-21",
+          "n_dm_days": 2,
+          "duration_span_days": 2,
+          "deficit_mm3_primary": 18.394860669050217,
+          "deficit_mm3_inclusive": 18.394860669050217
+        },
+        {
+          "basin_id": "05584500",
+          "tier": "humid",
+          "huc_02": "07",
+          "area_km2": 1695.67,
+          "start_date": "2008-02-20",
+          "end_date": "2008-02-20",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 17.544160577731134,
+          "deficit_mm3_inclusive": 17.544160577731134
+        },
+        {
+          "basin_id": "06360500",
+          "tier": "dry",
+          "huc_02": "10",
+          "area_km2": 12654.96,
+          "start_date": "2009-03-09",
+          "end_date": "2009-03-09",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 14.915587280377148,
+          "deficit_mm3_inclusive": 14.915587280377148
+        },
+        {
+          "basin_id": "07315700",
+          "tier": "semi_arid",
+          "huc_02": "11",
+          "area_km2": 1488.69,
+          "start_date": "2011-11-07",
+          "end_date": "2011-11-07",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 14.766263801636697,
+          "deficit_mm3_inclusive": 14.766263801636697
+        },
+        {
+          "basin_id": "03049000",
+          "tier": "humid",
+          "huc_02": "05",
+          "area_km2": 357.15,
+          "start_date": "2004-09-17",
+          "end_date": "2004-09-17",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 12.786187416547536,
+          "deficit_mm3_inclusive": 12.786187416547536
+        },
+        {
+          "basin_id": "07295000",
+          "tier": "humid",
+          "huc_02": "08",
+          "area_km2": 466.58,
+          "start_date": "2014-02-02",
+          "end_date": "2014-02-02",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 12.41567617492199,
+          "deficit_mm3_inclusive": 12.41567617492199
+        },
+        {
+          "basin_id": "01632000",
+          "tier": "humid",
+          "huc_02": "02",
+          "area_km2": 543.36,
+          "start_date": "2005-11-29",
+          "end_date": "2005-11-29",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 12.362799337921144,
+          "deficit_mm3_inclusive": 12.362799337921144
+        },
+        {
+          "basin_id": "01350000",
+          "tier": "humid",
+          "huc_02": "02",
+          "area_km2": 612.51,
+          "start_date": "2011-03-06",
+          "end_date": "2011-03-06",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 11.10716043437004,
+          "deficit_mm3_inclusive": 11.10716043437004
+        },
+        {
+          "basin_id": "07340300",
+          "tier": "humid",
+          "huc_02": "11",
+          "area_km2": 230.43,
+          "start_date": "2013-05-30",
+          "end_date": "2013-05-30",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 10.983838808519842,
+          "deficit_mm3_inclusive": 10.983838808519842
+        },
+        {
+          "basin_id": "07295000",
+          "tier": "humid",
+          "huc_02": "08",
+          "area_km2": 466.58,
+          "start_date": "2009-01-06",
+          "end_date": "2009-01-06",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 10.791532466936111,
+          "deficit_mm3_inclusive": 10.791532466936111
+        },
+        {
+          "basin_id": "02464000",
+          "tier": "humid",
+          "huc_02": "03",
+          "area_km2": 578.94,
+          "start_date": "2004-07-27",
+          "end_date": "2004-07-27",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 10.774753068258764,
+          "deficit_mm3_inclusive": 10.774753068258764
+        }
+      ]
+    },
+    "p6_explicit_unproj": {
+      "regime": "nominal",
+      "source_npz_prefix": "u_p6_explicit_unproj",
+      "comparable_to_nominal": true,
+      "total_dual_miss_days": 328,
+      "total_events": 290,
+      "basins_with_events": 155,
+      "basins_zero_events_null": 468,
+      "total_deficit_mm3_primary": 854.7165668079627,
+      "total_deficit_mm3_inclusive": 863.4734602571787,
+      "inclusive_minus_primary_mm3": 8.756893449215909,
+      "per_event_basin_primary_mm3": {
+        "n": 155,
+        "mean": 5.514300431019114,
+        "median": 3.3475628565251827,
+        "p75": 7.66930191683352,
+        "p90": 14.500838823536213,
+        "p95": 20.454483128133774,
+        "max": 35.995813954400425
+      },
+      "per_event_basin_inclusive_mm3": {
+        "n": 155,
+        "mean": 5.570796517788248,
+        "median": 3.3475628565251827,
+        "p75": 7.696479673397541,
+        "p90": 15.182956282717464,
+        "p95": 20.454483128133774,
+        "max": 35.995813954400425
+      },
+      "per_event_primary_mm3": {
+        "n": 290,
+        "mean": 2.947298506234354,
+        "median": 1.58554300144732,
+        "p75": 3.7282442803502085,
+        "p90": 7.051233140948297,
+        "p95": 10.586048765731817,
+        "max": 35.995813954400425
+      },
+      "per_event_inclusive_mm3": {
+        "n": 290,
+        "mean": 2.977494690541995,
+        "median": 1.58554300144732,
+        "p75": 3.788079462273717,
+        "p90": 7.090839775664572,
+        "p95": 10.601204789525156,
+        "max": 35.995813954400425
+      },
+      "by_tier": {
+        "dry": {
+          "basins_with_events": 25,
+          "total_events": 49,
+          "total_deficit_mm3_primary": 167.09723286537013,
+          "total_deficit_mm3_inclusive": 174.8113655005153,
+          "per_event_basin_primary_quantiles": {
+            "n": 25,
+            "mean": 6.683889314614806,
+            "median": 2.781568253889084,
+            "p75": 7.656175027199985,
+            "p90": 20.50498329386617,
+            "p95": 25.352966301809786,
+            "max": 35.814570261162075
+          }
+        },
+        "semi_arid": {
+          "basins_with_events": 13,
+          "total_events": 18,
+          "total_deficit_mm3_primary": 79.36204524955394,
+          "total_deficit_mm3_inclusive": 79.36204524955394,
+          "per_event_basin_primary_quantiles": {
+            "n": 13,
+            "mean": 6.1047727115041495,
+            "median": 4.063857220066786,
+            "p75": 8.456060084619521,
+            "p90": 13.687074327495818,
+            "p95": 17.18857707744073,
+            "max": 20.61854887368798
+          }
+        },
+        "humid": {
+          "basins_with_events": 110,
+          "total_events": 213,
+          "total_deficit_mm3_primary": 591.1938302946423,
+          "total_deficit_mm3_inclusive": 591.1938302946423,
+          "per_event_basin_primary_quantiles": {
+            "n": 110,
+            "mean": 5.374489366314929,
+            "median": 3.6147101157027484,
+            "p75": 7.608507374846339,
+            "p90": 13.176313786086522,
+            "p95": 18.89559390160319,
+            "max": 35.995813954400425
+          }
+        },
+        "snow": {
+          "basins_with_events": 7,
+          "total_events": 10,
+          "total_deficit_mm3_primary": 17.063458398396374,
+          "total_deficit_mm3_inclusive": 18.106219212467074,
+          "per_event_basin_primary_quantiles": {
+            "n": 7,
+            "mean": 2.437636914056625,
+            "median": 0.2995361660766601,
+            "p75": 2.762567302687168,
+            "p90": 7.1152823513889345,
+            "p95": 8.961833007359502,
+            "max": 10.80838366333008
+          }
+        }
+      },
+      "top_15_events_by_primary_mm3": [
+        {
+          "basin_id": "03237500",
+          "tier": "humid",
+          "huc_02": "05",
+          "area_km2": 1003.21,
+          "start_date": "2003-08-22",
+          "end_date": "2003-08-23",
+          "n_dm_days": 2,
+          "duration_span_days": 2,
+          "deficit_mm3_primary": 35.995813954400425,
+          "deficit_mm3_inclusive": 35.995813954400425
+        },
+        {
+          "basin_id": "06447000",
+          "tier": "dry",
+          "huc_02": "10",
+          "area_km2": 12849.71,
+          "start_date": "2013-10-08",
+          "end_date": "2013-10-10",
+          "n_dm_days": 3,
+          "duration_span_days": 3,
+          "deficit_mm3_primary": 35.814570261162075,
+          "deficit_mm3_inclusive": 35.814570261162075
+        },
+        {
+          "basin_id": "06452000",
+          "tier": "dry",
+          "huc_02": "10",
+          "area_km2": 25791.04,
+          "start_date": "2013-10-17",
+          "end_date": "2013-10-17",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 23.87764314180613,
+          "deficit_mm3_inclusive": 23.87764314180613
+        },
+        {
+          "basin_id": "08066200",
+          "tier": "semi_arid",
+          "huc_02": "12",
+          "area_km2": 364.12,
+          "start_date": "2009-05-03",
+          "end_date": "2009-05-04",
+          "n_dm_days": 2,
+          "duration_span_days": 2,
+          "deficit_mm3_primary": 20.61854887368798,
+          "deficit_mm3_inclusive": 20.61854887368798
+        },
+        {
+          "basin_id": "05466500",
+          "tier": "humid",
+          "huc_02": "07",
+          "area_km2": 1151.57,
+          "start_date": "2008-02-20",
+          "end_date": "2008-02-21",
+          "n_dm_days": 2,
+          "duration_span_days": 2,
+          "deficit_mm3_primary": 18.407536287190318,
+          "deficit_mm3_inclusive": 18.407536287190318
+        },
+        {
+          "basin_id": "05584500",
+          "tier": "humid",
+          "huc_02": "07",
+          "area_km2": 1695.67,
+          "start_date": "2008-02-20",
+          "end_date": "2008-02-20",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 17.572879361536504,
+          "deficit_mm3_inclusive": 17.572879361536504
+        },
+        {
+          "basin_id": "06360500",
+          "tier": "dry",
+          "huc_02": "10",
+          "area_km2": 12654.96,
+          "start_date": "2009-03-09",
+          "end_date": "2009-03-09",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 15.445993521956204,
+          "deficit_mm3_inclusive": 15.445993521956204
+        },
+        {
+          "basin_id": "07315700",
+          "tier": "semi_arid",
+          "huc_02": "11",
+          "area_km2": 1488.69,
+          "start_date": "2011-11-07",
+          "end_date": "2011-11-07",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 14.90192921327591,
+          "deficit_mm3_inclusive": 14.90192921327591
+        },
+        {
+          "basin_id": "03049000",
+          "tier": "humid",
+          "huc_02": "05",
+          "area_km2": 357.15,
+          "start_date": "2004-09-17",
+          "end_date": "2004-09-17",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 12.792089245909452,
+          "deficit_mm3_inclusive": 12.792089245909452
+        },
+        {
+          "basin_id": "01632000",
+          "tier": "humid",
+          "huc_02": "02",
+          "area_km2": 543.36,
+          "start_date": "2005-11-29",
+          "end_date": "2005-11-29",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 12.479786993408204,
+          "deficit_mm3_inclusive": 12.479786993408204
+        },
+        {
+          "basin_id": "07295000",
+          "tier": "humid",
+          "huc_02": "08",
+          "area_km2": 466.58,
+          "start_date": "2014-02-02",
+          "end_date": "2014-02-02",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 12.41567617492199,
+          "deficit_mm3_inclusive": 12.41567617492199
+        },
+        {
+          "basin_id": "01350000",
+          "tier": "humid",
+          "huc_02": "02",
+          "area_km2": 612.51,
+          "start_date": "2011-03-06",
+          "end_date": "2011-03-06",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 11.132247282600403,
+          "deficit_mm3_inclusive": 11.132247282600403
+        },
+        {
+          "basin_id": "07340300",
+          "tier": "humid",
+          "huc_02": "11",
+          "area_km2": 230.43,
+          "start_date": "2013-05-30",
+          "end_date": "2013-05-30",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 11.006128891587855,
+          "deficit_mm3_inclusive": 11.006128891587855
+        },
+        {
+          "basin_id": "02464000",
+          "tier": "humid",
+          "huc_02": "03",
+          "area_km2": 578.94,
+          "start_date": "2004-07-27",
+          "end_date": "2004-07-27",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 10.889820786037447,
+          "deficit_mm3_inclusive": 10.889820786037447
+        },
+        {
+          "basin_id": "07295000",
+          "tier": "humid",
+          "huc_02": "08",
+          "area_km2": 466.58,
+          "start_date": "2009-01-06",
+          "end_date": "2009-01-06",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 10.791532466936111,
+          "deficit_mm3_inclusive": 10.791532466936111
+        }
+      ]
+    },
+    "p6_eq3_unproj": {
+      "regime": "nominal",
+      "source_npz_prefix": "u_p6_eq3_unproj",
+      "comparable_to_nominal": true,
+      "total_dual_miss_days": 328,
+      "total_events": 290,
+      "basins_with_events": 155,
+      "basins_zero_events_null": 468,
+      "total_deficit_mm3_primary": 861.4746397217655,
+      "total_deficit_mm3_inclusive": 870.2608280806014,
+      "inclusive_minus_primary_mm3": 8.786188358835943,
+      "per_event_basin_primary_mm3": {
+        "n": 155,
+        "mean": 5.557900901430742,
+        "median": 3.395529223456979,
+        "p75": 7.681533965727091,
+        "p90": 14.377312010715956,
+        "p95": 20.40894611863303,
+        "max": 37.330934229466806
+      },
+      "per_event_basin_inclusive_mm3": {
+        "n": 155,
+        "mean": 5.614585987616782,
+        "median": 3.395529223456979,
+        "p75": 7.681533965727091,
+        "p90": 15.273056619399544,
+        "p95": 20.40894611863303,
+        "max": 37.330934229466806
+      },
+      "per_event_primary_mm3": {
+        "n": 290,
+        "mean": 2.970602205937121,
+        "median": 1.605100377635956,
+        "p75": 3.7451798765319584,
+        "p90": 7.125252328384044,
+        "p95": 10.567714560498361,
+        "max": 37.330934229466806
+      },
+      "per_event_inclusive_mm3": {
+        "n": 290,
+        "mean": 3.0008994071744874,
+        "median": 1.605100377635956,
+        "p75": 3.799291541585326,
+        "p90": 7.205777500611902,
+        "p95": 10.659170999547127,
+        "max": 37.330934229466806
+      },
+      "by_tier": {
+        "dry": {
+          "basins_with_events": 25,
+          "total_events": 49,
+          "total_deficit_mm3_primary": 171.34025099114714,
+          "total_deficit_mm3_inclusive": 179.05438362629232,
+          "per_event_basin_primary_quantiles": {
+            "n": 25,
+            "mean": 6.8536100396458846,
+            "median": 2.766514470624924,
+            "p75": 7.896785862762929,
+            "p90": 20.934382720903887,
+            "p95": 26.855232562165725,
+            "max": 37.330934229466806
+          }
+        },
+        "semi_arid": {
+          "basins_with_events": 13,
+          "total_events": 18,
+          "total_deficit_mm3_primary": 79.74655058877259,
+          "total_deficit_mm3_inclusive": 79.74655058877259,
+          "per_event_basin_primary_quantiles": {
+            "n": 13,
+            "mean": 6.1343500452902,
+            "median": 4.064689997071028,
+            "p75": 8.456060084619521,
+            "p90": 13.605703031038288,
+            "p95": 17.10881999767684,
+            "max": 20.622654291737078
+          }
+        },
+        "humid": {
+          "basins_with_events": 110,
+          "total_events": 213,
+          "total_deficit_mm3_primary": 593.2355054811851,
+          "total_deficit_mm3_inclusive": 593.2355054811851,
+          "per_event_basin_primary_quantiles": {
+            "n": 110,
+            "mean": 5.393050049828952,
+            "median": 3.5494002242928744,
+            "p75": 7.588127489610314,
+            "p90": 13.16578189462734,
+            "p95": 18.937558986416754,
+            "max": 36.03814203068853
+          }
+        },
+        "snow": {
+          "basins_with_events": 7,
+          "total_events": 10,
+          "total_deficit_mm3_primary": 17.152332660660743,
+          "total_deficit_mm3_inclusive": 18.22438838435173,
+          "per_event_basin_primary_quantiles": {
+            "n": 7,
+            "mean": 2.450333237237249,
+            "median": 0.307292099609375,
+            "p75": 2.7915055704689027,
+            "p90": 7.150006073186877,
+            "p95": 8.979194868258473,
+            "max": 10.80838366333008
+          }
+        }
+      },
+      "top_15_events_by_primary_mm3": [
+        {
+          "basin_id": "06447000",
+          "tier": "dry",
+          "huc_02": "10",
+          "area_km2": 12849.71,
+          "start_date": "2013-10-08",
+          "end_date": "2013-10-10",
+          "n_dm_days": 3,
+          "duration_span_days": 3,
+          "deficit_mm3_primary": 37.330934229466806,
+          "deficit_mm3_inclusive": 37.330934229466806
+        },
+        {
+          "basin_id": "03237500",
+          "tier": "humid",
+          "huc_02": "05",
+          "area_km2": 1003.21,
+          "start_date": "2003-08-22",
+          "end_date": "2003-08-23",
+          "n_dm_days": 2,
+          "duration_span_days": 2,
+          "deficit_mm3_primary": 36.03814203068853,
+          "deficit_mm3_inclusive": 36.03814203068853
+        },
+        {
+          "basin_id": "06452000",
+          "tier": "dry",
+          "huc_02": "10",
+          "area_km2": 25791.04,
+          "start_date": "2013-10-17",
+          "end_date": "2013-10-17",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 24.153826389825348,
+          "deficit_mm3_inclusive": 24.153826389825348
+        },
+        {
+          "basin_id": "08066200",
+          "tier": "semi_arid",
+          "huc_02": "12",
+          "area_km2": 364.12,
+          "start_date": "2009-05-03",
+          "end_date": "2009-05-04",
+          "n_dm_days": 2,
+          "duration_span_days": 2,
+          "deficit_mm3_primary": 20.622654291737078,
+          "deficit_mm3_inclusive": 20.622654291737078
+        },
+        {
+          "basin_id": "05466500",
+          "tier": "humid",
+          "huc_02": "07",
+          "area_km2": 1151.57,
+          "start_date": "2008-02-20",
+          "end_date": "2008-02-21",
+          "n_dm_days": 2,
+          "duration_span_days": 2,
+          "deficit_mm3_primary": 18.480161413298845,
+          "deficit_mm3_inclusive": 18.480161413298845
+        },
+        {
+          "basin_id": "05584500",
+          "tier": "humid",
+          "huc_02": "07",
+          "area_km2": 1695.67,
+          "start_date": "2008-02-20",
+          "end_date": "2008-02-20",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 18.07463344956696,
+          "deficit_mm3_inclusive": 18.07463344956696
+        },
+        {
+          "basin_id": "06360500",
+          "tier": "dry",
+          "huc_02": "10",
+          "area_km2": 12654.96,
+          "start_date": "2009-03-09",
+          "end_date": "2009-03-09",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 16.105217217521666,
+          "deficit_mm3_inclusive": 16.105217217521666
+        },
+        {
+          "basin_id": "07315700",
+          "tier": "semi_arid",
+          "huc_02": "11",
+          "area_km2": 1488.69,
+          "start_date": "2011-11-07",
+          "end_date": "2011-11-07",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 14.766263801636697,
+          "deficit_mm3_inclusive": 14.766263801636697
+        },
+        {
+          "basin_id": "03049000",
+          "tier": "humid",
+          "huc_02": "05",
+          "area_km2": 357.15,
+          "start_date": "2004-09-17",
+          "end_date": "2004-09-17",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 12.806861701065301,
+          "deficit_mm3_inclusive": 12.806861701065301
+        },
+        {
+          "basin_id": "07295000",
+          "tier": "humid",
+          "huc_02": "08",
+          "area_km2": 466.58,
+          "start_date": "2014-02-02",
+          "end_date": "2014-02-02",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 12.41567617492199,
+          "deficit_mm3_inclusive": 12.41567617492199
+        },
+        {
+          "basin_id": "01632000",
+          "tier": "humid",
+          "huc_02": "02",
+          "area_km2": 543.36,
+          "start_date": "2005-11-29",
+          "end_date": "2005-11-29",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 12.362799337921144,
+          "deficit_mm3_inclusive": 12.362799337921144
+        },
+        {
+          "basin_id": "01350000",
+          "tier": "humid",
+          "huc_02": "02",
+          "area_km2": 612.51,
+          "start_date": "2011-03-06",
+          "end_date": "2011-03-06",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 11.260494134044647,
+          "deficit_mm3_inclusive": 11.260494134044647
+        },
+        {
+          "basin_id": "07340300",
+          "tier": "humid",
+          "huc_02": "11",
+          "area_km2": 230.43,
+          "start_date": "2013-05-30",
+          "end_date": "2013-05-30",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 10.993757320894003,
+          "deficit_mm3_inclusive": 10.993757320894003
+        },
+        {
+          "basin_id": "02464000",
+          "tier": "humid",
+          "huc_02": "03",
+          "area_km2": 578.94,
+          "start_date": "2004-07-27",
+          "end_date": "2004-07-27",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 10.795193800656797,
+          "deficit_mm3_inclusive": 10.795193800656797
+        },
+        {
+          "basin_id": "07295000",
+          "tier": "humid",
+          "huc_02": "08",
+          "area_km2": 466.58,
+          "start_date": "2009-01-06",
+          "end_date": "2009-01-06",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 10.791532466936111,
+          "deficit_mm3_inclusive": 10.791532466936111
+        }
+      ]
+    },
+    "db_ocsc_add": {
+      "regime": "nominal",
+      "source_npz_prefix": "u_db_ocsc_add",
+      "comparable_to_nominal": true,
+      "total_dual_miss_days": 328,
+      "total_events": 290,
+      "basins_with_events": 155,
+      "basins_zero_events_null": 468,
+      "total_deficit_mm3_primary": 851.1911278993208,
+      "total_deficit_mm3_inclusive": 859.7986112424285,
+      "inclusive_minus_primary_mm3": 8.607483343107674,
+      "per_event_basin_primary_mm3": {
+        "n": 155,
+        "mean": 5.491555663866584,
+        "median": 3.280520515508652,
+        "p75": 7.625959975624681,
+        "p90": 14.35596454519462,
+        "p95": 20.367898608140944,
+        "max": 35.79895053385914
+      },
+      "per_event_basin_inclusive_mm3": {
+        "n": 155,
+        "mean": 5.547087814467279,
+        "median": 3.280520515508652,
+        "p75": 7.629263408594728,
+        "p90": 14.931147633103608,
+        "p95": 20.367898608140944,
+        "max": 35.79895053385914
+      },
+      "per_event_primary_mm3": {
+        "n": 290,
+        "mean": 2.9351418203424844,
+        "median": 1.5808737488639355,
+        "p75": 3.733361818162501,
+        "p90": 7.003498426749709,
+        "p95": 10.551764539399212,
+        "max": 35.79895053385914
+      },
+      "per_event_inclusive_mm3": {
+        "n": 290,
+        "mean": 2.9648227973876837,
+        "median": 1.5808737488639355,
+        "p75": 3.783848855473995,
+        "p90": 7.083594444937352,
+        "p95": 10.551764539399212,
+        "max": 35.79895053385914
+      },
+      "by_tier": {
+        "dry": {
+          "basins_with_events": 25,
+          "total_events": 49,
+          "total_deficit_mm3_primary": 165.96886955577602,
+          "total_deficit_mm3_inclusive": 173.55083354686488,
+          "per_event_basin_primary_quantiles": {
+            "n": 25,
+            "mean": 6.638754782231042,
+            "median": 2.766514470624924,
+            "p75": 7.649479903097154,
+            "p90": 20.430368088638318,
+            "p95": 25.04068254418897,
+            "max": 35.75846810183644
+          }
+        },
+        "semi_arid": {
+          "basins_with_events": 13,
+          "total_events": 18,
+          "total_deficit_mm3_primary": 78.80945598857105,
+          "total_deficit_mm3_inclusive": 78.80945598857105,
+          "per_event_basin_primary_quantiles": {
+            "n": 13,
+            "mean": 6.062265845274696,
+            "median": 4.050211649515629,
+            "p75": 8.383869384055137,
+            "p90": 13.580937342044836,
+            "p95": 17.091626749138825,
+            "max": 20.579671170392036
+          }
+        },
+        "humid": {
+          "basins_with_events": 110,
+          "total_events": 213,
+          "total_deficit_mm3_primary": 589.3437362219856,
+          "total_deficit_mm3_inclusive": 589.3437362219856,
+          "per_event_basin_primary_quantiles": {
+            "n": 110,
+            "mean": 5.357670329290778,
+            "median": 3.541888550487757,
+            "p75": 7.549883534835279,
+            "p90": 13.16294175164986,
+            "p95": 18.915598102417942,
+            "max": 35.79895053385914
+          }
+        },
+        "snow": {
+          "basins_with_events": 7,
+          "total_events": 10,
+          "total_deficit_mm3_primary": 17.06906613298774,
+          "total_deficit_mm3_inclusive": 18.094585485006572,
+          "per_event_basin_primary_quantiles": {
+            "n": 7,
+            "mean": 2.4384380189982484,
+            "median": 0.29680461275100706,
+            "p75": 2.7542575546002386,
+            "p90": 7.107003452867511,
+            "p95": 8.962698663327213,
+            "max": 10.818393873786928
+          }
+        }
+      },
+      "top_15_events_by_primary_mm3": [
+        {
+          "basin_id": "03237500",
+          "tier": "humid",
+          "huc_02": "05",
+          "area_km2": 1003.21,
+          "start_date": "2003-08-22",
+          "end_date": "2003-08-23",
+          "n_dm_days": 2,
+          "duration_span_days": 2,
+          "deficit_mm3_primary": 35.79895053385914,
+          "deficit_mm3_inclusive": 35.79895053385914
+        },
+        {
+          "basin_id": "06447000",
+          "tier": "dry",
+          "huc_02": "10",
+          "area_km2": 12849.71,
+          "start_date": "2013-10-08",
+          "end_date": "2013-10-10",
+          "n_dm_days": 3,
+          "duration_span_days": 3,
+          "deficit_mm3_primary": 35.75846810183644,
+          "deficit_mm3_inclusive": 35.75846810183644
+        },
+        {
+          "basin_id": "06452000",
+          "tier": "dry",
+          "huc_02": "10",
+          "area_km2": 25791.04,
+          "start_date": "2013-10-17",
+          "end_date": "2013-10-17",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 24.02323335612059,
+          "deficit_mm3_inclusive": 24.02323335612059
+        },
+        {
+          "basin_id": "08066200",
+          "tier": "semi_arid",
+          "huc_02": "12",
+          "area_km2": 364.12,
+          "start_date": "2009-05-03",
+          "end_date": "2009-05-04",
+          "n_dm_days": 2,
+          "duration_span_days": 2,
+          "deficit_mm3_primary": 20.579671170392036,
+          "deficit_mm3_inclusive": 20.579671170392036
+        },
+        {
+          "basin_id": "05466500",
+          "tier": "humid",
+          "huc_02": "07",
+          "area_km2": 1151.57,
+          "start_date": "2008-02-20",
+          "end_date": "2008-02-21",
+          "n_dm_days": 2,
+          "duration_span_days": 2,
+          "deficit_mm3_primary": 18.388349581024645,
+          "deficit_mm3_inclusive": 18.388349581024645
+        },
+        {
+          "basin_id": "05584500",
+          "tier": "humid",
+          "huc_02": "07",
+          "area_km2": 1695.67,
+          "start_date": "2008-02-20",
+          "end_date": "2008-02-20",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 17.542942686544656,
+          "deficit_mm3_inclusive": 17.542942686544656
+        },
+        {
+          "basin_id": "06360500",
+          "tier": "dry",
+          "huc_02": "10",
+          "area_km2": 12654.96,
+          "start_date": "2009-03-09",
+          "end_date": "2009-03-09",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 15.041070187414883,
+          "deficit_mm3_inclusive": 15.041070187414883
+        },
+        {
+          "basin_id": "07315700",
+          "tier": "semi_arid",
+          "huc_02": "11",
+          "area_km2": 1488.69,
+          "start_date": "2011-11-07",
+          "end_date": "2011-11-07",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 14.766263801636697,
+          "deficit_mm3_inclusive": 14.766263801636697
+        },
+        {
+          "basin_id": "03049000",
+          "tier": "humid",
+          "huc_02": "05",
+          "area_km2": 357.15,
+          "start_date": "2004-09-17",
+          "end_date": "2004-09-17",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 12.796852688938378,
+          "deficit_mm3_inclusive": 12.796852688938378
+        },
+        {
+          "basin_id": "07295000",
+          "tier": "humid",
+          "huc_02": "08",
+          "area_km2": 466.58,
+          "start_date": "2014-02-02",
+          "end_date": "2014-02-02",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 12.409549446845055,
+          "deficit_mm3_inclusive": 12.409549446845055
+        },
+        {
+          "basin_id": "01632000",
+          "tier": "humid",
+          "huc_02": "02",
+          "area_km2": 543.36,
+          "start_date": "2005-11-29",
+          "end_date": "2005-11-29",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 12.362799337921144,
+          "deficit_mm3_inclusive": 12.362799337921144
+        },
+        {
+          "basin_id": "01350000",
+          "tier": "humid",
+          "huc_02": "02",
+          "area_km2": 612.51,
+          "start_date": "2011-03-06",
+          "end_date": "2011-03-06",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 11.14397350177288,
+          "deficit_mm3_inclusive": 11.14397350177288
+        },
+        {
+          "basin_id": "07340300",
+          "tier": "humid",
+          "huc_02": "11",
+          "area_km2": 230.43,
+          "start_date": "2013-05-30",
+          "end_date": "2013-05-30",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 10.983838808519842,
+          "deficit_mm3_inclusive": 10.983838808519842
+        },
+        {
+          "basin_id": "02464000",
+          "tier": "humid",
+          "huc_02": "03",
+          "area_km2": 578.94,
+          "start_date": "2004-07-27",
+          "end_date": "2004-07-27",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 10.774753068258764,
+          "deficit_mm3_inclusive": 10.774753068258764
+        },
+        {
+          "basin_id": "07295000",
+          "tier": "humid",
+          "huc_02": "08",
+          "area_km2": 466.58,
+          "start_date": "2009-01-06",
+          "end_date": "2009-01-06",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 10.763805896506309,
+          "deficit_mm3_inclusive": 10.763805896506309
+        }
+      ]
+    },
+    "gpid_unclamped_0.015": {
+      "regime": "nominal",
+      "source_npz_prefix": "u_gpid_unclamped_0015",
+      "comparable_to_nominal": true,
+      "total_dual_miss_days": 328,
+      "total_events": 290,
+      "basins_with_events": 155,
+      "basins_zero_events_null": 468,
+      "total_deficit_mm3_primary": 834.9703447448975,
+      "total_deficit_mm3_inclusive": 843.828499449492,
+      "inclusive_minus_primary_mm3": 8.85815470459454,
+      "per_event_basin_primary_mm3": {
+        "n": 155,
+        "mean": 5.386905449967076,
+        "median": 3.2534577404451372,
+        "p75": 7.333634172669053,
+        "p90": 14.26029238659572,
+        "p95": 20.066415511272425,
+        "max": 35.30470280080945
+      },
+      "per_event_basin_inclusive_mm3": {
+        "n": 155,
+        "mean": 5.444054835158009,
+        "median": 3.2534577404451372,
+        "p75": 7.425749451478719,
+        "p90": 15.040993297888042,
+        "p95": 20.066415511272425,
+        "max": 35.30470280080945
+      },
+      "per_event_primary_mm3": {
+        "n": 290,
+        "mean": 2.87920808532723,
+        "median": 1.5400596647976479,
+        "p75": 3.5745728560101986,
+        "p90": 6.89708947923816,
+        "p95": 10.331174144145608,
+        "max": 35.30470280080945
+      },
+      "per_event_inclusive_mm3": {
+        "n": 290,
+        "mean": 2.9097534463775565,
+        "median": 1.5400596647976479,
+        "p75": 3.6706632144606113,
+        "p90": 7.17165992432797,
+        "p95": 10.357767134333134,
+        "max": 35.30470280080945
+      },
+      "by_tier": {
+        "dry": {
+          "basins_with_events": 25,
+          "total_events": 49,
+          "total_deficit_mm3_primary": 163.8053925136993,
+          "total_deficit_mm3_inclusive": 171.63633955713726,
+          "per_event_basin_primary_quantiles": {
+            "n": 25,
+            "mean": 6.552215700547975,
+            "median": 2.6378691361910107,
+            "p75": 7.39319925195098,
+            "p90": 20.126265766262065,
+            "p95": 26.645386014847265,
+            "max": 32.598054182675185
+          }
+        },
+        "semi_arid": {
+          "basins_with_events": 13,
+          "total_events": 18,
+          "total_deficit_mm3_primary": 77.541940819152,
+          "total_deficit_mm3_inclusive": 77.541940819152,
+          "per_event_basin_primary_quantiles": {
+            "n": 13,
+            "mean": 5.964764678396308,
+            "median": 3.849791855015755,
+            "p75": 8.050505421395302,
+            "p90": 13.575210156480914,
+            "p95": 17.065630317884438,
+            "max": 20.514680092256068
+          }
+        },
+        "humid": {
+          "basins_with_events": 110,
+          "total_events": 213,
+          "total_deficit_mm3_primary": 576.848651638046,
+          "total_deficit_mm3_inclusive": 576.848651638046,
+          "per_event_basin_primary_quantiles": {
+            "n": 110,
+            "mean": 5.244078651254962,
+            "median": 3.458559778280854,
+            "p75": 7.269772077006698,
+            "p90": 13.086106679312948,
+            "p95": 18.486870971548885,
+            "max": 35.30470280080945
+          }
+        },
+        "snow": {
+          "basins_with_events": 7,
+          "total_events": 10,
+          "total_deficit_mm3_primary": 16.774359773999453,
+          "total_deficit_mm3_inclusive": 17.80156743515611,
+          "per_event_basin_primary_quantiles": {
+            "n": 7,
+            "mean": 2.3963371105713507,
+            "median": 0.25820190713882446,
+            "p75": 2.7196422468423846,
+            "p90": 7.043853727201465,
+            "p95": 8.899064502360341,
+            "max": 10.754275277519227
+          }
+        }
+      },
+      "top_15_events_by_primary_mm3": [
+        {
+          "basin_id": "03237500",
+          "tier": "humid",
+          "huc_02": "05",
+          "area_km2": 1003.21,
+          "start_date": "2003-08-22",
+          "end_date": "2003-08-23",
+          "n_dm_days": 2,
+          "duration_span_days": 2,
+          "deficit_mm3_primary": 35.30470280080945,
+          "deficit_mm3_inclusive": 35.30470280080945
+        },
+        {
+          "basin_id": "06447000",
+          "tier": "dry",
+          "huc_02": "10",
+          "area_km2": 12849.71,
+          "start_date": "2013-10-08",
+          "end_date": "2013-10-10",
+          "n_dm_days": 3,
+          "duration_span_days": 3,
+          "deficit_mm3_primary": 32.598054182675185,
+          "deficit_mm3_inclusive": 32.598054182675185
+        },
+        {
+          "basin_id": "06452000",
+          "tier": "dry",
+          "huc_02": "10",
+          "area_km2": 25791.04,
+          "start_date": "2013-10-17",
+          "end_date": "2013-10-17",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 23.170709567945007,
+          "deficit_mm3_inclusive": 23.170709567945007
+        },
+        {
+          "basin_id": "08066200",
+          "tier": "semi_arid",
+          "huc_02": "12",
+          "area_km2": 364.12,
+          "start_date": "2009-05-03",
+          "end_date": "2009-05-04",
+          "n_dm_days": 2,
+          "duration_span_days": 2,
+          "deficit_mm3_primary": 20.514680092256068,
+          "deficit_mm3_inclusive": 20.514680092256068
+        },
+        {
+          "basin_id": "05466500",
+          "tier": "humid",
+          "huc_02": "07",
+          "area_km2": 1151.57,
+          "start_date": "2008-02-20",
+          "end_date": "2008-02-21",
+          "n_dm_days": 2,
+          "duration_span_days": 2,
+          "deficit_mm3_primary": 18.15349238458574,
+          "deficit_mm3_inclusive": 18.15349238458574
+        },
+        {
+          "basin_id": "05584500",
+          "tier": "humid",
+          "huc_02": "07",
+          "area_km2": 1695.67,
+          "start_date": "2008-02-20",
+          "end_date": "2008-02-20",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 17.067114924594165,
+          "deficit_mm3_inclusive": 17.067114924594165
+        },
+        {
+          "basin_id": "06360500",
+          "tier": "dry",
+          "huc_02": "10",
+          "area_km2": 12654.96,
+          "start_date": "2009-03-09",
+          "end_date": "2009-03-09",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 15.55960006373763,
+          "deficit_mm3_inclusive": 15.55960006373763
+        },
+        {
+          "basin_id": "07315700",
+          "tier": "semi_arid",
+          "huc_02": "11",
+          "area_km2": 1488.69,
+          "start_date": "2011-11-07",
+          "end_date": "2011-11-07",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 14.766263801636697,
+          "deficit_mm3_inclusive": 14.766263801636697
+        },
+        {
+          "basin_id": "03049000",
+          "tier": "humid",
+          "huc_02": "05",
+          "area_km2": 357.15,
+          "start_date": "2004-09-17",
+          "end_date": "2004-09-17",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 12.76307691375017,
+          "deficit_mm3_inclusive": 12.76307691375017
+        },
+        {
+          "basin_id": "01632000",
+          "tier": "humid",
+          "huc_02": "02",
+          "area_km2": 543.36,
+          "start_date": "2005-11-29",
+          "end_date": "2005-11-29",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 12.362799337921144,
+          "deficit_mm3_inclusive": 12.362799337921144
+        },
+        {
+          "basin_id": "07295000",
+          "tier": "humid",
+          "huc_02": "08",
+          "area_km2": 466.58,
+          "start_date": "2014-02-02",
+          "end_date": "2014-02-02",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 11.724239492197036,
+          "deficit_mm3_inclusive": 11.724239492197036
+        },
+        {
+          "basin_id": "07340300",
+          "tier": "humid",
+          "huc_02": "11",
+          "area_km2": 230.43,
+          "start_date": "2013-05-30",
+          "end_date": "2013-05-30",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 10.993757320894003,
+          "deficit_mm3_inclusive": 10.993757320894003
+        },
+        {
+          "basin_id": "02464000",
+          "tier": "humid",
+          "huc_02": "03",
+          "area_km2": 578.94,
+          "start_date": "2004-07-27",
+          "end_date": "2004-07-27",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 10.795193800656797,
+          "deficit_mm3_inclusive": 10.795193800656797
+        },
+        {
+          "basin_id": "01350000",
+          "tier": "humid",
+          "huc_02": "02",
+          "area_km2": 612.51,
+          "start_date": "2011-03-06",
+          "end_date": "2011-03-06",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 10.739307516560554,
+          "deficit_mm3_inclusive": 10.739307516560554
+        },
+        {
+          "basin_id": "07295000",
+          "tier": "humid",
+          "huc_02": "08",
+          "area_km2": 466.58,
+          "start_date": "2009-01-06",
+          "end_date": "2009-01-06",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 10.361458982658386,
+          "deficit_mm3_inclusive": 10.361458982658386
+        }
+      ]
+    },
+    "off_dual_0.020_0.030": {
+      "regime": "nominal",
+      "source_npz_prefix": "u_off_dual_0020_0030",
+      "comparable_to_nominal": true,
+      "total_dual_miss_days": 328,
+      "total_events": 290,
+      "basins_with_events": 155,
+      "basins_zero_events_null": 468,
+      "total_deficit_mm3_primary": 848.8054624480777,
+      "total_deficit_mm3_inclusive": 857.6844391436058,
+      "inclusive_minus_primary_mm3": 8.878976695528081,
+      "per_event_basin_primary_mm3": {
+        "n": 155,
+        "mean": 5.4761642738585685,
+        "median": 3.2424520071834326,
+        "p75": 7.526179037954808,
+        "p90": 14.135455707016582,
+        "p95": 20.179008847163914,
+        "max": 35.91457394605666
+      },
+      "per_event_basin_inclusive_mm3": {
+        "n": 155,
+        "mean": 5.533447994474877,
+        "median": 3.2424520071834326,
+        "p75": 7.566375076140165,
+        "p90": 14.829446009058234,
+        "p95": 20.179008847163914,
+        "max": 35.91457394605666
+      },
+      "per_event_primary_mm3": {
+        "n": 290,
+        "mean": 2.926915387751993,
+        "median": 1.5988816900148244,
+        "p75": 3.6013402482819554,
+        "p90": 6.991973254456347,
+        "p95": 10.40490482317635,
+        "max": 35.91457394605666
+      },
+      "per_event_inclusive_mm3": {
+        "n": 290,
+        "mean": 2.9575325487710553,
+        "median": 1.5988816900148244,
+        "p75": 3.806722774760127,
+        "p90": 7.187537649802507,
+        "p95": 10.499198963212612,
+        "max": 35.91457394605666
+      },
+      "by_tier": {
+        "dry": {
+          "basins_with_events": 25,
+          "total_events": 49,
+          "total_deficit_mm3_primary": 165.33482958531133,
+          "total_deficit_mm3_inclusive": 173.2323943363165,
+          "per_event_basin_primary_quantiles": {
+            "n": 25,
+            "mean": 6.613393183412454,
+            "median": 2.7213093365484475,
+            "p75": 7.540693713688851,
+            "p90": 20.484769042133344,
+            "p95": 24.851311461726663,
+            "max": 35.91457394605666
+          }
+        },
+        "semi_arid": {
+          "basins_with_events": 13,
+          "total_events": 18,
+          "total_deficit_mm3_primary": 78.08806037741364,
+          "total_deficit_mm3_inclusive": 78.08806037741364,
+          "per_event_basin_primary_quantiles": {
+            "n": 13,
+            "mean": 6.006773875185664,
+            "median": 4.018621536772251,
+            "p75": 8.406855901446342,
+            "p90": 13.386102686797683,
+            "p95": 16.84842957397639,
+            "max": 20.34942018220186
+          }
+        },
+        "humid": {
+          "basins_with_events": 110,
+          "total_events": 213,
+          "total_deficit_mm3_primary": 587.8138464455081,
+          "total_deficit_mm3_inclusive": 587.8138464455081,
+          "per_event_basin_primary_quantiles": {
+            "n": 110,
+            "mean": 5.343762240413709,
+            "median": 3.4939986909943817,
+            "p75": 7.486862637696266,
+            "p90": 13.118488251608435,
+            "p95": 19.100389209817674,
+            "max": 35.101089191960995
+          }
+        },
+        "snow": {
+          "basins_with_events": 7,
+          "total_events": 10,
+          "total_deficit_mm3_primary": 17.56872603984475,
+          "total_deficit_mm3_inclusive": 18.55013798436761,
+          "per_event_basin_primary_quantiles": {
+            "n": 7,
+            "mean": 2.5098180056921073,
+            "median": 0.37392918039321893,
+            "p75": 2.7946248905038837,
+            "p90": 7.220285285688403,
+            "p95": 9.111808684905048,
+            "max": 11.003332084121705
+          }
+        }
+      },
+      "top_15_events_by_primary_mm3": [
+        {
+          "basin_id": "06447000",
+          "tier": "dry",
+          "huc_02": "10",
+          "area_km2": 12849.71,
+          "start_date": "2013-10-08",
+          "end_date": "2013-10-10",
+          "n_dm_days": 3,
+          "duration_span_days": 3,
+          "deficit_mm3_primary": 35.91457394605666,
+          "deficit_mm3_inclusive": 35.91457394605666
+        },
+        {
+          "basin_id": "03237500",
+          "tier": "humid",
+          "huc_02": "05",
+          "area_km2": 1003.21,
+          "start_date": "2003-08-22",
+          "end_date": "2003-08-23",
+          "n_dm_days": 2,
+          "duration_span_days": 2,
+          "deficit_mm3_primary": 35.101089191960995,
+          "deficit_mm3_inclusive": 35.101089191960995
+        },
+        {
+          "basin_id": "06452000",
+          "tier": "dry",
+          "huc_02": "10",
+          "area_km2": 25791.04,
+          "start_date": "2013-10-17",
+          "end_date": "2013-10-17",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 24.114979875783924,
+          "deficit_mm3_inclusive": 24.114979875783924
+        },
+        {
+          "basin_id": "08066200",
+          "tier": "semi_arid",
+          "huc_02": "12",
+          "area_km2": 364.12,
+          "start_date": "2009-05-03",
+          "end_date": "2009-05-04",
+          "n_dm_days": 2,
+          "duration_span_days": 2,
+          "deficit_mm3_primary": 20.34942018220186,
+          "deficit_mm3_inclusive": 20.34942018220186
+        },
+        {
+          "basin_id": "05466500",
+          "tier": "humid",
+          "huc_02": "07",
+          "area_km2": 1151.57,
+          "start_date": "2008-02-20",
+          "end_date": "2008-02-21",
+          "n_dm_days": 2,
+          "duration_span_days": 2,
+          "deficit_mm3_primary": 18.293714973133206,
+          "deficit_mm3_inclusive": 18.293714973133206
+        },
+        {
+          "basin_id": "05584500",
+          "tier": "humid",
+          "huc_02": "07",
+          "area_km2": 1695.67,
+          "start_date": "2008-02-20",
+          "end_date": "2008-02-20",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 17.475581883044242,
+          "deficit_mm3_inclusive": 17.475581883044242
+        },
+        {
+          "basin_id": "06360500",
+          "tier": "dry",
+          "huc_02": "10",
+          "area_km2": 12654.96,
+          "start_date": "2009-03-09",
+          "end_date": "2009-03-09",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 15.039452791657446,
+          "deficit_mm3_inclusive": 15.039452791657446
+        },
+        {
+          "basin_id": "07315700",
+          "tier": "semi_arid",
+          "huc_02": "11",
+          "area_km2": 1488.69,
+          "start_date": "2011-11-07",
+          "end_date": "2011-11-07",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 14.514435835159421,
+          "deficit_mm3_inclusive": 14.514435835159421
+        },
+        {
+          "basin_id": "03049000",
+          "tier": "humid",
+          "huc_02": "05",
+          "area_km2": 357.15,
+          "start_date": "2004-09-17",
+          "end_date": "2004-09-17",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 12.830832571542262,
+          "deficit_mm3_inclusive": 12.830832571542262
+        },
+        {
+          "basin_id": "07295000",
+          "tier": "humid",
+          "huc_02": "08",
+          "area_km2": 466.58,
+          "start_date": "2014-02-02",
+          "end_date": "2014-02-02",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 12.45660553510666,
+          "deficit_mm3_inclusive": 12.45660553510666
+        },
+        {
+          "basin_id": "01632000",
+          "tier": "humid",
+          "huc_02": "02",
+          "area_km2": 543.36,
+          "start_date": "2005-11-29",
+          "end_date": "2005-11-29",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 12.19853087036133,
+          "deficit_mm3_inclusive": 12.19853087036133
+        },
+        {
+          "basin_id": "01350000",
+          "tier": "humid",
+          "huc_02": "02",
+          "area_km2": 612.51,
+          "start_date": "2011-03-06",
+          "end_date": "2011-03-06",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 11.419639393386841,
+          "deficit_mm3_inclusive": 11.419639393386841
+        },
+        {
+          "basin_id": "07340300",
+          "tier": "humid",
+          "huc_02": "11",
+          "area_km2": 230.43,
+          "start_date": "2013-05-30",
+          "end_date": "2013-05-30",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 10.93390092886448,
+          "deficit_mm3_inclusive": 10.93390092886448
+        },
+        {
+          "basin_id": "07295000",
+          "tier": "humid",
+          "huc_02": "08",
+          "area_km2": 466.58,
+          "start_date": "2009-01-06",
+          "end_date": "2009-01-06",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 10.517752065081597,
+          "deficit_mm3_inclusive": 10.517752065081597
+        },
+        {
+          "basin_id": "02464000",
+          "tier": "humid",
+          "huc_02": "03",
+          "area_km2": 578.94,
+          "start_date": "2004-07-27",
+          "end_date": "2004-07-27",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 10.504748825383189,
+          "deficit_mm3_inclusive": 10.504748825383189
+        }
+      ]
+    },
+    "capped_exp_k20": {
+      "regime": "nominal",
+      "source_npz_prefix": "u_capped_exp_k20",
+      "comparable_to_nominal": true,
+      "total_dual_miss_days": 328,
+      "total_events": 290,
+      "basins_with_events": 155,
+      "basins_zero_events_null": 468,
+      "total_deficit_mm3_primary": 849.897527425323,
+      "total_deficit_mm3_inclusive": 858.5982663348965,
+      "inclusive_minus_primary_mm3": 8.700738909573488,
+      "per_event_basin_primary_mm3": {
+        "n": 155,
+        "mean": 5.483209854356922,
+        "median": 3.280520515508652,
+        "p75": 7.615644387408495,
+        "p90": 14.36188950337481,
+        "p95": 20.366750513065337,
+        "max": 35.85048055304945
+      },
+      "per_event_basin_inclusive_mm3": {
+        "n": 155,
+        "mean": 5.539343653773525,
+        "median": 3.280520515508652,
+        "p75": 7.632701439989805,
+        "p90": 14.855857888880967,
+        "p95": 20.366750513065337,
+        "max": 35.85048055304945
+      },
+      "per_event_primary_mm3": {
+        "n": 290,
+        "mean": 2.930681129052837,
+        "median": 1.568780565029979,
+        "p75": 3.6494175999319554,
+        "p90": 7.0037037877874395,
+        "p95": 10.557785483863062,
+        "max": 35.85048055304945
+      },
+      "per_event_inclusive_mm3": {
+        "n": 290,
+        "mean": 2.960683677016884,
+        "median": 1.568780565029979,
+        "p75": 3.772955746476948,
+        "p90": 7.0835870356999076,
+        "p95": 10.57017586006344,
+        "max": 35.85048055304945
+      },
+      "by_tier": {
+        "dry": {
+          "basins_with_events": 25,
+          "total_events": 49,
+          "total_deficit_mm3_primary": 165.59295603992933,
+          "total_deficit_mm3_inclusive": 173.26687701523298,
+          "per_event_basin_primary_quantiles": {
+            "n": 25,
+            "mean": 6.623718241597172,
+            "median": 2.766514470624924,
+            "p75": 7.630687039666176,
+            "p90": 20.261591781005873,
+            "p95": 25.001154829249852,
+            "max": 35.61300064195245
+          }
+        },
+        "semi_arid": {
+          "basins_with_events": 13,
+          "total_events": 18,
+          "total_deficit_mm3_primary": 79.07205951157555,
+          "total_deficit_mm3_inclusive": 79.07205951157555,
+          "per_event_basin_primary_quantiles": {
+            "n": 13,
+            "mean": 6.082466116275042,
+            "median": 4.06670044051528,
+            "p75": 8.456060084619521,
+            "p90": 13.57743220403338,
+            "p95": 17.093418017639628,
+            "max": 20.58414934164405
+          }
+        },
+        "humid": {
+          "basins_with_events": 110,
+          "total_events": 213,
+          "total_deficit_mm3_primary": 588.2328863718708,
+          "total_deficit_mm3_inclusive": 588.2328863718708,
+          "per_event_basin_primary_quantiles": {
+            "n": 110,
+            "mean": 5.347571694289734,
+            "median": 3.548345940518975,
+            "p75": 7.546238525081873,
+            "p90": 13.161926267792053,
+            "p95": 18.879686730892896,
+            "max": 35.85048055304945
+          }
+        },
+        "snow": {
+          "basins_with_events": 7,
+          "total_events": 10,
+          "total_deficit_mm3_primary": 16.999625501947406,
+          "total_deficit_mm3_inclusive": 18.026443436217306,
+          "per_event_basin_primary_quantiles": {
+            "n": 7,
+            "mean": 2.4285179288496295,
+            "median": 0.28059742646455765,
+            "p75": 2.7532882919454575,
+            "p90": 7.104157886615756,
+            "p95": 8.956270774972912,
+            "max": 10.80838366333008
+          }
+        }
+      },
+      "top_15_events_by_primary_mm3": [
+        {
+          "basin_id": "03237500",
+          "tier": "humid",
+          "huc_02": "05",
+          "area_km2": 1003.21,
+          "start_date": "2003-08-22",
+          "end_date": "2003-08-23",
+          "n_dm_days": 2,
+          "duration_span_days": 2,
+          "deficit_mm3_primary": 35.85048055304945,
+          "deficit_mm3_inclusive": 35.85048055304945
+        },
+        {
+          "basin_id": "06447000",
+          "tier": "dry",
+          "huc_02": "10",
+          "area_km2": 12849.71,
+          "start_date": "2013-10-08",
+          "end_date": "2013-10-10",
+          "n_dm_days": 3,
+          "duration_span_days": 3,
+          "deficit_mm3_primary": 35.61300064195245,
+          "deficit_mm3_inclusive": 35.61300064195245
+        },
+        {
+          "basin_id": "06452000",
+          "tier": "dry",
+          "huc_02": "10",
+          "area_km2": 25791.04,
+          "start_date": "2013-10-17",
+          "end_date": "2013-10-17",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 23.825594781425,
+          "deficit_mm3_inclusive": 23.825594781425
+        },
+        {
+          "basin_id": "08066200",
+          "tier": "semi_arid",
+          "huc_02": "12",
+          "area_km2": 364.12,
+          "start_date": "2009-05-03",
+          "end_date": "2009-05-04",
+          "n_dm_days": 2,
+          "duration_span_days": 2,
+          "deficit_mm3_primary": 20.58414934164405,
+          "deficit_mm3_inclusive": 20.58414934164405
+        },
+        {
+          "basin_id": "05466500",
+          "tier": "humid",
+          "huc_02": "07",
+          "area_km2": 1151.57,
+          "start_date": "2008-02-20",
+          "end_date": "2008-02-21",
+          "n_dm_days": 2,
+          "duration_span_days": 2,
+          "deficit_mm3_primary": 18.394860669050217,
+          "deficit_mm3_inclusive": 18.394860669050217
+        },
+        {
+          "basin_id": "05584500",
+          "tier": "humid",
+          "huc_02": "07",
+          "area_km2": 1695.67,
+          "start_date": "2008-02-20",
+          "end_date": "2008-02-20",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 17.544160577731134,
+          "deficit_mm3_inclusive": 17.544160577731134
+        },
+        {
+          "basin_id": "06360500",
+          "tier": "dry",
+          "huc_02": "10",
+          "area_km2": 12654.96,
+          "start_date": "2009-03-09",
+          "end_date": "2009-03-09",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 14.915587280377148,
+          "deficit_mm3_inclusive": 14.915587280377148
+        },
+        {
+          "basin_id": "07315700",
+          "tier": "semi_arid",
+          "huc_02": "11",
+          "area_km2": 1488.69,
+          "start_date": "2011-11-07",
+          "end_date": "2011-11-07",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 14.766263801636697,
+          "deficit_mm3_inclusive": 14.766263801636697
+        },
+        {
+          "basin_id": "03049000",
+          "tier": "humid",
+          "huc_02": "05",
+          "area_km2": 357.15,
+          "start_date": "2004-09-17",
+          "end_date": "2004-09-17",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 12.786187416547536,
+          "deficit_mm3_inclusive": 12.786187416547536
+        },
+        {
+          "basin_id": "07295000",
+          "tier": "humid",
+          "huc_02": "08",
+          "area_km2": 466.58,
+          "start_date": "2014-02-02",
+          "end_date": "2014-02-02",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 12.427226585803032,
+          "deficit_mm3_inclusive": 12.427226585803032
+        },
+        {
+          "basin_id": "01632000",
+          "tier": "humid",
+          "huc_02": "02",
+          "area_km2": 543.36,
+          "start_date": "2005-11-29",
+          "end_date": "2005-11-29",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 12.362799337921144,
+          "deficit_mm3_inclusive": 12.362799337921144
+        },
+        {
+          "basin_id": "01350000",
+          "tier": "humid",
+          "huc_02": "02",
+          "area_km2": 612.51,
+          "start_date": "2011-03-06",
+          "end_date": "2011-03-06",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 11.10716043437004,
+          "deficit_mm3_inclusive": 11.10716043437004
+        },
+        {
+          "basin_id": "07340300",
+          "tier": "humid",
+          "huc_02": "11",
+          "area_km2": 230.43,
+          "start_date": "2013-05-30",
+          "end_date": "2013-05-30",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 10.983838808519842,
+          "deficit_mm3_inclusive": 10.983838808519842
+        },
+        {
+          "basin_id": "07295000",
+          "tier": "humid",
+          "huc_02": "08",
+          "area_km2": 466.58,
+          "start_date": "2009-01-06",
+          "end_date": "2009-01-06",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 10.79587032301426,
+          "deficit_mm3_inclusive": 10.79587032301426
+        },
+        {
+          "basin_id": "02464000",
+          "tier": "humid",
+          "huc_02": "03",
+          "area_km2": 578.94,
+          "start_date": "2004-07-27",
+          "end_date": "2004-07-27",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 10.774753068258764,
+          "deficit_mm3_inclusive": 10.774753068258764
+        }
+      ]
+    },
+    "gpid_clamped_loose_0.020_shock_regime": {
+      "regime": "shock_plus35pct_not_comparable_to_nominal",
+      "source_npz_prefix": "u_gpid_clamped_loose_0020_shk",
+      "comparable_to_nominal": false,
+      "total_dual_miss_days": 328,
+      "total_events": 290,
+      "basins_with_events": 155,
+      "basins_zero_events_null": 468,
+      "total_deficit_mm3_primary": 809.6808079521418,
+      "total_deficit_mm3_inclusive": 818.3771307292366,
+      "inclusive_minus_primary_mm3": 8.696322777094792,
+      "per_event_basin_primary_mm3": {
+        "n": 155,
+        "mean": 5.223747148078337,
+        "median": 3.1257734406852724,
+        "p75": 7.10981243338108,
+        "p90": 13.59695924284601,
+        "p95": 19.973853566679,
+        "max": 35.101089191960995
+      },
+      "per_event_basin_inclusive_mm3": {
+        "n": 155,
+        "mean": 5.279852456317658,
+        "median": 3.1257734406852724,
+        "p75": 7.288075617084504,
+        "p90": 14.211287994156713,
+        "p95": 19.973853566679,
+        "max": 35.101089191960995
+      },
+      "per_event_primary_mm3": {
+        "n": 290,
+        "mean": 2.79200278604187,
+        "median": 1.5371723510518671,
+        "p75": 3.3637379808886347,
+        "p90": 6.705152641541067,
+        "p95": 10.152555544963363,
+        "max": 35.101089191960995
+      },
+      "per_event_inclusive_mm3": {
+        "n": 290,
+        "mean": 2.8219901059628865,
+        "median": 1.5371723510518671,
+        "p75": 3.510558906933069,
+        "p90": 6.853843061549188,
+        "p95": 10.206480024759296,
+        "max": 35.101089191960995
+      },
+      "by_tier": {
+        "dry": {
+          "basins_with_events": 25,
+          "total_events": 49,
+          "total_deficit_mm3_primary": 151.02305106531188,
+          "total_deficit_mm3_inclusive": 158.8111823646359,
+          "per_event_basin_primary_quantiles": {
+            "n": 25,
+            "mean": 6.0409220426124755,
+            "median": 2.5976025188881158,
+            "p75": 7.030606811554432,
+            "p90": 18.200520754534733,
+            "p95": 23.242021239714614,
+            "max": 28.622743469919264
+          }
+        },
+        "semi_arid": {
+          "basins_with_events": 13,
+          "total_events": 18,
+          "total_deficit_mm3_primary": 75.18987073860885,
+          "total_deficit_mm3_inclusive": 75.18987073860885,
+          "per_event_basin_primary_quantiles": {
+            "n": 13,
+            "mean": 5.783836210662219,
+            "median": 3.6940174169230464,
+            "p75": 7.905573758807182,
+            "p90": 13.352973729897265,
+            "p95": 16.847008706046932,
+            "max": 20.345868012378215
+          }
+        },
+        "humid": {
+          "basins_with_events": 110,
+          "total_events": 213,
+          "total_deficit_mm3_primary": 567.2617583472953,
+          "total_deficit_mm3_inclusive": 567.2617583472953,
+          "per_event_basin_primary_quantiles": {
+            "n": 110,
+            "mean": 5.156925075884505,
+            "median": 3.3807761306816335,
+            "p75": 7.140490054324269,
+            "p90": 13.02570443683398,
+            "p95": 18.17758485900614,
+            "max": 35.101089191960995
+          }
+        },
+        "snow": {
+          "basins_with_events": 7,
+          "total_events": 10,
+          "total_deficit_mm3_primary": 16.20612780092597,
+          "total_deficit_mm3_inclusive": 17.114319278696776,
+          "per_event_basin_primary_quantiles": {
+            "n": 7,
+            "mean": 2.3151611144179958,
+            "median": 0.2085751366496086,
+            "p75": 2.588406515321732,
+            "p90": 6.840047788614276,
+            "p95": 8.719639114415164,
+            "max": 10.599230440216065
+          }
+        }
+      },
+      "top_15_events_by_primary_mm3": [
+        {
+          "basin_id": "03237500",
+          "tier": "humid",
+          "huc_02": "05",
+          "area_km2": 1003.21,
+          "start_date": "2003-08-22",
+          "end_date": "2003-08-23",
+          "n_dm_days": 2,
+          "duration_span_days": 2,
+          "deficit_mm3_primary": 35.101089191960995,
+          "deficit_mm3_inclusive": 35.101089191960995
+        },
+        {
+          "basin_id": "06447000",
+          "tier": "dry",
+          "huc_02": "10",
+          "area_km2": 12849.71,
+          "start_date": "2013-10-08",
+          "end_date": "2013-10-10",
+          "n_dm_days": 3,
+          "duration_span_days": 3,
+          "deficit_mm3_primary": 28.622743469919264,
+          "deficit_mm3_inclusive": 28.622743469919264
+        },
+        {
+          "basin_id": "06452000",
+          "tier": "dry",
+          "huc_02": "10",
+          "area_km2": 25791.04,
+          "start_date": "2013-10-17",
+          "end_date": "2013-10-17",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 21.163157102456093,
+          "deficit_mm3_inclusive": 21.163157102456093
+        },
+        {
+          "basin_id": "08066200",
+          "tier": "semi_arid",
+          "huc_02": "12",
+          "area_km2": 364.12,
+          "start_date": "2009-05-03",
+          "end_date": "2009-05-04",
+          "n_dm_days": 2,
+          "duration_span_days": 2,
+          "deficit_mm3_primary": 20.345868012378215,
+          "deficit_mm3_inclusive": 20.345868012378215
+        },
+        {
+          "basin_id": "05466500",
+          "tier": "humid",
+          "huc_02": "07",
+          "area_km2": 1151.57,
+          "start_date": "2008-02-20",
+          "end_date": "2008-02-21",
+          "n_dm_days": 2,
+          "duration_span_days": 2,
+          "deficit_mm3_primary": 18.051574569448828,
+          "deficit_mm3_inclusive": 18.051574569448828
+        },
+        {
+          "basin_id": "05584500",
+          "tier": "humid",
+          "huc_02": "07",
+          "area_km2": 1695.67,
+          "start_date": "2008-02-20",
+          "end_date": "2008-02-20",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 16.872426781246663,
+          "deficit_mm3_inclusive": 16.872426781246663
+        },
+        {
+          "basin_id": "07315700",
+          "tier": "semi_arid",
+          "huc_02": "11",
+          "area_km2": 1488.69,
+          "start_date": "2011-11-07",
+          "end_date": "2011-11-07",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 14.514435835159421,
+          "deficit_mm3_inclusive": 14.514435835159421
+        },
+        {
+          "basin_id": "06360500",
+          "tier": "dry",
+          "huc_02": "10",
+          "area_km2": 12654.96,
+          "start_date": "2009-03-09",
+          "end_date": "2009-03-09",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 13.756566232652663,
+          "deficit_mm3_inclusive": 13.756566232652663
+        },
+        {
+          "basin_id": "03049000",
+          "tier": "humid",
+          "huc_02": "05",
+          "area_km2": 357.15,
+          "start_date": "2004-09-17",
+          "end_date": "2004-09-17",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 12.76855136926174,
+          "deficit_mm3_inclusive": 12.76855136926174
+        },
+        {
+          "basin_id": "01632000",
+          "tier": "humid",
+          "huc_02": "02",
+          "area_km2": 543.36,
+          "start_date": "2005-11-29",
+          "end_date": "2005-11-29",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 12.19853087036133,
+          "deficit_mm3_inclusive": 12.19853087036133
+        },
+        {
+          "basin_id": "07295000",
+          "tier": "humid",
+          "huc_02": "08",
+          "area_km2": 466.58,
+          "start_date": "2014-02-02",
+          "end_date": "2014-02-02",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 11.22034291703224,
+          "deficit_mm3_inclusive": 11.22034291703224
+        },
+        {
+          "basin_id": "07340300",
+          "tier": "humid",
+          "huc_02": "11",
+          "area_km2": 230.43,
+          "start_date": "2013-05-30",
+          "end_date": "2013-05-30",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 10.93390092886448,
+          "deficit_mm3_inclusive": 10.93390092886448
+        },
+        {
+          "basin_id": "02464000",
+          "tier": "humid",
+          "huc_02": "03",
+          "area_km2": 578.94,
+          "start_date": "2004-07-27",
+          "end_date": "2004-07-27",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 10.504748825383189,
+          "deficit_mm3_inclusive": 10.504748825383189
+        },
+        {
+          "basin_id": "08086212",
+          "tier": "dry",
+          "huc_02": "12",
+          "area_km2": 1584.82,
+          "start_date": "2002-04-25",
+          "end_date": "2002-04-25",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 10.282873264923541,
+          "deficit_mm3_inclusive": 10.282873264923541
+        },
+        {
+          "basin_id": "07295000",
+          "tier": "humid",
+          "huc_02": "08",
+          "area_km2": 466.58,
+          "start_date": "2009-01-06",
+          "end_date": "2009-01-06",
+          "n_dm_days": 1,
+          "duration_span_days": 1,
+          "deficit_mm3_primary": 10.277915289702415,
+          "deficit_mm3_inclusive": 10.277915289702415
+        }
+      ]
+    }
+  }
+}

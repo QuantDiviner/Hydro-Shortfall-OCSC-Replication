@@ -1,0 +1,281 @@
+{
+  "schema": "hydro-shortfall-ocsc-freeze-manifest/1",
+  "issued_by_experiment": "exp001_theory_and_dev48_freeze",
+  "issued_at": "2026-11-19T13:57:33Z",
+  "construct_signature": "7b838c7d54081abcecb6f296412267255d8eb8629d973cc6a1c169996d9aed05",
+  "mechanism_signature": "2c346ec3900a4931b3504d38852aff2411a162de564442cd521ebc6a3fcbc1f8",
+  "entrypoints": {
+    "src/ocsc/db_ocsc.py::run_db_ocsc_basin": "fcd8473a9005fd472b050ac2d83c4681135f7b30fd80062aa6392ea5bec92f1e",
+    "src/ocsc/envelope.py::upper_bound_u": "c185c307cf0ec626a09c40daeb154c13ed097a9aaa5f6b2ad478d4a346b86eb8"
+  },
+  "pipeline_files": {
+    "src/ocsc/envelope.py": "c185c307cf0ec626a09c40daeb154c13ed097a9aaa5f6b2ad478d4a346b86eb8",
+    "src/ocsc/gates.py": "5678e333df9c140dce3d557630cbcd1b75388e6fc940fe50f1c35585ee3a4cfb",
+    "src/ocsc/db_ocsc.py": "fcd8473a9005fd472b050ac2d83c4681135f7b30fd80062aa6392ea5bec92f1e",
+    "src/baselines/runners.py": "5f63a854d4638eb5b8252ee95f86cac7405b6f12d07d2880bbcd04fd11c298cb",
+    "src/evaluation/metrics.py": "c853a73a4a7e5fad96eaf1def195265bf7205b8d5473e69fb4c69987aae332b5",
+    "src/evaluation/stats.py": "2fcba2532fc45900b6463b064cbe23a0917a39976334c9fd0cb9c142df547b07",
+    "experiments/exp001_theory_and_dev48_freeze/run_exp001.py": "5353b10eb82c4999456359d0217b09df98002ea0fb13d4b79df1bcc11b673eba"
+  },
+  "pipeline_contract": {
+    "evaluation_entrypoint": "experiments/exp001_theory_and_dev48_freeze/run_exp001.py",
+    "pipeline_files": [
+      "src/ocsc/envelope.py",
+      "src/ocsc/gates.py",
+      "src/ocsc/db_ocsc.py",
+      "src/baselines/runners.py",
+      "src/evaluation/metrics.py",
+      "src/evaluation/stats.py"
+    ],
+    "hyperparameters": null,
+    "preprocessing": null,
+    "method_config": null
+  },
+  "confirmation_protocol": {
+    "candidate_id": "db_ocsc_max_lower_projected_piecewise_k1",
+    "candidate_version": "v1.0",
+    "lineage_id": "hydro-shortfall-ocsc-camels-us-671",
+    "claim": {
+      "id": "blind623_continental_evaluation",
+      "statement": "Evaluate frozen DB-OCSC (kappa=1.0, B=1.0, alpha_b=0.02, alpha_g=0.03, eta_b=0.05, eta_g=0.10, C0_SCALE=0.05, EPS_LOG=0.01, binary hydro_union gate, empirical causal warm-start) once on 623 sealed blind confirmation basins against 17 literature-faithful and common-component baselines under three-layer criteria G1-G4 and explicit four-state classification (Full Statistical Support / Gray Zone / Inestimable / Unsupported)."
+    },
+    "data": {
+      "evaluation": [
+        {
+          "data_id": "camels_us_holdout623_exp002_seed42_plus_loro18_and_exp009_5seeds",
+          "source_id": "camels_us_v1p2_neuralhydrology_seed42",
+          "split_unit": "hydrologic_basin_huc02",
+          "access_history": "held_out_zero_retuning_confirmation",
+          "training_boundary": "Upstream LSTM trained strictly on historical training period; dev48 (48 basins) frozen separately for hyperparameter lock; 623 confirmation basins held out from all algorithm/hyperparameter selection",
+          "preprocessing": "Causal Daymet P_3d and M_3d proxies with calibration-only quantiles (q85, p90, m85 with n_pos>=30 zero-snow guard) and S_b = cal_q95 + 0.05; invalid days (NaN/missing or negative USGS Q_obs, NaN Q_hat, or NaN gate forcing) skip state update and are excluded from pathwise shortfall ledger support counts N_b/N_g and all metric denominators; finite negative Q_hat clipped to 0"
+        }
+      ]
+    },
+    "candidate": {
+      "code_manifest": [
+        "src/ocsc/envelope.py",
+        "src/ocsc/gates.py",
+        "src/ocsc/db_ocsc.py",
+        "src/baselines/runners.py",
+        "src/evaluation/metrics.py",
+        "src/evaluation/stats.py"
+      ],
+      "dependencies": "Python >= 3.10 (tested on Python 3.11; numpy>=1.24, scipy>=1.10, matplotlib>=3.6, pyyaml>=6.0)",
+      "config": {
+        "kappa": 1.0,
+        "B": 1.0,
+        "alpha_b": 0.02,
+        "alpha_g": 0.03,
+        "eta_b": 0.05,
+        "eta_g": 0.1,
+        "EPS_LOG": 0.01,
+        "C0_SCALE": 0.05,
+        "ALPHA_01": 0.1,
+        "EXP_CAP": 20.0
+      },
+      "training_rule": "No neural network retraining; causal calibration-period warm-start only on split==cal",
+      "tuning_rule": "Zero post-hoc tuning on confirmation basins; all hyperparameters frozen on dev48",
+      "baselines": [
+        "split_cp_global",
+        "split_cp_basin",
+        "offline_crc_002",
+        "offline_crc_001",
+        "offline_dual_crc_sweep",
+        "aci_01_log",
+        "dtaci_01",
+        "agaci_01",
+        "sb_ocsc_sweep",
+        "pid_risk_sweep",
+        "gpid_unclamped_sweep",
+        "gpid_clamped_sweep",
+        "gpid_clamped_loose_sweep",
+        "rolling_rc_original",
+        "p6_explicit_unproj",
+        "p6_eq3_unproj",
+        "db_ocsc_add",
+        "db_ocsc_max_soft05",
+        "capped_exp_k20",
+        "fixed_seasonal_gate",
+        "random_seasonal_gate",
+        "rolling_residual_recal"
+      ],
+      "compute_budget": "Local Apple Silicon CPU vectorized replay (<15 min total for 623 basins x 17+ methods + 1000 bootstrap)"
+    },
+    "slices": {
+      "climate_tiers": [
+        "dry",
+        "semi_arid",
+        "humid",
+        "snow"
+      ],
+      "subperiods": [
+        "full_WY2001_2014",
+        "early_WY2001_2007",
+        "late_WY2008_2014"
+      ],
+      "regimes": [
+        "nominal",
+        "bias_shock_plus35pct"
+      ]
+    },
+    "metrics": {
+      "primary": "hf95 (bounded normalized excess shortfall on Q_t > q95_cal) co-reported with untruncated Z_H, sat_freq Pr(Z>B), tail_residual (Z-B)_+, tier_hf95_range, worst_tier R_max, mean_w, p95_of_p95_w, p99_w_p95, single_day_max_w, exp_cap_hit_rate",
+      "direction": "lower_is_better_for_shortfall_and_width",
+      "decision_rule": "Four-state confirmation verdict per family H1-H6: (1) Inestimable if common support fails (inestimable_out_of_common_support; e.g. empty risk-constrained set {g in od_sweep: hf95(g) <= hf95(db)} for H4), bootstrap feasibility < 0.95 entry gate (inestimable_bootstrap_support_instability), or denominator < 1e-12 (inestimable_zero_denominator); (2) Full Statistical Support if all components meet G2-G4 practical bars, max(p_Holm_HUC, p_Holm_WY) < 0.0125 (small-cluster conservative per-dimension threshold alpha_dim = alpha_FWER_one/2 = 0.0125 targeting nominal one-sided FWER 0.025 per Supplementary Section S2.6), and all components' unadjusted two-sided 95% CI lower bounds > 0 (conservative uncertainty guard, not mathematically equivalent to Holm); (3) Gray Zone if practical bars pass without statistical support (including when feasibility-implied p_min > 0.0125); (4) Unsupported otherwise. Zero extrapolation, zero cross-basin quantile interpolation, selected g* & realized risk gap reported for H4, and infeasible bootstrap draws retained and counted conservatively as non-rejecting.",
+      "uncertainty": "HUC-02 regional cluster bootstrap (B=1000, 18 HUC-02 regions) and post-run synchronized water-year trajectory block bootstrap (B=1000, 14 water years WY2001-2014, conditional on historical online trajectories), fixed seed=42"
+    },
+    "search_inference": {
+      "comparison_family": [
+        "H1_db_ocsc_max_vs_sb_ocsc_isowidth_nominal_hf95",
+        "H2_db_ocsc_max_vs_pid_risk_isowidth_nominal_hf95",
+        "H3_db_ocsc_max_vs_gpid_unclamped_0015_and_clamped_loose_0020_nominal_and_shock_iut4",
+        "H4_db_ocsc_max_vs_offline_dual_crc_risk_constrained_discrete_comparison_iut3",
+        "H5_db_ocsc_max_vs_split_cp_basin_dtaci_agaci_iut6_tier_range_and_worst_tier_Rmax",
+        "H6_db_ocsc_max_vs_capped_exp_k20_iut6_tail_width_and_shifted_5pct_ni"
+      ],
+      "hypotheses_detail": {
+        "H1": {
+          "matching": "isowidth_linear_interp_mean_hf95_strict_common_support_exit",
+          "aggregation": "single_component",
+          "components": [
+            {
+              "id": "H1.1",
+              "stat": "hf95_sb(x*) - hf95_db",
+              "null": "<= 0",
+              "practical_bar": "rel_drop >= 0.15"
+            }
+          ]
+        },
+        "H2": {
+          "matching": "isowidth_linear_interp_mean_hf95_strict_common_support_exit",
+          "aggregation": "single_component",
+          "components": [
+            {
+              "id": "H2.1",
+              "stat": "hf95_pid(x*) - hf95_db",
+              "null": "<= 0",
+              "practical_bar": "rel_drop >= 0.15"
+            }
+          ]
+        },
+        "H3": {
+          "matching": "fixed_named_variants",
+          "aggregation": "iut_max_p_across_4_components",
+          "components": [
+            {
+              "id": "H3.1",
+              "stat": "hf95_gpid_u_norm - hf95_db_norm",
+              "null": "<= 0",
+              "practical_bar": "> 0"
+            },
+            {
+              "id": "H3.2",
+              "stat": "0.05 - (mean_w_db_norm - mean_w_gpid_u_norm)/mean_w_gpid_u_norm",
+              "null": "<= 0 (5% shifted NI)",
+              "practical_bar": "rel_inc <= 0.05"
+            },
+            {
+              "id": "H3.3",
+              "stat": "ex15_gpid_c_shk - ex15_db_shk",
+              "null": "<= 0",
+              "practical_bar": "> 0"
+            },
+            {
+              "id": "H3.4",
+              "stat": "0.05 - (mean_log1p_ZH_db_shk - mean_log1p_ZH_gpid_c_shk)/mean_log1p_ZH_gpid_c_shk",
+              "null": "<= 0 (5% shifted NI on strictly monotone unbounded mean log1p(Z_H))",
+              "practical_bar": "raw_ZH_rel_inc <= 0.05 AND log1p_ZH_rel_inc <= 0.05"
+            }
+          ]
+        },
+        "H4": {
+          "matching": "risk_constrained_od_sweep_feasible_set_hf95_le_rstar_tau0_argmin_mean_w_tiebreak_p95p95w_ex15_alphag_exit_if_empty_no_quantile_interp_report_gstar_and_risk_gap",
+          "aggregation": "iut_max_p_across_3_components",
+          "components": [
+            {
+              "id": "H4.1",
+              "stat": "p95p95w_od(g*) - p95p95w_db",
+              "null": "<= 0",
+              "practical_bar": "rel_drop >= 0.20"
+            },
+            {
+              "id": "H4.2",
+              "stat": "mean_w_od(g*) - mean_w_db",
+              "null": "<= 0",
+              "practical_bar": "rel_drop >= 0.10"
+            },
+            {
+              "id": "H4.3",
+              "stat": "ex15_od(g*) - ex15_db",
+              "null": "<= 0",
+              "practical_bar": "rel_drop >= 0.50"
+            }
+          ]
+        },
+        "H5": {
+          "matching": "fixed_three_01_families",
+          "aggregation": "iut_max_p_across_6_components_3families_x_2metrics",
+          "components": [
+            {
+              "id": "H5.m.a",
+              "stat": "tier_range_m - tier_range_db for m in {split_cp_basin, dtaci_01, agaci_01}",
+              "null": "<= 0",
+              "practical_bar": "rel_drop_vs_min_family >= 0.40"
+            },
+            {
+              "id": "H5.m.b",
+              "stat": "worst_tier_Rmax_m - worst_tier_Rmax_db for m in {split_cp_basin, dtaci_01, agaci_01}",
+              "null": "<= 0",
+              "practical_bar": "> 0"
+            }
+          ]
+        },
+        "H6": {
+          "matching": "fixed_capped_exp_k20_both_scenarios",
+          "aggregation": "iut_max_p_across_6_components_2scenarios_x_3metrics",
+          "components": [
+            {
+              "id": "H6.s.1",
+              "stat": "p99wp95_exp_s - p99wp95_db_s for s in {norm, shk}",
+              "null": "<= 0",
+              "practical_bar": "> 0"
+            },
+            {
+              "id": "H6.s.2",
+              "stat": "maxw_exp_s - maxw_db_s for s in {norm, shk}",
+              "null": "<= 0",
+              "practical_bar": "> 0"
+            },
+            {
+              "id": "H6.s.3",
+              "stat": "0.05 - (mean_log1p_ZH_db_s - mean_log1p_ZH_exp_s)/mean_log1p_ZH_exp_s for s in {norm, shk}",
+              "null": "<= 0 (5% shifted NI on strictly monotone unbounded mean log1p(Z_H))",
+              "practical_bar": "raw_ZH_rel_inc <= 0.05 AND log1p_ZH_rel_inc <= 0.05"
+            }
+          ]
+        }
+      },
+      "boundary_h0_diagnostic": {
+        "role": "coarse_grained_pipeline_calibration_diagnostic_not_asymptotic_proof",
+        "outer_M": 200,
+        "inner_B": 200,
+        "seed": 42,
+        "resampling_unit": "dev48 basin-by-water-year summary matrices resampled by HUC-02 cluster and by synchronized WY block (no symmetry sign-flip assumption)",
+        "scenarios": [
+          "DGP-Comp-Match (data-layer rescaled H1 isowidth & H4.1 risk-constrained matching with full grid switching inside every MC draw and inner bootstrap)",
+          "DGP-Comp-NI (data-layer monotone power-rescaled (1+Z_H)^c-1 on H6.norm.3 setting population mean log1p(Z_H) exactly at +5% NI boundary with full ratio recomputation)",
+          "DGP-IUT-LFC-H4 (least-favorable IUT: H4.1 at exact boundary 0, H4.2/H4.3 strongly under H1 via 0.25x scaling)",
+          "DGP-IUT-LFC-H3 (least-favorable IUT: H3.2 at exact +5% NI boundary 0, H3.1/H3.3/H3.4 strongly under H1 via 0.25x scaling)"
+        ],
+        "pass_gate": "empirical_rejection <= 0.06 and clopper_pearson_95_lower <= 0.025 across all 4 scenarios in both HUC-02 and WY dimensions; verified on the 48-basin design subset prior to 623-basin blind evaluation"
+      },
+      "dependence": "Spatial dependence across basins within 18 HUC-02 regions and cross-basin temporal synchronization across 14 water years",
+      "multiplicity": "Intra-family IUT max-p aggregation, followed by fixed-family-size (m=6) Holm-Bonferroni across all 6 pre-registered families H1-H6 separately in HUC-02 and WY dimensions using small-cluster conservative per-dimension threshold alpha_dim = 0.0125 (= alpha_FWER_one/2 targeting nominal one-sided FWER 0.025 per Supplementary Section S2.6; Inestimable/None families conservatively ranked at p=1.0 internally so m never shrinks; unadjusted two-sided 95% CIs reported for uncertainty and as an additional conservative guard, not equivalent to Holm), merged via conservative max(p_Holm_HUC, p_Holm_WY) < 0.0125; component p-values use max(percentile_p, centered_null_p) with infeasible bootstrap draws retained and conservatively counted as non-rejecting",
+      "adaptive_access": "Disallowed on the 623 blind evaluation catchments; zero-retuning evaluation only; zero-event basins and <1e-12 denominators marked null/inestimable (never zero-filled)"
+    },
+    "stopping": {
+      "max_evaluations": 1,
+      "on_error": "Halt and report honestly without post-hoc hyperparameter adjustment; only pure engineering bugs prior to inspecting scientific outcomes may be repaired under audit"
+    }
+  }
+}

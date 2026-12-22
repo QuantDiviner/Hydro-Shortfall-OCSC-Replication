@@ -1,0 +1,59 @@
+{
+  "experiment_id": "exp003_drought_windup_and_dualmiss_audit",
+  "n_basins_audited": 623,
+  "shared_npz_sha256_verified": 1,
+  "shared_npz_sha256": "0191c548e6edd58032e640f195d433bcbf95f79240df956b7fdd3ac327e97ee4",
+  "frozen_src_integrity_verified": 1,
+  "drifted_frozen_files": [],
+  "projected_negative_state_violations": 0,
+  "max_prop5_bridge_identity_err": 3.552713678800501e-15,
+  "input_verification": {
+    "area_gages2_source": "data/external/camels_us/camels_topo.txt",
+    "area_gages2_basins_checked": 623,
+    "area_gages2_vs_exp002_max_abs_diff_km2": 0.0,
+    "cal_thresholds_recomputation_source": "data/raw/camels_us_hindcasts/validation_results_exp002_seed42.p (exact run_exp002.py valid_cal & np.quantile 0.95/0.99 + C0_SCALE=0.05)",
+    "exp002_basin_parity_623_basins": {
+      "n_valid_days_mismatches": 0,
+      "w_sum_val_max_abs_err": 0.0,
+      "uncond_emp_max_abs_err": 2.7615632697264303e-10,
+      "gated_emp_max_abs_err": 1.4125297390088498e-09,
+      "hf95_max_abs_err": 1.1431236568437697e-08,
+      "hf95_untruncated_max_abs_err": 9.862544203542711e-08
+    },
+    "exp002_continental_hf99_recomputed": 0.2489537530440684,
+    "exp002_continental_hf99_upstream": 0.24895375319241753,
+    "exp002_continental_hf99_abs_err": 1.4834913852901366e-10,
+    "exp002_continental_hf99_untruncated_recomputed": 0.8043473762358425,
+    "exp002_continental_hf99_untruncated_upstream": 0.8043473761291278,
+    "exp002_continental_hf99_untruncated_abs_err": 1.0671474814927251e-10
+  },
+  "n_drought_episodes": 4939,
+  "n_drought_to_flood_transition_events": 2135,
+  "basins_with_drought_transition": 591,
+  "basins_zero_drought_transition_null": 32,
+  "dbm_transition_event_mean_ell": 0.20107280325349644,
+  "p6_eq3_unproj_transition_event_mean_ell": 0.2032283148693427,
+  "p6_explicit_unproj_transition_event_mean_ell": 0.20358078556778525,
+  "p6_eq3_unproj_transition_lockout_rate": 0.5995316159250585,
+  "p6_explicit_unproj_u_below_qt_rate": 0.33048381749379796,
+  "p6_explicit_unproj_u_zero_collapse_rate": 0.10437459272215935,
+  "dbm_q95_gate_miss_contribution_share": 0.17101645635509052,
+  "dbm_q95_gate_miss_contribution_share_pooled": 0.20669365898013484,
+  "dbm_q99_dual_miss_total_deficit_mm3": 850.1334659864807,
+  "dbm_q99_dual_miss_total_deficit_mm3_inclusive": 858.8744165558957,
+  "dbm_q99_dual_miss_events": 290,
+  "dbm_q99_dual_miss_basins_with_events": 155,
+  "q99_total_deficit_mm3_primary_nominal_7methods": {
+    "db_ocsc_max": 850.1334659864807,
+    "p6_explicit_unproj": 854.7165668079627,
+    "p6_eq3_unproj": 861.4746397217655,
+    "db_ocsc_add": 851.1911278993208,
+    "gpid_unclamped_0.015": 834.9703447448975,
+    "off_dual_0.020_0.030": 848.8054624480777,
+    "capped_exp_k20": 849.897527425323
+  },
+  "q99_total_deficit_mm3_primary_shock_reference_only": {
+    "gpid_clamped_loose_0.020_shock_regime": 809.6808079521418
+  },
+  "wall_time_seconds": 40.642
+}

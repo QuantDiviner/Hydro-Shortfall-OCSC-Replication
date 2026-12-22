@@ -1,0 +1,9 @@
+Diagnostic,Regime / Method,Primary Metric,Reference / Delta
+"Drought transitions ($n = 2{,}135$)",DB-OCSC (projected),0.00% lockout,mean loss 0.2011
+"Drought transitions ($n = 2{,}135$)",Unproj. mult.-gate,59.95% lockout,mean loss 0.2032
+"Drought transitions ($n = 2{,}135$)",Unproj. explicit-state,49.09% lockout,33.05% below forecast
+$Q_{99}$ dual-miss (290 events),Per-event median [IQR],"1.58 [0.46, 3.64] $\text{Mm}^3$",depth 12.0 mm; total 850.1 $\text{Mm}^3$
+18-fold LORO ($n = 671$),Gauged cold-start online,$R_{95}^{\text{trunc}} = 0.1657$,$\bar{W} = 0.838\;\text{mm d}^{-1}$
+18-fold LORO ($n = 671$),Strictly ungauged static,$R_{95}^{\text{trunc}} = 0.2384$,+43.8% vs. gauged
+In-region telemetry lag ($n = 623$),1 d / 3 d delay,0.1293 / 0.1307,+1.07% / +2.12%
+"5-seed LSTM ($n = 623$, mean $\pm$ SD)",Nominal / +35% shock,0.1282 $\pm$ 0.0007,0.1415 $\pm$ 0.0007

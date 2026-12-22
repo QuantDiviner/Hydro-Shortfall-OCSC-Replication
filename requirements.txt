@@ -1,0 +1,7 @@
+# Core benchmark, statistical evaluation, and plotting dependencies (tested on Python 3.11)
+# Note: The core post-processing module (`hydro_shortfall_ocsc` / `src/ocsc/`) uses only the Python standard library.
+# Replaying raw NeuralHydrology `.p` archives additionally uses `pandas`, `xarray`, and `neuralhydrology` (`pip install ".[upstream]"`).
+numpy>=1.24.0
+scipy>=1.10.0
+matplotlib>=3.6.0
+pyyaml>=6.0

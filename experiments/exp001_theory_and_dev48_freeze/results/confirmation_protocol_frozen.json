@@ -1,0 +1,1011 @@
+{
+  "protocol_version": "v6-frozen-pre-blind623",
+  "frozen_from_experiment": "exp001_theory_and_dev48_freeze",
+  "matching_rules": {
+    "H1_H2_isowidth": "Linear interpolation of basin-mean hf95 strictly within [min mean_w, max mean_w]; ties keep lower hf95; strict exit as inestimable_out_of_common_support outside support; zero extrapolation.",
+    "H4_risk_constrained_od_sweep": "Risk-constrained discrete comparison on F(r*)={g in od_sweep: hf95(g)<=r*} with tau_r=0.0; select argmin mean_w (tie-break: p95_w_p95, ex15, alpha_g); zero cross-basin quantile interpolation; strict exit as inestimable_out_of_common_support if empty; always report selected g* and realized risk gap r*-hf95(g*).",
+    "bootstrap_infeasibility": "Never drop infeasible bootstrap draws; retain in denominator B+1 and conservatively count as non-rejecting (+1 in p-value numerator, -inf in lower CI bound); min(rho_HUC, rho_WY) >= 0.95 is entry gate (below exits as inestimable_bootstrap_support_instability); always report feasibility-implied p_min."
+  },
+  "inference_rules": {
+    "bootstrap_B": 1000,
+    "bootstrap_seed": 42,
+    "dimensions": [
+      "HUC-02 regional cluster bootstrap",
+      "post-run synchronized water-year trajectory block bootstrap (conditional on historical online trajectories)"
+    ],
+    "component_p": "max(percentile_one_sided_p, centered_null_one_sided_p)",
+    "ni_estimand": "H3.4, H6.norm.3, and H6.shk.3 test 5% statistical non-inferiority on strictly monotone unbounded mean log1p(Z_H) jointly with <=+5% practical bars on BOTH raw arithmetic mean Z_H AND mean log1p(Z_H).",
+    "intra_family_aggregation": "Intersection-Union Test (IUT): max component p-value within each composite family",
+    "cross_family_multiplicity": "Fixed-family-size (m=6) Holm-Bonferroni across all 6 pre-registered families H1-H6 separately per dimension using small-cluster conservative per-dimension threshold alpha_dim = 0.0125 (= alpha_FWER_one / 2 targeting nominal one-sided FWER 0.025, per plan Supplementary Section S2.6 after WY2001 single-year skewness diagnosis on G_WY=14 blocks; Inestimable/None families ranked at p=1.0 internally so m never shrinks; unadjusted two-sided 95% CIs reported for uncertainty and as an additional conservative guard, not equivalent to Holm)",
+    "verdicts": [
+      "Full Statistical Support",
+      "Gray Zone",
+      "Inestimable",
+      "Unsupported"
+    ]
+  },
+  "event_and_missingness_rules": {
+    "invalid_day_rule": "NaN/missing or negative USGS Q_obs, NaN Q_hat, or NaN gate forcing -> valid_t=False; skip state update and exclude from pathwise shortfall ledger support counts N_b/N_g and all metric denominators; finite negative Q_hat clipped to 0.",
+    "zero_denominator_rule": "Denominator < 1e-12 -> null (inestimable_zero_denominator), never zero-filled.",
+    "q99_dual_miss_merge": "D_t = 1{valid_t & w_t=0 & Q_t>cal_q99}; merge consecutive D_t=1 days with t_{k+1}-t_k <= 2 (at most 1 intervening day); primary Mm3 deficit sums over D_t=1 days only, inclusive span reported as sensitivity.",
+    "drought_to_flood": "180-day trailing precipitation sum standardized by calibration-only DOY +/-15d circular climatology (std floor 1e-6); drought = >=60 consecutive valid days with z<-1.0; transition flood = first Q_t>cal_q95 within 1..180d after end; non-drought comparator = same-tier Q_t>cal_q95 with z>=-0.5 and no drought ending in prior 180d."
+  },
+  "design_subset_variance_stabilization": {
+    "stabilization_id": "log1p_zh_variance_stabilization",
+    "trigger": "First-pass dev48 boundary-H0 diagnostic caught HUC-02 DGP-Comp-NI empirical Type-I inflation (0.315, 63/200) on raw arithmetic mean of unbounded Z_H, driven by single-basin heavy-tail skewness (-2.27 across 13 dev48 HUC-02 clusters from dry basin 08079600: Z_H_db=3.31 vs Z_H_exp=2.01, omitted in (12/13)^13=35.3% of cluster draws).",
+    "remedy": "Stabilize the bootstrap NI test statistics for H3.4, H6.norm.3, and H6.shk.3 using strictly monotone unbounded log1p(Z_H) = log(1 + Z_H) (retaining 100% of extreme tail outliers without clipping) while keeping BOTH raw arithmetic mean Z_H <= +5% AND log1p(Z_H) <= +5% as joint practical requirements.",
+    "zero_holdout_exposure_verified": true
+  },
+  "dev48_rehearsal_descriptive_only": {
+    "H1": {
+      "inestimable_reason": null,
+      "practical_pass": true,
+      "practical_detail": {
+        "rel_drop": 0.2778858530576926
+      },
+      "match_feasible_rate_huc": 1.0,
+      "match_feasible_rate_wy": 1.0,
+      "p_min_implied_huc": 0.000999000999000999,
+      "p_min_implied_wy": 0.000999000999000999,
+      "p_iut_huc": 0.000999000999000999,
+      "p_iut_wy": 0.000999000999000999,
+      "components_huc": {
+        "H1.1": {
+          "obs": 0.05220612559590418,
+          "p_pct": 0.000999000999000999,
+          "p_cent": 0.000999000999000999,
+          "p_cons": 0.000999000999000999,
+          "ci95_lo": 0.03700138376241484,
+          "ci95_hi": 0.06202550775826976,
+          "ci95_lo_gt_0": true,
+          "feasible_rate": 1.0,
+          "p_min_implied": 0.000999000999000999
+        }
+      },
+      "components_wy": {
+        "H1.1": {
+          "obs": 0.05220612559590418,
+          "p_pct": 0.000999000999000999,
+          "p_cent": 0.000999000999000999,
+          "p_cons": 0.000999000999000999,
+          "ci95_lo": 0.04721964180914878,
+          "ci95_hi": 0.0590886502245406,
+          "ci95_lo_gt_0": true,
+          "feasible_rate": 1.0,
+          "p_min_implied": 0.000999000999000999
+        }
+      },
+      "p_holm_huc": 0.005994005994005994,
+      "p_holm_wy": 0.005994005994005994,
+      "p_holm_merged": 0.005994005994005994,
+      "all_component_ci95_lo_gt_0": true,
+      "verdict": "Full Statistical Support"
+    },
+    "H2": {
+      "inestimable_reason": null,
+      "practical_pass": true,
+      "practical_detail": {
+        "rel_drop": 0.29903903797711434
+      },
+      "match_feasible_rate_huc": 1.0,
+      "match_feasible_rate_wy": 1.0,
+      "p_min_implied_huc": 0.000999000999000999,
+      "p_min_implied_wy": 0.000999000999000999,
+      "p_iut_huc": 0.000999000999000999,
+      "p_iut_wy": 0.000999000999000999,
+      "components_huc": {
+        "H2.1": {
+          "obs": 0.05787552377905292,
+          "p_pct": 0.000999000999000999,
+          "p_cent": 0.000999000999000999,
+          "p_cons": 0.000999000999000999,
+          "ci95_lo": 0.04365597866340748,
+          "ci95_hi": 0.06682280226010795,
+          "ci95_lo_gt_0": true,
+          "feasible_rate": 1.0,
+          "p_min_implied": 0.000999000999000999
+        }
+      },
+      "components_wy": {
+        "H2.1": {
+          "obs": 0.05787552377905292,
+          "p_pct": 0.000999000999000999,
+          "p_cent": 0.000999000999000999,
+          "p_cons": 0.000999000999000999,
+          "ci95_lo": 0.052686174419802445,
+          "ci95_hi": 0.0651713893708957,
+          "ci95_lo_gt_0": true,
+          "feasible_rate": 1.0,
+          "p_min_implied": 0.000999000999000999
+        }
+      },
+      "p_holm_huc": 0.005994005994005994,
+      "p_holm_wy": 0.005994005994005994,
+      "p_holm_merged": 0.005994005994005994,
+      "all_component_ci95_lo_gt_0": true,
+      "verdict": "Full Statistical Support"
+    },
+    "H3": {
+      "inestimable_reason": null,
+      "practical_pass": true,
+      "practical_detail": {
+        "h3_2_rel_inc": -0.013690575041275964,
+        "h3_4_log1p_rel_inc": -0.11350654014492009,
+        "h3_4_raw_ZH_rel_inc": -0.14753354488680653
+      },
+      "match_feasible_rate_huc": 1.0,
+      "match_feasible_rate_wy": 1.0,
+      "p_min_implied_huc": 0.000999000999000999,
+      "p_min_implied_wy": 0.000999000999000999,
+      "p_iut_huc": 0.16783216783216784,
+      "p_iut_wy": 0.000999000999000999,
+      "components_huc": {
+        "H3.1": {
+          "obs": 0.026055348121851785,
+          "p_pct": 0.000999000999000999,
+          "p_cent": 0.000999000999000999,
+          "p_cons": 0.000999000999000999,
+          "ci95_lo": 0.011169287499247338,
+          "ci95_hi": 0.039439105550895345,
+          "ci95_lo_gt_0": true,
+          "feasible_rate": 1.0,
+          "p_min_implied": 0.000999000999000999
+        },
+        "H3.2": {
+          "obs": 0.06369057504127597,
+          "p_pct": 0.16783216783216784,
+          "p_cent": 0.06893106893106893,
+          "p_cons": 0.16783216783216784,
+          "ci95_lo": -0.05878887590551171,
+          "ci95_hi": 0.14898894903506998,
+          "ci95_lo_gt_0": false,
+          "feasible_rate": 1.0,
+          "p_min_implied": 0.000999000999000999
+        },
+        "H3.3": {
+          "obs": 0.1875,
+          "p_pct": 0.007992007992007992,
+          "p_cent": 0.003996003996003996,
+          "p_cons": 0.007992007992007992,
+          "ci95_lo": 0.043478260869565216,
+          "ci95_hi": 0.32432432432432434,
+          "ci95_lo_gt_0": true,
+          "feasible_rate": 1.0,
+          "p_min_implied": 0.000999000999000999
+        },
+        "H3.4": {
+          "obs": 0.1635065401449201,
+          "p_pct": 0.000999000999000999,
+          "p_cent": 0.000999000999000999,
+          "p_cons": 0.000999000999000999,
+          "ci95_lo": 0.10003936731206248,
+          "ci95_hi": 0.20569598708851267,
+          "ci95_lo_gt_0": true,
+          "feasible_rate": 1.0,
+          "p_min_implied": 0.000999000999000999
+        }
+      },
+      "components_wy": {
+        "H3.1": {
+          "obs": 0.026055348121851785,
+          "p_pct": 0.000999000999000999,
+          "p_cent": 0.000999000999000999,
+          "p_cons": 0.000999000999000999,
+          "ci95_lo": 0.021019719262202308,
+          "ci95_hi": 0.03321309029729844,
+          "ci95_lo_gt_0": true,
+          "feasible_rate": 1.0,
+          "p_min_implied": 0.000999000999000999
+        },
+        "H3.2": {
+          "obs": 0.06369057504127597,
+          "p_pct": 0.000999000999000999,
+          "p_cent": 0.000999000999000999,
+          "p_cons": 0.000999000999000999,
+          "ci95_lo": 0.03389350472656387,
+          "ci95_hi": 0.08600504456584257,
+          "ci95_lo_gt_0": true,
+          "feasible_rate": 1.0,
+          "p_min_implied": 0.000999000999000999
+        },
+        "H3.3": {
+          "obs": 0.1875,
+          "p_pct": 0.000999000999000999,
+          "p_cent": 0.000999000999000999,
+          "p_cons": 0.000999000999000999,
+          "ci95_lo": 0.10416666666666667,
+          "ci95_hi": 0.2916666666666667,
+          "ci95_lo_gt_0": true,
+          "feasible_rate": 1.0,
+          "p_min_implied": 0.000999000999000999
+        },
+        "H3.4": {
+          "obs": 0.1635065401449201,
+          "p_pct": 0.000999000999000999,
+          "p_cent": 0.000999000999000999,
+          "p_cons": 0.000999000999000999,
+          "ci95_lo": 0.13246864364366037,
+          "ci95_hi": 0.19699889120386915,
+          "ci95_lo_gt_0": true,
+          "feasible_rate": 1.0,
+          "p_min_implied": 0.000999000999000999
+        }
+      },
+      "p_holm_huc": 0.5034965034965035,
+      "p_holm_wy": 0.005994005994005994,
+      "p_holm_merged": 0.5034965034965035,
+      "all_component_ci95_lo_gt_0": false,
+      "verdict": "Gray Zone"
+    },
+    "H4": {
+      "inestimable_reason": "inestimable_bootstrap_support_instability",
+      "practical_pass": true,
+      "practical_detail": {
+        "p95p95w_rel_drop": 0.40748819717991186,
+        "mean_w_rel_drop": 0.24756324767214632,
+        "ex15_rel_drop": 1.0,
+        "selected_label": "off_dual_0.020_0.030",
+        "realized_risk_gap": 0.005090489358911543
+      },
+      "match_feasible_rate_huc": 0.923,
+      "match_feasible_rate_wy": 0.997,
+      "p_min_implied_huc": 0.07792207792207788,
+      "p_min_implied_wy": 0.003996003996003999,
+      "p_iut_huc": null,
+      "p_iut_wy": null,
+      "components_huc": {
+        "H4.1": {
+          "obs": 2.9692816851967025,
+          "p_pct": 0.13586413586413587,
+          "p_cent": 0.07892107892107893,
+          "p_cons": 0.13586413586413587,
+          "ci95_lo": null,
+          "ci95_hi": null,
+          "ci95_lo_gt_0": false,
+          "feasible_rate": 0.923,
+          "p_min_implied": 0.07792207792207792
+        },
+        "H4.2": {
+          "obs": 0.13228965237424406,
+          "p_pct": 0.07792207792207792,
+          "p_cent": 0.16883116883116883,
+          "p_cons": 0.16883116883116883,
+          "ci95_lo": null,
+          "ci95_hi": null,
+          "ci95_lo_gt_0": false,
+          "feasible_rate": 0.923,
+          "p_min_implied": 0.07792207792207792
+        },
+        "H4.3": {
+          "obs": 0.08333333333333333,
+          "p_pct": 0.07792207792207792,
+          "p_cent": 0.11888111888111888,
+          "p_cons": 0.11888111888111888,
+          "ci95_lo": null,
+          "ci95_hi": null,
+          "ci95_lo_gt_0": false,
+          "feasible_rate": 0.923,
+          "p_min_implied": 0.07792207792207792
+        }
+      },
+      "components_wy": {
+        "H4.1": {
+          "obs": 2.9692816851967025,
+          "p_pct": 0.003996003996003996,
+          "p_cent": 0.003996003996003996,
+          "p_cons": 0.003996003996003996,
+          "ci95_lo": 1.5530327838641282,
+          "ci95_hi": 3.6369992676155674,
+          "ci95_lo_gt_0": true,
+          "feasible_rate": 0.997,
+          "p_min_implied": 0.003996003996003996
+        },
+        "H4.2": {
+          "obs": 0.13228965237424406,
+          "p_pct": 0.003996003996003996,
+          "p_cent": 0.01998001998001998,
+          "p_cons": 0.01998001998001998,
+          "ci95_lo": 0.10857186661335427,
+          "ci95_hi": 0.1633699844133643,
+          "ci95_lo_gt_0": true,
+          "feasible_rate": 0.997,
+          "p_min_implied": 0.003996003996003996
+        },
+        "H4.3": {
+          "obs": 0.08333333333333333,
+          "p_pct": 0.025974025974025976,
+          "p_cent": 0.00999000999000999,
+          "p_cons": 0.025974025974025976,
+          "ci95_lo": 0.0,
+          "ci95_hi": 0.14583333333333331,
+          "ci95_lo_gt_0": false,
+          "feasible_rate": 0.997,
+          "p_min_implied": 0.003996003996003996
+        }
+      },
+      "p_holm_huc": null,
+      "p_holm_wy": null,
+      "verdict": "Inestimable"
+    },
+    "H5": {
+      "inestimable_reason": null,
+      "practical_pass": true,
+      "practical_detail": {
+        "min_family_range_rel_drop": 0.6533500407142433
+      },
+      "match_feasible_rate_huc": 1.0,
+      "match_feasible_rate_wy": 1.0,
+      "p_min_implied_huc": 0.000999000999000999,
+      "p_min_implied_wy": 0.000999000999000999,
+      "p_iut_huc": 0.024975024975024976,
+      "p_iut_wy": 0.000999000999000999,
+      "components_huc": {
+        "H5.split_cp_basin.range": {
+          "obs": 0.14925699410664411,
+          "p_pct": 0.000999000999000999,
+          "p_cent": 0.024975024975024976,
+          "p_cons": 0.024975024975024976,
+          "ci95_lo": 0.05121406305423941,
+          "ci95_hi": 0.297787779887444,
+          "ci95_lo_gt_0": true,
+          "feasible_rate": 1.0,
+          "p_min_implied": 0.000999000999000999
+        },
+        "H5.split_cp_basin.rmax": {
+          "obs": 0.15949645508080404,
+          "p_pct": 0.000999000999000999,
+          "p_cent": 0.01098901098901099,
+          "p_cons": 0.01098901098901099,
+          "ci95_lo": 0.0641265117184989,
+          "ci95_hi": 0.27727003971695263,
+          "ci95_lo_gt_0": true,
+          "feasible_rate": 1.0,
+          "p_min_implied": 0.000999000999000999
+        },
+        "H5.dtaci_01.range": {
+          "obs": 0.17953499460625438,
+          "p_pct": 0.000999000999000999,
+          "p_cent": 0.004995004995004995,
+          "p_cons": 0.004995004995004995,
+          "ci95_lo": 0.10609122187871531,
+          "ci95_hi": 0.2826820598872378,
+          "ci95_lo_gt_0": true,
+          "feasible_rate": 1.0,
+          "p_min_implied": 0.000999000999000999
+        },
+        "H5.dtaci_01.rmax": {
+          "obs": 0.13167858694341264,
+          "p_pct": 0.000999000999000999,
+          "p_cent": 0.02097902097902098,
+          "p_cons": 0.02097902097902098,
+          "ci95_lo": 0.050805051457570166,
+          "ci95_hi": 0.2539667421784412,
+          "ci95_lo_gt_0": true,
+          "feasible_rate": 1.0,
+          "p_min_implied": 0.000999000999000999
+        },
+        "H5.agaci_01.range": {
+          "obs": 0.23474754293162775,
+          "p_pct": 0.000999000999000999,
+          "p_cent": 0.00999000999000999,
+          "p_cons": 0.00999000999000999,
+          "ci95_lo": 0.12958233082844645,
+          "ci95_hi": 0.39644989848484846,
+          "ci95_lo_gt_0": true,
+          "feasible_rate": 1.0,
+          "p_min_implied": 0.000999000999000999
+        },
+        "H5.agaci_01.rmax": {
+          "obs": 0.19461136748203292,
+          "p_pct": 0.000999000999000999,
+          "p_cent": 0.02097902097902098,
+          "p_cons": 0.02097902097902098,
+          "ci95_lo": 0.08042616503816227,
+          "ci95_hi": 0.3704054866564527,
+          "ci95_lo_gt_0": true,
+          "feasible_rate": 1.0,
+          "p_min_implied": 0.000999000999000999
+        }
+      },
+      "components_wy": {
+        "H5.split_cp_basin.range": {
+          "obs": 0.14925699410664411,
+          "p_pct": 0.000999000999000999,
+          "p_cent": 0.000999000999000999,
+          "p_cons": 0.000999000999000999,
+          "ci95_lo": 0.11370584865478003,
+          "ci95_hi": 0.1753241949427931,
+          "ci95_lo_gt_0": true,
+          "feasible_rate": 1.0,
+          "p_min_implied": 0.000999000999000999
+        },
+        "H5.split_cp_basin.rmax": {
+          "obs": 0.15949645508080404,
+          "p_pct": 0.000999000999000999,
+          "p_cent": 0.000999000999000999,
+          "p_cons": 0.000999000999000999,
+          "ci95_lo": 0.12639938370478068,
+          "ci95_hi": 0.17505718558168232,
+          "ci95_lo_gt_0": true,
+          "feasible_rate": 1.0,
+          "p_min_implied": 0.000999000999000999
+        },
+        "H5.dtaci_01.range": {
+          "obs": 0.17953499460625438,
+          "p_pct": 0.000999000999000999,
+          "p_cent": 0.000999000999000999,
+          "p_cons": 0.000999000999000999,
+          "ci95_lo": 0.14290235541379812,
+          "ci95_hi": 0.22974401074102996,
+          "ci95_lo_gt_0": true,
+          "feasible_rate": 1.0,
+          "p_min_implied": 0.000999000999000999
+        },
+        "H5.dtaci_01.rmax": {
+          "obs": 0.13167858694341264,
+          "p_pct": 0.000999000999000999,
+          "p_cent": 0.000999000999000999,
+          "p_cons": 0.000999000999000999,
+          "ci95_lo": 0.1007988292227924,
+          "ci95_hi": 0.16730998994529153,
+          "ci95_lo_gt_0": true,
+          "feasible_rate": 1.0,
+          "p_min_implied": 0.000999000999000999
+        },
+        "H5.agaci_01.range": {
+          "obs": 0.23474754293162775,
+          "p_pct": 0.000999000999000999,
+          "p_cent": 0.000999000999000999,
+          "p_cons": 0.000999000999000999,
+          "ci95_lo": 0.1840424977541652,
+          "ci95_hi": 0.28458592084974477,
+          "ci95_lo_gt_0": true,
+          "feasible_rate": 1.0,
+          "p_min_implied": 0.000999000999000999
+        },
+        "H5.agaci_01.rmax": {
+          "obs": 0.19461136748203292,
+          "p_pct": 0.000999000999000999,
+          "p_cent": 0.000999000999000999,
+          "p_cons": 0.000999000999000999,
+          "ci95_lo": 0.14781639923449033,
+          "ci95_hi": 0.23305162758221562,
+          "ci95_lo_gt_0": true,
+          "feasible_rate": 1.0,
+          "p_min_implied": 0.000999000999000999
+        }
+      },
+      "p_holm_huc": 0.0999000999000999,
+      "p_holm_wy": 0.005994005994005994,
+      "p_holm_merged": 0.0999000999000999,
+      "all_component_ci95_lo_gt_0": true,
+      "verdict": "Gray Zone"
+    },
+    "H6": {
+      "inestimable_reason": null,
+      "practical_pass": false,
+      "practical_detail": {
+        "norm_log1p_ZH_rel_inc": -0.0014835712744767546,
+        "norm_raw_ZH_rel_inc": 0.044826354598819895,
+        "shk_log1p_ZH_rel_inc": 0.030527781708483335,
+        "shk_raw_ZH_rel_inc": 0.09536538722172627
+      },
+      "match_feasible_rate_huc": 1.0,
+      "match_feasible_rate_wy": 1.0,
+      "p_min_implied_huc": 0.000999000999000999,
+      "p_min_implied_wy": 0.000999000999000999,
+      "p_iut_huc": 0.32967032967032966,
+      "p_iut_wy": 0.15284715284715283,
+      "components_huc": {
+        "H6.norm.1": {
+          "obs": 5.983518442582932,
+          "p_pct": 0.058941058941058944,
+          "p_cent": 0.000999000999000999,
+          "p_cons": 0.058941058941058944,
+          "ci95_lo": 0.0,
+          "ci95_hi": 8.334261290549591,
+          "ci95_lo_gt_0": false,
+          "feasible_rate": 1.0,
+          "p_min_implied": 0.000999000999000999
+        },
+        "H6.norm.2": {
+          "obs": 124.50127487752167,
+          "p_pct": 0.01998001998001998,
+          "p_cent": 0.000999000999000999,
+          "p_cons": 0.01998001998001998,
+          "ci95_lo": 5.555677498136902e-05,
+          "ci95_hi": 126.88279701185644,
+          "ci95_lo_gt_0": true,
+          "feasible_rate": 1.0,
+          "p_min_implied": 0.000999000999000999
+        },
+        "H6.norm.3": {
+          "obs": 0.05148357127447676,
+          "p_pct": 0.10789210789210789,
+          "p_cent": 0.10989010989010989,
+          "p_cons": 0.10989010989010989,
+          "ci95_lo": -0.03663020607547508,
+          "ci95_hi": 0.13161722738948212,
+          "ci95_lo_gt_0": false,
+          "feasible_rate": 1.0,
+          "p_min_implied": 0.000999000999000999
+        },
+        "H6.shk.1": {
+          "obs": 11.333209887455721,
+          "p_pct": 0.00999000999000999,
+          "p_cent": 0.000999000999000999,
+          "p_cons": 0.00999000999000999,
+          "ci95_lo": 0.37105503382478844,
+          "ci95_hi": 15.64310940485148,
+          "ci95_lo_gt_0": true,
+          "feasible_rate": 1.0,
+          "p_min_implied": 0.000999000999000999
+        },
+        "H6.shk.2": {
+          "obs": 221.68589792987962,
+          "p_pct": 0.000999000999000999,
+          "p_cent": 0.000999000999000999,
+          "p_cons": 0.000999000999000999,
+          "ci95_lo": 4.460515758329663,
+          "ci95_hi": 223.88537931391318,
+          "ci95_lo_gt_0": true,
+          "feasible_rate": 1.0,
+          "p_min_implied": 0.000999000999000999
+        },
+        "H6.shk.3": {
+          "obs": 0.019472218291516668,
+          "p_pct": 0.29270729270729273,
+          "p_cent": 0.32967032967032966,
+          "p_cons": 0.32967032967032966,
+          "ci95_lo": -0.06444673771223038,
+          "ci95_hi": 0.11134684720193899,
+          "ci95_lo_gt_0": false,
+          "feasible_rate": 1.0,
+          "p_min_implied": 0.000999000999000999
+        }
+      },
+      "components_wy": {
+        "H6.norm.1": {
+          "obs": 5.983518442582932,
+          "p_pct": 0.002997002997002997,
+          "p_cent": 0.000999000999000999,
+          "p_cons": 0.002997002997002997,
+          "ci95_lo": 0.8283548103504224,
+          "ci95_hi": 8.190101141326078,
+          "ci95_lo_gt_0": true,
+          "feasible_rate": 1.0,
+          "p_min_implied": 0.000999000999000999
+        },
+        "H6.norm.2": {
+          "obs": 124.50127487752167,
+          "p_pct": 0.000999000999000999,
+          "p_cent": 0.000999000999000999,
+          "p_cons": 0.000999000999000999,
+          "ci95_lo": 67.81791934444146,
+          "ci95_hi": 126.88279701185644,
+          "ci95_lo_gt_0": true,
+          "feasible_rate": 1.0,
+          "p_min_implied": 0.000999000999000999
+        },
+        "H6.norm.3": {
+          "obs": 0.05148357127447676,
+          "p_pct": 0.000999000999000999,
+          "p_cent": 0.002997002997002997,
+          "p_cons": 0.002997002997002997,
+          "ci95_lo": 0.025456216423980427,
+          "ci95_hi": 0.0859258591237688,
+          "ci95_lo_gt_0": true,
+          "feasible_rate": 1.0,
+          "p_min_implied": 0.000999000999000999
+        },
+        "H6.shk.1": {
+          "obs": 11.333209887455721,
+          "p_pct": 0.001998001998001998,
+          "p_cent": 0.000999000999000999,
+          "p_cons": 0.001998001998001998,
+          "ci95_lo": 2.2510235879646814,
+          "ci95_hi": 13.407319241297305,
+          "ci95_lo_gt_0": true,
+          "feasible_rate": 1.0,
+          "p_min_implied": 0.000999000999000999
+        },
+        "H6.shk.2": {
+          "obs": 221.68589792987962,
+          "p_pct": 0.000999000999000999,
+          "p_cent": 0.000999000999000999,
+          "p_cons": 0.000999000999000999,
+          "ci95_lo": 67.81791934444146,
+          "ci95_hi": 233.30124776817536,
+          "ci95_lo_gt_0": true,
+          "feasible_rate": 1.0,
+          "p_min_implied": 0.000999000999000999
+        },
+        "H6.shk.3": {
+          "obs": 0.019472218291516668,
+          "p_pct": 0.08391608391608392,
+          "p_cent": 0.15284715284715283,
+          "p_cons": 0.15284715284715283,
+          "ci95_lo": -0.006189691352095246,
+          "ci95_hi": 0.06154475731379226,
+          "ci95_lo_gt_0": false,
+          "feasible_rate": 1.0,
+          "p_min_implied": 0.000999000999000999
+        }
+      },
+      "p_holm_huc": 0.6593406593406593,
+      "p_holm_wy": 0.30569430569430567,
+      "p_holm_merged": 0.6593406593406593,
+      "all_component_ci95_lo_gt_0": false,
+      "verdict": "Unsupported"
+    }
+  },
+  "dev48_boundary_h0_diagnostics": {
+    "role": "coarse_grained_pipeline_calibration_diagnostic_not_asymptotic_proof",
+    "wy_aggregation_mode": "exact_concatenated_daily_trajectory_sufficient_stats_and_exact_daily_width_quantiles",
+    "outer_M": 200,
+    "inner_B": 200,
+    "nominal_alpha_one_sided": 0.025,
+    "per_dimension_conservative_reject_alpha": 0.0125,
+    "dev48_huc02_clusters_observed": 13,
+    "dev48_water_years_observed": 14,
+    "huc02_results": [
+      {
+        "dimension": "HUC-02",
+        "scenario": "DGP-Comp-Match-H1",
+        "outer_M": 200,
+        "inner_B": 200,
+        "reject_alpha": 0.0125,
+        "rejections": 1,
+        "inestimable_outer": 0,
+        "empirical_type1_rate": 0.005,
+        "clopper_pearson_95_ci": [
+          0.00012658102786701825,
+          0.02754189845720562
+        ],
+        "pass_gate": true
+      },
+      {
+        "dimension": "HUC-02",
+        "scenario": "DGP-Comp-Match-H41",
+        "outer_M": 200,
+        "inner_B": 200,
+        "reject_alpha": 0.0125,
+        "rejections": 0,
+        "inestimable_outer": 0,
+        "empirical_type1_rate": 0.0,
+        "clopper_pearson_95_ci": [
+          0.0,
+          0.01827534035513624
+        ],
+        "pass_gate": true
+      },
+      {
+        "dimension": "HUC-02",
+        "scenario": "DGP-Comp-NI",
+        "outer_M": 200,
+        "inner_B": 200,
+        "reject_alpha": 0.0125,
+        "rejections": 3,
+        "inestimable_outer": 0,
+        "empirical_type1_rate": 0.015,
+        "clopper_pearson_95_ci": [
+          0.0031041076215535075,
+          0.0432082819177126
+        ],
+        "pass_gate": true
+      },
+      {
+        "dimension": "HUC-02",
+        "scenario": "DGP-IUT-LFC-H4",
+        "outer_M": 200,
+        "inner_B": 200,
+        "reject_alpha": 0.0125,
+        "rejections": 0,
+        "inestimable_outer": 0,
+        "empirical_type1_rate": 0.0,
+        "clopper_pearson_95_ci": [
+          0.0,
+          0.01827534035513624
+        ],
+        "pass_gate": true
+      },
+      {
+        "dimension": "HUC-02",
+        "scenario": "DGP-IUT-LFC-H3",
+        "outer_M": 200,
+        "inner_B": 200,
+        "reject_alpha": 0.0125,
+        "rejections": 0,
+        "inestimable_outer": 0,
+        "empirical_type1_rate": 0.0,
+        "clopper_pearson_95_ci": [
+          0.0,
+          0.01827534035513624
+        ],
+        "pass_gate": true
+      }
+    ],
+    "wy_results": [
+      {
+        "dimension": "WY-block",
+        "scenario": "DGP-Comp-Match-H1",
+        "outer_M": 200,
+        "inner_B": 200,
+        "reject_alpha": 0.0125,
+        "rejections": 0,
+        "inestimable_outer": 0,
+        "empirical_type1_rate": 0.0,
+        "clopper_pearson_95_ci": [
+          0.0,
+          0.01827534035513624
+        ],
+        "pass_gate": true
+      },
+      {
+        "dimension": "WY-block",
+        "scenario": "DGP-Comp-Match-H41",
+        "outer_M": 200,
+        "inner_B": 200,
+        "reject_alpha": 0.0125,
+        "rejections": 0,
+        "inestimable_outer": 0,
+        "empirical_type1_rate": 0.0,
+        "clopper_pearson_95_ci": [
+          0.0,
+          0.01827534035513624
+        ],
+        "pass_gate": true
+      },
+      {
+        "dimension": "WY-block",
+        "scenario": "DGP-Comp-NI",
+        "outer_M": 200,
+        "inner_B": 200,
+        "reject_alpha": 0.0125,
+        "rejections": 4,
+        "inestimable_outer": 0,
+        "empirical_type1_rate": 0.02,
+        "clopper_pearson_95_ci": [
+          0.0054755658795564485,
+          0.05041360908989629
+        ],
+        "pass_gate": true
+      },
+      {
+        "dimension": "WY-block",
+        "scenario": "DGP-IUT-LFC-H4",
+        "outer_M": 200,
+        "inner_B": 200,
+        "reject_alpha": 0.0125,
+        "rejections": 0,
+        "inestimable_outer": 0,
+        "empirical_type1_rate": 0.0,
+        "clopper_pearson_95_ci": [
+          0.0,
+          0.01827534035513624
+        ],
+        "pass_gate": true
+      },
+      {
+        "dimension": "WY-block",
+        "scenario": "DGP-IUT-LFC-H3",
+        "outer_M": 200,
+        "inner_B": 200,
+        "reject_alpha": 0.0125,
+        "rejections": 7,
+        "inestimable_outer": 0,
+        "empirical_type1_rate": 0.035,
+        "clopper_pearson_95_ci": [
+          0.014185525898419246,
+          0.0707809983509772
+        ],
+        "pass_gate": true
+      }
+    ],
+    "max_empirical_type1_rate": 0.035,
+    "all_scenarios_passed": true
+  },
+  "inestimable_exit_injection_tests": {
+    "out_of_common_support_exit_passed": true,
+    "bootstrap_support_instability_exit_passed": true,
+    "zero_denominator_exit_passed": true,
+    "empty_highflow_eval_basin_null_passed": true,
+    "zero_gated_support_eval_basin_null_passed": true,
+    "invalid_day_nan_negative_forcing_e2e_passed": true,
+    "invalid_day_e2e_detail": {
+      "loader_nan_neg_forcing_mask_passed": true,
+      "filtered_calibration_passed": true,
+      "db_ocsc_zero_state_mutation_passed": true,
+      "baselines_zero_state_mutation_passed": {
+        "aci_01_log": true,
+        "dtaci_01": true,
+        "agaci_01": true,
+        "sb_ocsc": true,
+        "pid_risk": true,
+        "gated_pid_unclamped": true,
+        "gated_pid_clamped": true,
+        "offline_dual_crc": true,
+        "rolling_rc_original": true,
+        "rolling_residual_recal": true
+      }
+    },
+    "all_injection_tests_passed": true
+  },
+  "dev48_conditional_mde": {
+    "scope_disclaimer": "Conditional procedural precision calibration on dev48 only; NOT an unconditional 623-basin power guarantee. WY-block SEs represent uncertainty conditional on the historical online trajectories across 14 water years.",
+    "dev48_huc02_clusters_covered": 13,
+    "dev48_water_years_covered": 14,
+    "power_level": 0.8,
+    "nominal_alpha_one_sided": 0.0125,
+    "z_multiplier": 3.083023961177861,
+    "components": {
+      "H1": {
+        "H1.1": {
+          "obs": 0.05220612559590418,
+          "approx_se_huc": 0.006383822354863385,
+          "approx_se_wy": 0.0030278638830590304,
+          "mde_80pct_huc": 0.019681477283946695,
+          "mde_80pct_wy": 0.009334976902656032
+        }
+      },
+      "H2": {
+        "H2.1": {
+          "obs": 0.05787552377905292,
+          "approx_se_huc": 0.005910012530000671,
+          "approx_se_wy": 0.0031850623151989665,
+          "mde_80pct_huc": 0.018220710240853463,
+          "mde_80pct_wy": 0.009819623435603048
+        }
+      },
+      "H3": {
+        "H3.1": {
+          "obs": 0.026055348121851785,
+          "approx_se_huc": 0.007211820740495235,
+          "approx_se_wy": 0.0031106109691545684,
+          "mde_80pct_huc": 0.022234216146666277,
+          "mde_80pct_wy": 0.009590088151806224
+        },
+        "H3.2": {
+          "obs": 0.06369057504127597,
+          "approx_se_huc": 0.053005520749509094,
+          "approx_se_wy": 0.013294004338671195,
+          "mde_80pct_huc": 0.16341729054544685,
+          "mde_80pct_wy": 0.04098573391612574
+        },
+        "H3.3": {
+          "obs": 0.1875,
+          "approx_se_huc": 0.0716457198843344,
+          "approx_se_wy": 0.04783251120938956,
+          "mde_80pct_huc": 0.22088547111924006,
+          "mde_80pct_wy": 0.14746877818185666
+        },
+        "H3.4": {
+          "obs": 0.1635065401449201,
+          "approx_se_huc": 0.026953714398950744,
+          "approx_se_wy": 0.01646210021209797,
+          "mde_80pct_huc": 0.08309894733470988,
+          "mde_80pct_wy": 0.050753049405209194
+        }
+      },
+      "H4": {
+        "H4.1": {
+          "obs": 2.9692816851967025,
+          "approx_se_huc": null,
+          "approx_se_wy": 0.5316338677015086,
+          "mde_80pct_huc": null,
+          "mde_80pct_wy": 1.639039952697412
+        },
+        "H4.2": {
+          "obs": 0.13228965237424406,
+          "approx_se_huc": null,
+          "approx_se_wy": 0.013979368447586292,
+          "mde_80pct_huc": null,
+          "mde_80pct_wy": 0.0430987278860423
+        },
+        "H4.3": {
+          "obs": 0.08333333333333333,
+          "approx_se_huc": null,
+          "approx_se_wy": 0.037203064273969653,
+          "mde_80pct_huc": null,
+          "mde_80pct_wy": 0.11469793858588849
+        }
+      },
+      "H5": {
+        "H5.split_cp_basin.range": {
+          "obs": 0.14925699410664411,
+          "approx_se_huc": 0.06290261372994722,
+          "approx_se_wy": 0.01571925461080231,
+          "mde_80pct_huc": 0.1939302653501428,
+          "mde_80pct_wy": 0.048462838616959096
+        },
+        "H5.split_cp_basin.rmax": {
+          "obs": 0.15949645508080404,
+          "approx_se_huc": 0.054374347691706,
+          "approx_se_wy": 0.01241293255307282,
+          "mde_80pct_huc": 0.16763741680694572,
+          "mde_80pct_wy": 0.038269368489608185
+        },
+        "H5.dtaci_01.range": {
+          "obs": 0.17953499460625438,
+          "approx_se_huc": 0.04504951060543013,
+          "approx_se_wy": 0.022153890410036063,
+          "mde_80pct_huc": 0.13888872063587726,
+          "mde_80pct_wy": 0.06830097496744962
+        },
+        "H5.dtaci_01.rmax": {
+          "obs": 0.13167858694341264,
+          "approx_se_huc": 0.051827913859864516,
+          "approx_se_wy": 0.016967444484311735,
+          "mde_80pct_huc": 0.15978670028782446,
+          "mde_80pct_wy": 0.05231103790508822
+        },
+        "H5.agaci_01.range": {
+          "obs": 0.23474754293162775,
+          "approx_se_huc": 0.06807971158051934,
+          "approx_se_wy": 0.025649303531998437,
+          "mde_80pct_huc": 0.20989138207281904,
+          "mde_80pct_wy": 0.07907741737667512
+        },
+        "H5.agaci_01.rmax": {
+          "obs": 0.19461136748203292,
+          "approx_se_huc": 0.0739756754762563,
+          "approx_se_wy": 0.02174408008201306,
+          "mde_80pct_huc": 0.22806878003761566,
+          "mde_80pct_wy": 0.06703751990661654
+        }
+      },
+      "H6": {
+        "H6.norm.1": {
+          "obs": 5.983518442582932,
+          "approx_se_huc": 2.1261261152117057,
+          "approx_se_wy": 1.8780310074510695,
+          "mde_80pct_huc": 6.55489775768369,
+          "mde_80pct_wy": 5.790014595806646
+        },
+        "H6.norm.2": {
+          "obs": 124.50127487752167,
+          "approx_se_huc": 32.36864081561739,
+          "approx_se_wy": 15.067847589908533,
+          "mde_80pct_huc": 99.79329522530811,
+          "mde_80pct_wy": 46.454535163064094
+        },
+        "H6.norm.3": {
+          "obs": 0.05148357127447676,
+          "approx_se_huc": 0.04292105198487247,
+          "approx_se_wy": 0.015426212598748847,
+          "mde_80pct_huc": 0.13232663170832243,
+          "mde_80pct_wy": 0.0475593830721665
+        },
+        "H6.shk.1": {
+          "obs": 11.333209887455721,
+          "approx_se_huc": 3.8960037967602186,
+          "approx_se_wy": 2.846046063430916,
+          "mde_80pct_huc": 12.011473058251676,
+          "mde_80pct_wy": 8.774428208173441
+        },
+        "H6.shk.2": {
+          "obs": 221.68589792987962,
+          "approx_se_huc": 55.97675864341985,
+          "approx_se_wy": 42.21591019624184,
+          "mde_80pct_huc": 172.57768816673334,
+          "mde_80pct_wy": 130.15266267794638
+        },
+        "H6.shk.3": {
+          "obs": 0.019472218291516668,
+          "approx_se_huc": 0.0448461259783775,
+          "approx_se_wy": 0.017279513467055394,
+          "mde_80pct_huc": 0.1382616809573388,
+          "mde_80pct_wy": 0.05327315405642732
+        }
+      }
+    }
+  },
+  "dev48_event_rehearsal_summary": {
+    "q99_dual_miss_events_total": 38,
+    "q99_dual_miss_basins_nonzero": 13,
+    "drought_episodes_total": 411,
+    "drought_to_flood_transition_days": 168
+  },
+  "wy_concat_full_period_parity_max_err": 1.7763568394002505e-15,
+  "confirmation_protocol_verified": true
+}

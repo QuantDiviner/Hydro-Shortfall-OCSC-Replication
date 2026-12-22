@@ -1,0 +1,29 @@
+Regime,Method,$R_{95}^{\text{trunc}}$,$Z_H$,$\bar{W}$,P95 $W$,$E_{95}$
+Humid (395),DB-OCSC (Proposed),0.1210,0.1717,0.740,9.12,5.57
+Humid (395),Single-Budget OCSC,0.1600,0.2282,0.752,6.81,4.16
+Humid (395),Conformal PID,0.1959,0.2799,0.532,5.53,3.26
+Humid (395),Gated-PID (clamped 0.03),0.1069,0.1520,0.948,9.97,6.37
+Humid (395),Offline Dual-CRC,0.0901,0.1273,1.161,11.41,7.79
+Humid (395),Split-CP (per-basin),0.1512,0.2267,1.030,9.09,5.79
+Humid (395),DtACI (0–1 coverage),0.1473,0.2284,3.102,29.64,29.49
+Snow-Dom. (83),DB-OCSC (Proposed),0.1004,0.1044,0.401,5.97,1.74
+Snow-Dom. (83),Single-Budget OCSC,0.1332,0.1389,0.441,4.50,1.42
+Snow-Dom. (83),Conformal PID,0.1672,0.1753,0.313,3.84,1.10
+Snow-Dom. (83),Gated-PID (clamped 0.03),0.0987,0.1033,0.556,5.59,2.26
+Snow-Dom. (83),Offline Dual-CRC,0.0971,0.1037,0.634,6.49,2.71
+Snow-Dom. (83),Split-CP (per-basin),0.1256,0.1406,0.737,5.96,2.52
+Snow-Dom. (83),DtACI (0–1 coverage),0.0424,0.0450,1.152,25.43,8.27
+Semi-Arid (64),DB-OCSC (Proposed),0.1377,0.2965,0.451,4.78,4.73
+Semi-Arid (64),Single-Budget OCSC,0.2001,0.4375,0.406,4.12,3.37
+Semi-Arid (64),Conformal PID,0.2428,0.5259,0.285,3.50,2.61
+Semi-Arid (64),Gated-PID (clamped 0.03),0.1129,0.2566,0.630,5.74,5.43
+Semi-Arid (64),Offline Dual-CRC,0.0948,0.2192,0.799,7.20,6.30
+Semi-Arid (64),Split-CP (per-basin),0.1860,0.3942,0.618,9.87,5.48
+Semi-Arid (64),DtACI (0–1 coverage),0.1810,0.4456,1.522,7.26,22.27
+Arid (80),DB-OCSC (Proposed),0.1832,0.7900,0.161,2.41,1.68
+Arid (80),Single-Budget OCSC,0.2709,1.0510,0.144,1.70,1.04
+Arid (80),Conformal PID,0.3158,1.1962,0.094,1.32,0.81
+Arid (80),Gated-PID (clamped 0.03),0.1561,0.7362,0.249,2.66,2.14
+Arid (80),Offline Dual-CRC,0.1338,0.6663,0.329,3.52,2.58
+Arid (80),Split-CP (per-basin),0.3123,1.3028,0.126,1.43,1.23
+Arid (80),DtACI (0–1 coverage),0.2211,1.1838,0.462,2.95,8.11
