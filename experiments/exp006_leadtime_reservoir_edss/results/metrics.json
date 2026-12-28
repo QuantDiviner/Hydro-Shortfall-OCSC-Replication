@@ -1,0 +1,2372 @@
+{
+  "experiment_id": "exp006_leadtime_reservoir_edss",
+  "software_version": "1.1.0",
+  "zero_hyperparameter_retuning": true,
+  "frozen_hyperparameters": {
+    "alpha_base": 0.02,
+    "alpha_gate": 0.03,
+    "eta_base": 0.05,
+    "eta_gate": 0.1,
+    "kappa": 1.0,
+    "b_cap": 1.0,
+    "c0_scale_mm_d": 0.05,
+    "eps_log_mm_d": 0.01
+  },
+  "temporal_protocol": {
+    "forecaster_fit_period": "WY1981-1990 (1980-10-01 to 1990-09-30)",
+    "conformal_calibration_period": "WY1991-2000 (1990-10-01 to 2000-09-30)",
+    "blind_evaluation_period": "WY2001-2014 (2000-10-01 to 2014-09-30, 5113 days)",
+    "delayed_feedback_rule": "delay_days = ell (Proposition S2.1)"
+  },
+  "integrity_verification": {
+    "frozen_pipeline_files_verified": 7,
+    "frozen_metrics_json_sha256": "3ce0e9f8449a293297157428ae958b188a1e9c47d3ae53b1ef2843bf3109bc00",
+    "resopsus_v2_zip_md5": "d0684cbacf6196c246c73b858ab5b752",
+    "verified": true
+  },
+  "screening_audit": {
+    "total_resopsus_dams": 678,
+    "s_i_o_flagged_dams": 309,
+    "inconsistencies_excluded": 3,
+    "within_75km_completeness_qualified": 63,
+    "duplicate_timeseries_excluded": [
+      {
+        "excluded_dam_id": "1121",
+        "excluded_dam_name": "Degray Dam",
+        "excluded_dist_km": 49.16,
+        "duplicate_of_dam_id": "1125"
+      }
+    ],
+    "navigation_or_mainstem_cascade_excluded": [
+      {
+        "dam_id": "204",
+        "dam_name": "Tulloch",
+        "implied_effective_area_km2": 6584.4,
+        "precal_log_inflow_corr": 0.088,
+        "reason": "mainstem_inter_reservoir_cascade_or_uncoupled_drainage"
+      },
+      {
+        "dam_id": "449",
+        "dam_name": "Echo",
+        "implied_effective_area_km2": 4425.7,
+        "precal_log_inflow_corr": 0.233,
+        "reason": "mainstem_inter_reservoir_cascade_or_uncoupled_drainage"
+      },
+      {
+        "dam_id": "753",
+        "dam_name": "Garrison Dam",
+        "implied_effective_area_km2": 1061866.4,
+        "precal_log_inflow_corr": 0.328,
+        "reason": "mainstem_inter_reservoir_cascade_or_uncoupled_drainage"
+      },
+      {
+        "dam_id": "870",
+        "dam_name": "Oahe Dam",
+        "implied_effective_area_km2": 1035396.4,
+        "precal_log_inflow_corr": 0.389,
+        "reason": "mainstem_inter_reservoir_cascade_or_uncoupled_drainage"
+      },
+      {
+        "dam_id": "884",
+        "dam_name": "Big Bend Dam",
+        "implied_effective_area_km2": 880149.2,
+        "precal_log_inflow_corr": -0.09,
+        "reason": "mainstem_inter_reservoir_cascade_or_uncoupled_drainage"
+      },
+      {
+        "dam_id": "895",
+        "dam_name": "Gavins Point Dam",
+        "implied_effective_area_km2": 513512.2,
+        "precal_log_inflow_corr": 0.01,
+        "reason": "mainstem_inter_reservoir_cascade_or_uncoupled_drainage"
+      },
+      {
+        "dam_id": "938",
+        "dam_name": "Medicine Creek",
+        "implied_effective_area_km2": 2705.1,
+        "precal_log_inflow_corr": 0.186,
+        "reason": "mainstem_inter_reservoir_cascade_or_uncoupled_drainage"
+      },
+      {
+        "dam_id": "989",
+        "dam_name": "Harry S. Truman Dam",
+        "implied_effective_area_km2": 28996.1,
+        "precal_log_inflow_corr": 0.553,
+        "reason": "mainstem_inter_reservoir_cascade_or_uncoupled_drainage"
+      },
+      {
+        "dam_id": "1752",
+        "dam_name": "Barkley Dam",
+        "implied_effective_area_km2": 59889.3,
+        "precal_log_inflow_corr": 0.271,
+        "reason": "mainstem_inter_reservoir_cascade_or_uncoupled_drainage"
+      },
+      {
+        "dam_id": "1753",
+        "dam_name": "Kentucky",
+        "implied_effective_area_km2": 100886.1,
+        "precal_log_inflow_corr": 0.208,
+        "reason": "mainstem_inter_reservoir_cascade_or_uncoupled_drainage"
+      },
+      {
+        "dam_id": "1883",
+        "dam_name": "Wallace",
+        "implied_effective_area_km2": 2421.4,
+        "precal_log_inflow_corr": 0.151,
+        "reason": "mainstem_inter_reservoir_cascade_or_uncoupled_drainage"
+      },
+      {
+        "dam_id": "1910",
+        "dam_name": "Walter F. George Lock and Dam",
+        "reason": "run_of_river_navigation_lock"
+      }
+    ],
+    "selected_headwater_reservoirs": 50
+  },
+  "invariants": {
+    "d0_baseline_runner_parity_max_err": 0.0,
+    "delayed_pathwise_ledger_max_err": 2.149322386735264e-15,
+    "reservoir_mass_balance_max_err_mm3": 9.094947017729282e-13,
+    "projected_negative_state_violations": 0,
+    "all_invariants_passed": true
+  },
+  "primary_cohort": {
+    "n_reservoirs": 50,
+    "tier_counts": {
+      "snow": 22,
+      "dry": 5,
+      "semi_arid": 3,
+      "humid": 20
+    },
+    "n_huc02_regions": 7,
+    "median_precal_log_inflow_corr": 0.7834000000000001,
+    "point_forecast_nse_summary": {
+      "L1": {
+        "median": 0.6916251959496335,
+        "mean": 0.6595670703985956,
+        "p25": 0.49244110048079764,
+        "p75": 0.8871671098474094
+      },
+      "L3": {
+        "median": 0.38697998610948503,
+        "mean": 0.43947580892877736,
+        "p25": 0.10612298618516758,
+        "p75": 0.7932619005646047
+      },
+      "L5": {
+        "median": 0.29899164726021465,
+        "mean": 0.3774202823423029,
+        "p25": 0.05555865305301974,
+        "p75": 0.722460229422438
+      }
+    },
+    "horizons": {
+      "L1": {
+        "raw_forecast": {
+          "inflow_hf95": 0.4029036208371091,
+          "inflow_hf95_untruncated": 0.7121885824138608,
+          "inflow_uncond": 0.04334252651374712,
+          "inflow_gated": 0.11110281546528254,
+          "inflow_mean_width_mm_d": 0.0,
+          "inflow_tier_hf95_range": 0.40976768692921667,
+          "total_uncontrolled_spill_mm3": 8233.189722609695,
+          "total_channel_exceed_mm3": 8227.59839734691,
+          "total_false_prerelease_mm3": 1507.0538431611108,
+          "total_prerelease_mm3": 216983.29643872217,
+          "total_supply_deficit_mm3": 67410.81375071929,
+          "total_demand_mm3": 491314.5386962823,
+          "mean_spill_pct_of_demand": 2.980849479478685,
+          "mean_channel_exceed_pct_of_demand": 2.9733671666216406,
+          "mean_false_prerelease_pct_of_demand": 0.3326316734161015,
+          "mean_spill_days": 34.92,
+          "mean_channel_exceed_days": 34.9,
+          "mean_volumetric_supply_reliability_pct": 89.96352493822022,
+          "pooled_volumetric_supply_reliability_pct": 86.27949949749178,
+          "mean_time_supply_reliability_pct": 77.74244889765819,
+          "per_tier_hf95": {
+            "dry": 0.43981938086774974,
+            "semi_arid": 0.6137262691095312,
+            "humid": 0.5808908261110596,
+            "snow": 0.20395858218031454
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 1.267771653124687,
+            "semi_arid": 0.5498334948497248,
+            "humid": 2.0432098836052095,
+            "snow": 4.554087161438975
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 81.73143547284837,
+            "semi_arid": 87.54065280990699,
+            "humid": 85.23701837595,
+            "snow": 96.46167016354765
+          }
+        },
+        "db_ocsc_max": {
+          "inflow_hf95": 0.16195621594684226,
+          "inflow_hf95_untruncated": 0.2964690069313273,
+          "inflow_uncond": 0.01687957832517204,
+          "inflow_gated": 0.027379516898923203,
+          "inflow_mean_width_mm_d": 0.9239257017142535,
+          "inflow_tier_hf95_range": 0.14339413954027774,
+          "total_uncontrolled_spill_mm3": 7881.743901741619,
+          "total_channel_exceed_mm3": 7881.417388084473,
+          "total_false_prerelease_mm3": 25389.723861829727,
+          "total_prerelease_mm3": 218190.2633829322,
+          "total_supply_deficit_mm3": 68073.97173443247,
+          "total_demand_mm3": 491314.5386962823,
+          "mean_spill_pct_of_demand": 2.8535133083506703,
+          "mean_channel_exceed_pct_of_demand": 2.849493596202172,
+          "mean_false_prerelease_pct_of_demand": 4.956683679744184,
+          "mean_spill_days": 33.76,
+          "mean_channel_exceed_days": 33.76,
+          "mean_volumetric_supply_reliability_pct": 89.8229242445645,
+          "pooled_volumetric_supply_reliability_pct": 86.14452323860213,
+          "mean_time_supply_reliability_pct": 77.40459425640631,
+          "per_tier_hf95": {
+            "dry": 0.22338652535713016,
+            "semi_arid": 0.22748742401456315,
+            "humid": 0.22241818200392466,
+            "snow": 0.08409328447428542
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 1.2580231758954286,
+            "semi_arid": 0.48743943831182174,
+            "humid": 1.83676003596718,
+            "snow": 4.46309229562624
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 81.46491274286446,
+            "semi_arid": 87.28502475331534,
+            "humid": 84.99297588446248,
+            "snow": 96.45941166203221
+          }
+        },
+        "sb_ocsc_0.020": {
+          "inflow_hf95": 0.20203678114335205,
+          "inflow_hf95_untruncated": 0.3734185950410209,
+          "inflow_uncond": 0.01774359038819583,
+          "inflow_gated": 0.04102325455875782,
+          "inflow_mean_width_mm_d": 0.8166489936411567,
+          "inflow_tier_hf95_range": 0.18667350039850122,
+          "total_uncontrolled_spill_mm3": 7981.131181741994,
+          "total_channel_exceed_mm3": 7980.804668084919,
+          "total_false_prerelease_mm3": 22935.209847802198,
+          "total_prerelease_mm3": 217964.96084265102,
+          "total_supply_deficit_mm3": 67989.53743238265,
+          "total_demand_mm3": 491314.5386962823,
+          "mean_spill_pct_of_demand": 2.8925334964337837,
+          "mean_channel_exceed_pct_of_demand": 2.8885137842858906,
+          "mean_false_prerelease_pct_of_demand": 3.9088620797111737,
+          "mean_spill_days": 33.96,
+          "mean_channel_exceed_days": 33.96,
+          "mean_volumetric_supply_reliability_pct": 89.86385573090178,
+          "pooled_volumetric_supply_reliability_pct": 86.16170862502972,
+          "mean_time_supply_reliability_pct": 77.49296724380932,
+          "per_tier_hf95": {
+            "dry": 0.2691900111028668,
+            "semi_arid": 0.28659986033815893,
+            "humid": 0.28488547509831613,
+            "snow": 0.09992635993965769
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 1.2625615869069713,
+            "semi_arid": 0.49580590357059234,
+            "humid": 1.9127057576681448,
+            "snow": 4.480560637412712
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 81.59198318193707,
+            "semi_arid": 87.32369375613114,
+            "humid": 85.05803405193467,
+            "snow": 96.4591412876508
+          }
+        },
+        "sb_ocsc_0.015": {
+          "inflow_hf95": 0.1669908085104773,
+          "inflow_hf95_untruncated": 0.3141645724050288,
+          "inflow_uncond": 0.0139319393995627,
+          "inflow_gated": 0.03265725135371798,
+          "inflow_mean_width_mm_d": 1.1835339423485824,
+          "inflow_tier_hf95_range": 0.15135402176756346,
+          "total_uncontrolled_spill_mm3": 7916.467850924733,
+          "total_channel_exceed_mm3": 7916.143197674192,
+          "total_false_prerelease_mm3": 30859.609937970894,
+          "total_prerelease_mm3": 218242.63771274601,
+          "total_supply_deficit_mm3": 68163.53422234066,
+          "total_demand_mm3": 491314.5386962823,
+          "mean_spill_pct_of_demand": 2.8629706455567634,
+          "mean_channel_exceed_pct_of_demand": 2.8589666821852506,
+          "mean_false_prerelease_pct_of_demand": 5.753279066294079,
+          "mean_spill_days": 33.64,
+          "mean_channel_exceed_days": 33.64,
+          "mean_volumetric_supply_reliability_pct": 89.83278867749941,
+          "pooled_volumetric_supply_reliability_pct": 86.12629408378294,
+          "mean_time_supply_reliability_pct": 77.41656161564116,
+          "per_tier_hf95": {
+            "dry": 0.2221876122722529,
+            "semi_arid": 0.22508330699964127,
+            "humid": 0.2355509743345255,
+            "snow": 0.08419695256696204
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 1.2582244314976925,
+            "semi_arid": 0.46510573691324253,
+            "humid": 1.8769735302434079,
+            "snow": 4.451028286579173
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 81.53861343216597,
+            "semi_arid": 87.27148358677812,
+            "humid": 85.00315232676418,
+            "snow": 96.45767588266013
+          }
+        },
+        "pid_risk_0.020": {
+          "inflow_hf95": 0.2065616846568402,
+          "inflow_hf95_untruncated": 0.37696520674999134,
+          "inflow_uncond": 0.01833701430772868,
+          "inflow_gated": 0.04286673612338828,
+          "inflow_mean_width_mm_d": 0.8209983710568574,
+          "inflow_tier_hf95_range": 0.1744697068500101,
+          "total_uncontrolled_spill_mm3": 7983.232485971865,
+          "total_channel_exceed_mm3": 7982.905943275225,
+          "total_false_prerelease_mm3": 23503.238693224026,
+          "total_prerelease_mm3": 217984.98447913132,
+          "total_supply_deficit_mm3": 68010.8005559379,
+          "total_demand_mm3": 491314.5386962823,
+          "mean_spill_pct_of_demand": 2.8938410915355304,
+          "mean_channel_exceed_pct_of_demand": 2.889821133560923,
+          "mean_false_prerelease_pct_of_demand": 4.066002077703883,
+          "mean_spill_days": 34.02,
+          "mean_channel_exceed_days": 34.02,
+          "mean_volumetric_supply_reliability_pct": 89.85984251373318,
+          "pooled_volumetric_supply_reliability_pct": 86.15738082239402,
+          "mean_time_supply_reliability_pct": 77.48699420237332,
+          "per_tier_hf95": {
+            "dry": 0.27199615057915094,
+            "semi_arid": 0.28629622354439105,
+            "humid": 0.28245157210183514,
+            "snow": 0.11182651669438096
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 1.2645934797645293,
+            "semi_arid": 0.4948994747256021,
+            "humid": 1.909535987860218,
+            "snow": 4.486075863480578
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 81.58720522572288,
+            "semi_arid": 87.31646122772747,
+            "humid": 85.04922360626152,
+            "snow": 96.46010198861967
+          }
+        },
+        "gpid_unclamped_0.015": {
+          "inflow_hf95": 0.1579598373258399,
+          "inflow_hf95_untruncated": 0.28893766891978345,
+          "inflow_uncond": 0.014757283017226534,
+          "inflow_gated": 0.02850965028565297,
+          "inflow_mean_width_mm_d": 1.137562835250402,
+          "inflow_tier_hf95_range": 0.12871110885227263,
+          "total_uncontrolled_spill_mm3": 7876.486754052895,
+          "total_channel_exceed_mm3": 7876.161665168543,
+          "total_false_prerelease_mm3": 31723.60860929344,
+          "total_prerelease_mm3": 218345.45157274042,
+          "total_supply_deficit_mm3": 68209.14141564158,
+          "total_demand_mm3": 491314.5386962823,
+          "mean_spill_pct_of_demand": 2.847211980482539,
+          "mean_channel_exceed_pct_of_demand": 2.843204329368943,
+          "mean_false_prerelease_pct_of_demand": 6.326919540917508,
+          "mean_spill_days": 33.6,
+          "mean_channel_exceed_days": 33.6,
+          "mean_volumetric_supply_reliability_pct": 89.80859952774931,
+          "pooled_volumetric_supply_reliability_pct": 86.1170113962765,
+          "mean_time_supply_reliability_pct": 77.374776718016,
+          "per_tier_hf95": {
+            "dry": 0.21429807985302082,
+            "semi_arid": 0.2187446738423753,
+            "humid": 0.2094764507858753,
+            "snow": 0.09003356499010268
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 1.2591483353691622,
+            "semi_arid": 0.47705492049741527,
+            "humid": 1.836541055971475,
+            "snow": 4.450130521198154
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 81.46906527597716,
+            "semi_arid": 87.25874161543213,
+            "humid": 84.95996508691522,
+            "snow": 96.45950561013537
+          }
+        },
+        "p6_eq3_unproj": {
+          "inflow_hf95": 0.16326809390969274,
+          "inflow_hf95_untruncated": 0.2978107138964632,
+          "inflow_uncond": 0.01773798756282123,
+          "inflow_gated": 0.028861802029050337,
+          "inflow_mean_width_mm_d": 0.9136068803050938,
+          "inflow_tier_hf95_range": 0.1405871532366582,
+          "total_uncontrolled_spill_mm3": 7887.263165031649,
+          "total_channel_exceed_mm3": 7886.936651374502,
+          "total_false_prerelease_mm3": 25226.52742573368,
+          "total_prerelease_mm3": 218181.19301781355,
+          "total_supply_deficit_mm3": 68071.97139110735,
+          "total_demand_mm3": 491314.5386962823,
+          "mean_spill_pct_of_demand": 2.8554002497930866,
+          "mean_channel_exceed_pct_of_demand": 2.8513805376445887,
+          "mean_false_prerelease_pct_of_demand": 4.916075549865402,
+          "mean_spill_days": 33.8,
+          "mean_channel_exceed_days": 33.8,
+          "mean_volumetric_supply_reliability_pct": 89.82352696831086,
+          "pooled_volumetric_supply_reliability_pct": 86.14493037968337,
+          "mean_time_supply_reliability_pct": 77.40813378589918,
+          "per_tier_hf95": {
+            "dry": 0.2235736784738393,
+            "semi_arid": 0.22757109956411084,
+            "humid": 0.22245880926095746,
+            "snow": 0.08698394632745264
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 1.2584180192474832,
+            "semi_arid": 0.48743943831182174,
+            "humid": 1.8368419420618505,
+            "snow": 4.467216601692931
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 81.46491274286446,
+            "semi_arid": 87.28616003514595,
+            "humid": 84.993085706855,
+            "snow": 96.46052683903105
+          }
+        },
+        "off_dual_0.020_0.030": {
+          "inflow_hf95": 0.15848113925379897,
+          "inflow_hf95_untruncated": 0.29048860926509845,
+          "inflow_uncond": 0.014480448865109581,
+          "inflow_gated": 0.02741279826022834,
+          "inflow_mean_width_mm_d": 1.0751203383345436,
+          "inflow_tier_hf95_range": 0.12822105140849838,
+          "total_uncontrolled_spill_mm3": 7881.876871689221,
+          "total_channel_exceed_mm3": 7881.553398341405,
+          "total_false_prerelease_mm3": 26295.254558435085,
+          "total_prerelease_mm3": 218171.50155680455,
+          "total_supply_deficit_mm3": 68063.0698500635,
+          "total_demand_mm3": 491314.5386962823,
+          "mean_spill_pct_of_demand": 2.853274599974111,
+          "mean_channel_exceed_pct_of_demand": 2.8492806247550972,
+          "mean_false_prerelease_pct_of_demand": 5.040452645519541,
+          "mean_spill_days": 33.62,
+          "mean_channel_exceed_days": 33.62,
+          "mean_volumetric_supply_reliability_pct": 89.82526459687057,
+          "pooled_volumetric_supply_reliability_pct": 86.14674216019114,
+          "mean_time_supply_reliability_pct": 77.41117011173586,
+          "per_tier_hf95": {
+            "dry": 0.18619414352264388,
+            "semi_arid": 0.21825492508775832,
+            "humid": 0.21787881244348686,
+            "snow": 0.09003387367925995
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 1.2547929507323456,
+            "semi_arid": 0.47018769440555136,
+            "humid": 1.8452998134600382,
+            "snow": 4.457872995119382
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 81.42757670174345,
+            "semi_arid": 87.28695754954221,
+            "humid": 85.00766153264235,
+            "snow": 96.45960195606077
+          }
+        },
+        "dtaci_01": {
+          "inflow_hf95": 0.18607097627114622,
+          "inflow_hf95_untruncated": 0.3785365998571396,
+          "inflow_uncond": 0.014246740320009312,
+          "inflow_gated": 0.032401650224655104,
+          "inflow_mean_width_mm_d": 1.3850253697205992,
+          "inflow_tier_hf95_range": 0.28367933211839924,
+          "total_uncontrolled_spill_mm3": 7956.697368940046,
+          "total_channel_exceed_mm3": 7953.7157564456065,
+          "total_false_prerelease_mm3": 25520.759844365686,
+          "total_prerelease_mm3": 218116.04167562723,
+          "total_supply_deficit_mm3": 68094.43861001369,
+          "total_demand_mm3": 491314.5386962823,
+          "mean_spill_pct_of_demand": 2.8673743502832334,
+          "mean_channel_exceed_pct_of_demand": 2.8616251723089783,
+          "mean_false_prerelease_pct_of_demand": 4.626194271154304,
+          "mean_spill_days": 33.14,
+          "mean_channel_exceed_days": 33.12,
+          "mean_volumetric_supply_reliability_pct": 89.87223893914053,
+          "pooled_volumetric_supply_reliability_pct": 86.14035750077653,
+          "mean_time_supply_reliability_pct": 77.48479742111121,
+          "per_tier_hf95": {
+            "dry": 0.25478802126445455,
+            "semi_arid": 0.3313194197723388,
+            "humid": 0.2993784259765676,
+            "snow": 0.04764008765393954
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 1.2445901616351591,
+            "semi_arid": 0.5344194765500724,
+            "humid": 1.9561952555713222,
+            "snow": 4.3826637802231465
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 81.6078243820461,
+            "semi_arid": 87.3489110715875,
+            "humid": 85.08051250219253,
+            "snow": 96.45072008128105
+          }
+        }
+      },
+      "L3": {
+        "raw_forecast": {
+          "inflow_hf95": 0.6074931118907793,
+          "inflow_hf95_untruncated": 1.1687468955435671,
+          "inflow_uncond": 0.059125092972954034,
+          "inflow_gated": 0.11787354959011102,
+          "inflow_mean_width_mm_d": 0.0,
+          "inflow_tier_hf95_range": 0.5476548282114635,
+          "total_uncontrolled_spill_mm3": 8208.99611824324,
+          "total_channel_exceed_mm3": 8203.316370244152,
+          "total_false_prerelease_mm3": 1758.0631882467849,
+          "total_prerelease_mm3": 217069.64151282533,
+          "total_supply_deficit_mm3": 67444.45683222078,
+          "total_demand_mm3": 491314.5386962823,
+          "mean_spill_pct_of_demand": 2.977685692613827,
+          "mean_channel_exceed_pct_of_demand": 2.9701925456600886,
+          "mean_false_prerelease_pct_of_demand": 0.352889866589364,
+          "mean_spill_days": 34.78,
+          "mean_channel_exceed_days": 34.74,
+          "mean_volumetric_supply_reliability_pct": 89.95413887329492,
+          "pooled_volumetric_supply_reliability_pct": 86.27265193267297,
+          "mean_time_supply_reliability_pct": 77.67937828591108,
+          "per_tier_hf95": {
+            "dry": 0.5962203102578101,
+            "semi_arid": 0.906095726271559,
+            "humid": 0.8394783553556568,
+            "snow": 0.35844089806009555
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 1.299296766438315,
+            "semi_arid": 0.5501852834068708,
+            "humid": 2.0432536968989075,
+            "snow": 4.539644136831866
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 81.73607211455604,
+            "semi_arid": 87.53731767842999,
+            "humid": 85.23309320805727,
+            "snow": 96.44330754070589
+          }
+        },
+        "db_ocsc_max": {
+          "inflow_hf95": 0.2708443077346073,
+          "inflow_hf95_untruncated": 0.5777437042549256,
+          "inflow_uncond": 0.018323535558671455,
+          "inflow_gated": 0.027079663000419245,
+          "inflow_mean_width_mm_d": 2.2068234089414807,
+          "inflow_tier_hf95_range": 0.2506699930109394,
+          "total_uncontrolled_spill_mm3": 7260.146099813565,
+          "total_channel_exceed_mm3": 7259.832811443182,
+          "total_false_prerelease_mm3": 59422.8038153368,
+          "total_prerelease_mm3": 221776.6267512187,
+          "total_supply_deficit_mm3": 70462.82462530378,
+          "total_demand_mm3": 491314.5386962823,
+          "mean_spill_pct_of_demand": 2.6000806153889817,
+          "mean_channel_exceed_pct_of_demand": 2.5961728583857977,
+          "mean_false_prerelease_pct_of_demand": 12.193289089721882,
+          "mean_spill_days": 31.38,
+          "mean_channel_exceed_days": 31.38,
+          "mean_volumetric_supply_reliability_pct": 89.39088022175274,
+          "pooled_volumetric_supply_reliability_pct": 85.6583066293379,
+          "mean_time_supply_reliability_pct": 76.2445229783435,
+          "per_tier_hf95": {
+            "dry": 0.3238904200237697,
+            "semi_arid": 0.3664590498139855,
+            "humid": 0.38900299960500545,
+            "snow": 0.13833300659406605
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 1.2638588778527724,
+            "semi_arid": 0.4075991877413255,
+            "humid": 1.5378473042295047,
+            "snow": 4.168408760562324
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 80.81083574703662,
+            "semi_arid": 86.38628996735424,
+            "humid": 84.24484541734475,
+            "snow": 96.42882064106806
+          }
+        },
+        "sb_ocsc_0.020": {
+          "inflow_hf95": 0.28814810538952856,
+          "inflow_hf95_untruncated": 0.6063716020582526,
+          "inflow_uncond": 0.018807735892789147,
+          "inflow_gated": 0.033531279345904295,
+          "inflow_mean_width_mm_d": 2.1723867741452976,
+          "inflow_tier_hf95_range": 0.23722966748785396,
+          "total_uncontrolled_spill_mm3": 7411.403046346727,
+          "total_channel_exceed_mm3": 7411.0897579762395,
+          "total_false_prerelease_mm3": 55293.0348127535,
+          "total_prerelease_mm3": 221182.9031465673,
+          "total_supply_deficit_mm3": 70134.17218060905,
+          "total_demand_mm3": 491314.5386962823,
+          "mean_spill_pct_of_demand": 2.6661001477632427,
+          "mean_channel_exceed_pct_of_demand": 2.662192390759166,
+          "mean_false_prerelease_pct_of_demand": 10.62991792571438,
+          "mean_spill_days": 31.8,
+          "mean_channel_exceed_days": 31.8,
+          "mean_volumetric_supply_reliability_pct": 89.52306922002921,
+          "pooled_volumetric_supply_reliability_pct": 85.72519910224676,
+          "mean_time_supply_reliability_pct": 76.58891330790463,
+          "per_tier_hf95": {
+            "dry": 0.35924434061801824,
+            "semi_arid": 0.3900956647560872,
+            "humid": 0.3966654584964491,
+            "snow": 0.15943579100859512
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 1.2744637371693057,
+            "semi_arid": 0.414330514559155,
+            "humid": 1.6430692713144115,
+            "snow": 4.219468715106813
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 81.17596811657482,
+            "semi_arid": 86.76236832698515,
+            "humid": 84.42799497082905,
+            "snow": 96.42848254641139
+          }
+        },
+        "sb_ocsc_0.015": {
+          "inflow_hf95": 0.23107935257096165,
+          "inflow_hf95_untruncated": 0.5025119144119636,
+          "inflow_uncond": 0.014457042447861326,
+          "inflow_gated": 0.02628830930712865,
+          "inflow_mean_width_mm_d": 3.013720515271467,
+          "inflow_tier_hf95_range": 0.18414195992201332,
+          "total_uncontrolled_spill_mm3": 7196.698324201489,
+          "total_channel_exceed_mm3": 7196.388808269516,
+          "total_false_prerelease_mm3": 69157.29536241318,
+          "total_prerelease_mm3": 222533.19129419752,
+          "total_supply_deficit_mm3": 71069.30270341797,
+          "total_demand_mm3": 491314.5386962823,
+          "mean_spill_pct_of_demand": 2.577651694783067,
+          "mean_channel_exceed_pct_of_demand": 2.5737758723532336,
+          "mean_false_prerelease_pct_of_demand": 14.922648451782663,
+          "mean_spill_days": 30.98,
+          "mean_channel_exceed_days": 30.98,
+          "mean_volumetric_supply_reliability_pct": 89.36687761642759,
+          "pooled_volumetric_supply_reliability_pct": 85.53486674910894,
+          "mean_time_supply_reliability_pct": 76.11691149694407,
+          "per_tier_hf95": {
+            "dry": 0.29402990629567827,
+            "semi_arid": 0.2835254481457395,
+            "humid": 0.31629440168849443,
+            "snow": 0.1321524417664811
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 1.26151489599923,
+            "semi_arid": 0.38894407785327845,
+            "humid": 1.5400229681284383,
+            "snow": 4.1185326665013
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 80.96855018304458,
+            "semi_arid": 86.45092426772351,
+            "humid": 84.14481223992678,
+            "snow": 96.42055055929322
+          }
+        },
+        "pid_risk_0.020": {
+          "inflow_hf95": 0.28822648074322027,
+          "inflow_hf95_untruncated": 0.6050490950202272,
+          "inflow_uncond": 0.019144719601482122,
+          "inflow_gated": 0.034106126004663735,
+          "inflow_mean_width_mm_d": 2.198962584757945,
+          "inflow_tier_hf95_range": 0.2297537629087717,
+          "total_uncontrolled_spill_mm3": 7404.923895106148,
+          "total_channel_exceed_mm3": 7404.610250572673,
+          "total_false_prerelease_mm3": 56599.70090462852,
+          "total_prerelease_mm3": 221326.69328690923,
+          "total_supply_deficit_mm3": 70263.610095534,
+          "total_demand_mm3": 491314.5386962823,
+          "mean_spill_pct_of_demand": 2.6658296303916273,
+          "mean_channel_exceed_pct_of_demand": 2.6619188583845785,
+          "mean_false_prerelease_pct_of_demand": 10.928034513472241,
+          "mean_spill_days": 31.92,
+          "mean_channel_exceed_days": 31.92,
+          "mean_volumetric_supply_reliability_pct": 89.50290164478112,
+          "pooled_volumetric_supply_reliability_pct": 85.69885387841757,
+          "mean_time_supply_reliability_pct": 76.53141732802224,
+          "per_tier_hf95": {
+            "dry": 0.35824743920978996,
+            "semi_arid": 0.39040014221502406,
+            "humid": 0.3929397428204754,
+            "snow": 0.1631859799117037
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 1.2777873225352612,
+            "semi_arid": 0.4146001444802512,
+            "humid": 1.6317946072645522,
+            "snow": 4.228311469462421
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 81.144974524858,
+            "semi_arid": 86.72807808315297,
+            "humid": 84.3885641651081,
+            "snow": 96.43021327559751
+          }
+        },
+        "gpid_unclamped_0.015": {
+          "inflow_hf95": 0.23481027991076747,
+          "inflow_hf95_untruncated": 0.5146126982954339,
+          "inflow_uncond": 0.015340819257172284,
+          "inflow_gated": 0.02447640735770369,
+          "inflow_mean_width_mm_d": 2.803558433985677,
+          "inflow_tier_hf95_range": 0.20516861915064172,
+          "total_uncontrolled_spill_mm3": 7128.4464258307,
+          "total_channel_exceed_mm3": 7128.1364022314265,
+          "total_false_prerelease_mm3": 70637.4395961722,
+          "total_prerelease_mm3": 222804.93936327533,
+          "total_supply_deficit_mm3": 71241.41011928563,
+          "total_demand_mm3": 491314.5386962823,
+          "mean_spill_pct_of_demand": 2.5485523876617338,
+          "mean_channel_exceed_pct_of_demand": 2.5446722677094944,
+          "mean_false_prerelease_pct_of_demand": 15.418820917093074,
+          "mean_spill_days": 30.74,
+          "mean_channel_exceed_days": 30.74,
+          "mean_volumetric_supply_reliability_pct": 89.2909747487525,
+          "pooled_volumetric_supply_reliability_pct": 85.49983676275349,
+          "mean_time_supply_reliability_pct": 75.94844274095935,
+          "per_tier_hf95": {
+            "dry": 0.28761724961678664,
+            "semi_arid": 0.3110997993385632,
+            "humid": 0.3305437612084016,
+            "snow": 0.1253751420577599
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 1.2534645416897596,
+            "semi_arid": 0.39010685076633217,
+            "humid": 1.485031967290459,
+            "snow": 4.1040607625695325
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 80.68039649232082,
+            "semi_arid": 86.15514903573427,
+            "humid": 84.06698707947672,
+            "snow": 96.42461664905835
+          }
+        },
+        "p6_eq3_unproj": {
+          "inflow_hf95": 0.27168089143276714,
+          "inflow_hf95_untruncated": 0.5786225787206828,
+          "inflow_uncond": 0.018924647983269052,
+          "inflow_gated": 0.027584647587694935,
+          "inflow_mean_width_mm_d": 2.1986692408864354,
+          "inflow_tier_hf95_range": 0.24891809201801812,
+          "total_uncontrolled_spill_mm3": 7272.086252479143,
+          "total_channel_exceed_mm3": 7271.77296410876,
+          "total_false_prerelease_mm3": 59265.34953697923,
+          "total_prerelease_mm3": 221754.01986779738,
+          "total_supply_deficit_mm3": 70457.83361889003,
+          "total_demand_mm3": 491314.5386962823,
+          "mean_spill_pct_of_demand": 2.6039882417126012,
+          "mean_channel_exceed_pct_of_demand": 2.600080484709417,
+          "mean_false_prerelease_pct_of_demand": 12.128777040072515,
+          "mean_spill_days": 31.42,
+          "mean_channel_exceed_days": 31.42,
+          "mean_volumetric_supply_reliability_pct": 89.3927121641042,
+          "pooled_volumetric_supply_reliability_pct": 85.6593224768288,
+          "mean_time_supply_reliability_pct": 76.2527615601617,
+          "per_tier_hf95": {
+            "dry": 0.3245478926365141,
+            "semi_arid": 0.3664590498139855,
+            "humid": 0.38900299960500545,
+            "snow": 0.14008490758698733
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 1.265988512213971,
+            "semi_arid": 0.4083851636975351,
+            "humid": 1.5379104808855268,
+            "snow": 4.176641109807139
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 80.81095855529895,
+            "semi_arid": 86.38713205459918,
+            "humid": 84.24511168992751,
+            "snow": 96.4325993393803
+          }
+        },
+        "off_dual_0.020_0.030": {
+          "inflow_hf95": 0.25936065754162263,
+          "inflow_hf95_untruncated": 0.5586053383198893,
+          "inflow_uncond": 0.016212105453511663,
+          "inflow_gated": 0.026831835930880173,
+          "inflow_mean_width_mm_d": 2.3492454315574,
+          "inflow_tier_hf95_range": 0.25911449714006796,
+          "total_uncontrolled_spill_mm3": 7270.639545957666,
+          "total_channel_exceed_mm3": 7270.331421641938,
+          "total_false_prerelease_mm3": 56834.42867888362,
+          "total_prerelease_mm3": 221477.71586388475,
+          "total_supply_deficit_mm3": 70266.5926820701,
+          "total_demand_mm3": 491314.5386962823,
+          "mean_spill_pct_of_demand": 2.592417874500069,
+          "mean_channel_exceed_pct_of_demand": 2.5885538324271966,
+          "mean_false_prerelease_pct_of_demand": 12.160008148742358,
+          "mean_spill_days": 31.22,
+          "mean_channel_exceed_days": 31.22,
+          "mean_volumetric_supply_reliability_pct": 89.40521619538669,
+          "pooled_volumetric_supply_reliability_pct": 85.69824681587389,
+          "mean_time_supply_reliability_pct": 76.27593407408872,
+          "per_tier_hf95": {
+            "dry": 0.2416218698532126,
+            "semi_arid": 0.33522696891667203,
+            "humid": 0.39178003709872733,
+            "snow": 0.1326655399586594
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 1.2462914470680613,
+            "semi_arid": 0.4083810233057628,
+            "humid": 1.5462517667374602,
+            "snow": 4.147239003863484
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 80.52396996900742,
+            "semi_arid": 86.31742519686486,
+            "humid": 84.36731086223142,
+            "snow": 96.42465759495798
+          }
+        },
+        "dtaci_01": {
+          "inflow_hf95": 0.3388271553785487,
+          "inflow_hf95_untruncated": 0.7403621828113011,
+          "inflow_uncond": 0.02217248362052556,
+          "inflow_gated": 0.03255679315727872,
+          "inflow_mean_width_mm_d": 1.4874784336611042,
+          "inflow_tier_hf95_range": 0.5052653660752643,
+          "total_uncontrolled_spill_mm3": 7406.235667601807,
+          "total_channel_exceed_mm3": 7405.921115298332,
+          "total_false_prerelease_mm3": 47441.89785875744,
+          "total_prerelease_mm3": 220846.64537056006,
+          "total_supply_deficit_mm3": 69883.96102611121,
+          "total_demand_mm3": 491314.5386962823,
+          "mean_spill_pct_of_demand": 2.620032320327037,
+          "mean_channel_exceed_pct_of_demand": 2.616113863834637,
+          "mean_false_prerelease_pct_of_demand": 9.08558756425806,
+          "mean_spill_days": 30.26,
+          "mean_channel_exceed_days": 30.26,
+          "mean_volumetric_supply_reliability_pct": 89.61189661139076,
+          "pooled_volumetric_supply_reliability_pct": 85.7761259799984,
+          "mean_time_supply_reliability_pct": 76.78280711342131,
+          "per_tier_hf95": {
+            "dry": 0.3862947260368383,
+            "semi_arid": 0.6128343401885102,
+            "humid": 0.5402431843843152,
+            "snow": 0.10756897411324591
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 1.2272563756456432,
+            "semi_arid": 0.4849157216536714,
+            "humid": 1.7908324009062322,
+            "snow": 3.9815426797744538
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 81.32731129489123,
+            "semi_arid": 87.10599058388281,
+            "humid": 84.59728388183431,
+            "snow": 96.39521021394309
+          }
+        }
+      },
+      "L5": {
+        "raw_forecast": {
+          "inflow_hf95": 0.6827785667715481,
+          "inflow_hf95_untruncated": 1.2794426903770326,
+          "inflow_uncond": 0.06742384064725103,
+          "inflow_gated": 0.12244927339318698,
+          "inflow_mean_width_mm_d": 0.0,
+          "inflow_tier_hf95_range": 0.507714909207185,
+          "total_uncontrolled_spill_mm3": 8169.750314999209,
+          "total_channel_exceed_mm3": 8163.9322416295345,
+          "total_false_prerelease_mm3": 2009.3908264074353,
+          "total_prerelease_mm3": 217180.16504755846,
+          "total_supply_deficit_mm3": 67489.26818953062,
+          "total_demand_mm3": 491314.5386962823,
+          "mean_spill_pct_of_demand": 2.950249125490468,
+          "mean_channel_exceed_pct_of_demand": 2.9425416393003077,
+          "mean_false_prerelease_pct_of_demand": 0.39932877472398,
+          "mean_spill_days": 34.42,
+          "mean_channel_exceed_days": 34.38,
+          "mean_volumetric_supply_reliability_pct": 89.9427224095934,
+          "pooled_volumetric_supply_reliability_pct": 86.26353122612342,
+          "mean_time_supply_reliability_pct": 77.62887378053004,
+          "per_tier_hf95": {
+            "dry": 0.6546604825521799,
+            "semi_arid": 0.9581375869709867,
+            "humid": 0.9040957127049957,
+            "snow": 0.45042267776380174
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 1.3083266468448502,
+            "semi_arid": 0.5511154930524644,
+            "humid": 2.0477057621587096,
+            "snow": 4.471061878089434
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 81.73659926482887,
+            "semi_arid": 87.53540777785436,
+            "humid": 85.22529804754603,
+            "snow": 96.42458817595647
+          }
+        },
+        "db_ocsc_max": {
+          "inflow_hf95": 0.2987543639878813,
+          "inflow_hf95_untruncated": 0.614401376812102,
+          "inflow_uncond": 0.01877227581634867,
+          "inflow_gated": 0.027121616376657994,
+          "inflow_mean_width_mm_d": 2.6298301885924262,
+          "inflow_tier_hf95_range": 0.23266659475742252,
+          "total_uncontrolled_spill_mm3": 6657.479162209794,
+          "total_channel_exceed_mm3": 6657.268524170112,
+          "total_false_prerelease_mm3": 83911.97496492171,
+          "total_prerelease_mm3": 226779.27198136254,
+          "total_supply_deficit_mm3": 74220.15891969469,
+          "total_demand_mm3": 491314.5386962823,
+          "mean_spill_pct_of_demand": 2.339817553466327,
+          "mean_channel_exceed_pct_of_demand": 2.338034453200725,
+          "mean_false_prerelease_pct_of_demand": 17.426389582625415,
+          "mean_spill_days": 28.7,
+          "mean_channel_exceed_days": 28.7,
+          "mean_volumetric_supply_reliability_pct": 88.82283522757996,
+          "pooled_volumetric_supply_reliability_pct": 84.89355533491027,
+          "mean_time_supply_reliability_pct": 74.7140793671148,
+          "per_tier_hf95": {
+            "dry": 0.3594589411649111,
+            "semi_arid": 0.38979745274521277,
+            "humid": 0.40689752904755155,
+            "snow": 0.17423093429012904
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 1.2582567547990395,
+            "semi_arid": 0.33914748360417896,
+            "humid": 1.2734236830833416,
+            "snow": 3.8278944448564456
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 80.0169561601241,
+            "semi_arid": 85.15360032033222,
+            "humid": 83.2641791441123,
+            "snow": 96.37784530614248
+          }
+        },
+        "sb_ocsc_0.020": {
+          "inflow_hf95": 0.3144208979348442,
+          "inflow_hf95_untruncated": 0.6389650848539286,
+          "inflow_uncond": 0.019159036240136842,
+          "inflow_gated": 0.03292251715114131,
+          "inflow_mean_width_mm_d": 2.5870475948627263,
+          "inflow_tier_hf95_range": 0.21707219388846316,
+          "total_uncontrolled_spill_mm3": 6845.037846892923,
+          "total_channel_exceed_mm3": 6844.827208853062,
+          "total_false_prerelease_mm3": 79752.81273687934,
+          "total_prerelease_mm3": 225874.43692868244,
+          "total_supply_deficit_mm3": 73649.32219180894,
+          "total_demand_mm3": 491314.5386962823,
+          "mean_spill_pct_of_demand": 2.4268908457814033,
+          "mean_channel_exceed_pct_of_demand": 2.4251077455142775,
+          "mean_false_prerelease_pct_of_demand": 15.822942835696614,
+          "mean_spill_days": 29.48,
+          "mean_channel_exceed_days": 29.48,
+          "mean_volumetric_supply_reliability_pct": 89.0413097758608,
+          "pooled_volumetric_supply_reliability_pct": 85.0097409314938,
+          "mean_time_supply_reliability_pct": 75.17991681760046,
+          "per_tier_hf95": {
+            "dry": 0.3959911603989307,
+            "semi_arid": 0.4052281514909448,
+            "humid": 0.4119284025195455,
+            "snow": 0.19485620863108233
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 1.2732636459164701,
+            "semi_arid": 0.34391183793717905,
+            "humid": 1.4091913430717578,
+            "snow": 3.898302803829141
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 80.67195170912446,
+            "semi_arid": 85.93616921808007,
+            "humid": 83.52631468784108,
+            "snow": 96.38049676528887
+          }
+        },
+        "sb_ocsc_0.015": {
+          "inflow_hf95": 0.2513535992257038,
+          "inflow_hf95_untruncated": 0.5267990548550767,
+          "inflow_uncond": 0.014564164340419678,
+          "inflow_gated": 0.025699713795017436,
+          "inflow_mean_width_mm_d": 3.471407513164584,
+          "inflow_tier_hf95_range": 0.16487428985390243,
+          "total_uncontrolled_spill_mm3": 6503.8704185733295,
+          "total_channel_exceed_mm3": 6503.661848828196,
+          "total_false_prerelease_mm3": 96217.65244361006,
+          "total_prerelease_mm3": 228621.67841540053,
+          "total_supply_deficit_mm3": 75728.99514964312,
+          "total_demand_mm3": 491314.5386962823,
+          "mean_spill_pct_of_demand": 2.2915301510832595,
+          "mean_channel_exceed_pct_of_demand": 2.2897645594146905,
+          "mean_false_prerelease_pct_of_demand": 20.710503521327322,
+          "mean_spill_days": 28.24,
+          "mean_channel_exceed_days": 28.24,
+          "mean_volumetric_supply_reliability_pct": 88.71684114740395,
+          "pooled_volumetric_supply_reliability_pct": 84.58645344577178,
+          "mean_time_supply_reliability_pct": 74.28291619660585,
+          "per_tier_hf95": {
+            "dry": 0.32336615705313093,
+            "semi_arid": 0.29480084986108596,
+            "humid": 0.3260400238862412,
+            "snow": 0.16116573403233878
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 1.2526431631266242,
+            "semi_arid": 0.2994285419931958,
+            "humid": 1.2444206267371913,
+            "snow": 3.7512087989912017
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 80.25716869757866,
+            "semi_arid": 85.23549780446456,
+            "humid": 82.94855261088158,
+            "snow": 96.35812128414909
+          }
+        },
+        "pid_risk_0.020": {
+          "inflow_hf95": 0.3121724801705941,
+          "inflow_hf95_untruncated": 0.6353210396426335,
+          "inflow_uncond": 0.019377476845415752,
+          "inflow_gated": 0.032835450415726664,
+          "inflow_mean_width_mm_d": 2.6239886886330295,
+          "inflow_tier_hf95_range": 0.21386829490468176,
+          "total_uncontrolled_spill_mm3": 6820.077313521744,
+          "total_channel_exceed_mm3": 6819.866318378464,
+          "total_false_prerelease_mm3": 81501.57450439013,
+          "total_prerelease_mm3": 226224.29097845938,
+          "total_supply_deficit_mm3": 73960.16303592971,
+          "total_demand_mm3": 491314.5386962823,
+          "mean_spill_pct_of_demand": 2.4217457005878704,
+          "mean_channel_exceed_pct_of_demand": 2.4199595773567912,
+          "mean_false_prerelease_pct_of_demand": 16.282669290232892,
+          "mean_spill_days": 29.52,
+          "mean_channel_exceed_days": 29.52,
+          "mean_volumetric_supply_reliability_pct": 88.99979223997032,
+          "pooled_volumetric_supply_reliability_pct": 84.94647375341563,
+          "mean_time_supply_reliability_pct": 75.07625748896108,
+          "per_tier_hf95": {
+            "dry": 0.3944561162283952,
+            "semi_arid": 0.4049663436730963,
+            "humid": 0.4077749258159867,
+            "snow": 0.19390663091130492
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 1.2746079308996254,
+            "semi_arid": 0.3423024945154432,
+            "humid": 1.3906978366001024,
+            "snow": 3.9033355072430465
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 80.6181992903524,
+            "semi_arid": 85.86510341706241,
+            "humid": 83.44601378254966,
+            "snow": 96.3810468020261
+          }
+        },
+        "gpid_unclamped_0.015": {
+          "inflow_hf95": 0.2532390075489382,
+          "inflow_hf95_untruncated": 0.5383238652721776,
+          "inflow_uncond": 0.015322865191667954,
+          "inflow_gated": 0.023090632598395663,
+          "inflow_mean_width_mm_d": 3.2669633944866576,
+          "inflow_tier_hf95_range": 0.1919164388660705,
+          "total_uncontrolled_spill_mm3": 6424.181569598153,
+          "total_channel_exceed_mm3": 6423.972637094413,
+          "total_false_prerelease_mm3": 97535.51432129186,
+          "total_prerelease_mm3": 229083.57675895875,
+          "total_supply_deficit_mm3": 76069.42659713757,
+          "total_demand_mm3": 491314.5386962823,
+          "mean_spill_pct_of_demand": 2.2532635713172215,
+          "mean_channel_exceed_pct_of_demand": 2.2514949088122194,
+          "mean_false_prerelease_pct_of_demand": 21.18176910088554,
+          "mean_spill_days": 27.94,
+          "mean_channel_exceed_days": 27.94,
+          "mean_volumetric_supply_reliability_pct": 88.6115576464523,
+          "pooled_volumetric_supply_reliability_pct": 84.51716352644682,
+          "mean_time_supply_reliability_pct": 74.03214629308914,
+          "per_tier_hf95": {
+            "dry": 0.3193878599177625,
+            "semi_arid": 0.3236373374389509,
+            "humid": 0.3408633504903523,
+            "snow": 0.14894691162428184
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 1.2370001448649428,
+            "semi_arid": 0.302158558260283,
+            "humid": 1.1801659826734252,
+            "snow": 3.725835568785774
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 79.81552643572267,
+            "semi_arid": 84.70485833772695,
+            "humid": 82.8717599830776,
+            "snow": 96.36138524860311
+          }
+        },
+        "p6_eq3_unproj": {
+          "inflow_hf95": 0.2994292140441008,
+          "inflow_hf95_untruncated": 0.6151195867310559,
+          "inflow_uncond": 0.019279290344456315,
+          "inflow_gated": 0.027318728029871037,
+          "inflow_mean_width_mm_d": 2.6235975993615552,
+          "inflow_tier_hf95_range": 0.23174333516148185,
+          "total_uncontrolled_spill_mm3": 6670.077632281963,
+          "total_channel_exceed_mm3": 6669.866994242281,
+          "total_false_prerelease_mm3": 83671.12313393805,
+          "total_prerelease_mm3": 226749.01333853128,
+          "total_supply_deficit_mm3": 74211.362322855,
+          "total_demand_mm3": 491314.5386962823,
+          "mean_spill_pct_of_demand": 2.3441274849253007,
+          "mean_channel_exceed_pct_of_demand": 2.342344384659698,
+          "mean_false_prerelease_pct_of_demand": 17.33958261864608,
+          "mean_spill_days": 28.84,
+          "mean_channel_exceed_days": 28.84,
+          "mean_volumetric_supply_reliability_pct": 88.82539458165786,
+          "pooled_volumetric_supply_reliability_pct": 84.89534575553637,
+          "mean_time_supply_reliability_pct": 74.72505667965794,
+          "per_tier_hf95": {
+            "dry": 0.36214509950496676,
+            "semi_arid": 0.38979745274521277,
+            "humid": 0.40689752904755155,
+            "snow": 0.1751541938860697
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 1.260143734981335,
+            "semi_arid": 0.34014065025940593,
+            "humid": 1.2735290067019023,
+            "snow": 3.837029703933733
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 80.01716279037119,
+            "semi_arid": 85.15451746407119,
+            "humid": 83.26447870501921,
+            "snow": 96.38321766538361
+          }
+        },
+        "off_dual_0.020_0.030": {
+          "inflow_hf95": 0.2794777608389234,
+          "inflow_hf95_untruncated": 0.5841821907594883,
+          "inflow_uncond": 0.016110121655838455,
+          "inflow_gated": 0.025946025481185995,
+          "inflow_mean_width_mm_d": 2.7694301573947318,
+          "inflow_tier_hf95_range": 0.24844650153746503,
+          "total_uncontrolled_spill_mm3": 6684.224906482514,
+          "total_channel_exceed_mm3": 6683.920638303039,
+          "total_false_prerelease_mm3": 79475.70006554195,
+          "total_prerelease_mm3": 226018.99387244685,
+          "total_supply_deficit_mm3": 73652.79272835655,
+          "total_demand_mm3": 491314.5386962823,
+          "mean_spill_pct_of_demand": 2.3185548016380797,
+          "mean_channel_exceed_pct_of_demand": 2.3147234026603862,
+          "mean_false_prerelease_pct_of_demand": 17.39084197203394,
+          "mean_spill_days": 28.44,
+          "mean_channel_exceed_days": 28.44,
+          "mean_volumetric_supply_reliability_pct": 88.84886444849155,
+          "pooled_volumetric_supply_reliability_pct": 85.00903455375116,
+          "mean_time_supply_reliability_pct": 74.6665536114338,
+          "per_tier_hf95": {
+            "dry": 0.25382716865240157,
+            "semi_arid": 0.3512840733692562,
+            "humid": 0.40754102410477683,
+            "snow": 0.1590945225673118
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 1.219023139913125,
+            "semi_arid": 0.3560896496260559,
+            "humid": 1.2788342048159715,
+            "snow": 3.781257788051853
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 79.42125424094306,
+            "semi_arid": 85.03054785034635,
+            "humid": 83.51126892475367,
+            "snow": 96.36454223517048
+          }
+        },
+        "dtaci_01": {
+          "inflow_hf95": 0.3890847905139849,
+          "inflow_hf95_untruncated": 0.8132522315406574,
+          "inflow_uncond": 0.024856538095087935,
+          "inflow_gated": 0.033404161449769765,
+          "inflow_mean_width_mm_d": 1.571235159326083,
+          "inflow_tier_hf95_range": 0.551686659761295,
+          "total_uncontrolled_spill_mm3": 6932.235412468407,
+          "total_channel_exceed_mm3": 6931.97204691443,
+          "total_false_prerelease_mm3": 64068.11499924423,
+          "total_prerelease_mm3": 224413.8841737029,
+          "total_supply_deficit_mm3": 72585.04885791699,
+          "total_demand_mm3": 491314.5386962823,
+          "mean_spill_pct_of_demand": 2.380201939100713,
+          "mean_channel_exceed_pct_of_demand": 2.3773214269914242,
+          "mean_false_prerelease_pct_of_demand": 12.9753529050533,
+          "mean_spill_days": 27.8,
+          "mean_channel_exceed_days": 27.78,
+          "mean_volumetric_supply_reliability_pct": 89.27953761629382,
+          "pooled_volumetric_supply_reliability_pct": 85.22635844432294,
+          "mean_time_supply_reliability_pct": 75.8672762995811,
+          "per_tier_hf95": {
+            "dry": 0.4301758065873688,
+            "semi_arid": 0.6965105714033336,
+            "humid": 0.601385136121378,
+            "snow": 0.1448239116420385
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 1.1973651441073514,
+            "semi_arid": 0.42918360592989235,
+            "humid": 1.645076172894375,
+            "snow": 3.58337258903735
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 81.05185760690412,
+            "semi_arid": 86.75007200480654,
+            "humid": 83.97347508030053,
+            "snow": 96.31808523453365
+          }
+        }
+      }
+    }
+  },
+  "sensitivity_cohort_50km": {
+    "n_reservoirs": 39,
+    "tier_counts": {
+      "snow": 17,
+      "dry": 4,
+      "semi_arid": 2,
+      "humid": 16
+    },
+    "n_huc02_regions": 6,
+    "median_precal_log_inflow_corr": 0.8129,
+    "point_forecast_nse_summary": {
+      "L1": {
+        "median": 0.7219346973994201,
+        "mean": 0.6805060942185166,
+        "p25": 0.5094817683955222,
+        "p75": 0.9109306079951739
+      },
+      "L3": {
+        "median": 0.42400569277155953,
+        "mean": 0.44701563019065804,
+        "p25": 0.10683688831568788,
+        "p75": 0.8330746237214323
+      },
+      "L5": {
+        "median": 0.320437885386202,
+        "mean": 0.3881181563844944,
+        "p25": 0.04882695298376066,
+        "p75": 0.7565140535023008
+      }
+    },
+    "horizons": {
+      "L1": {
+        "raw_forecast": {
+          "inflow_hf95": 0.390649028574967,
+          "inflow_hf95_untruncated": 0.6977482826072946,
+          "inflow_uncond": 0.041139770453669164,
+          "inflow_gated": 0.10764754081982626,
+          "inflow_mean_width_mm_d": 0.0,
+          "inflow_tier_hf95_range": 0.4735672108288773,
+          "total_uncontrolled_spill_mm3": 6823.645373170274,
+          "total_channel_exceed_mm3": 6818.38335665332,
+          "total_false_prerelease_mm3": 1037.9168166873933,
+          "total_prerelease_mm3": 175002.41510627363,
+          "total_supply_deficit_mm3": 62115.885756305244,
+          "total_demand_mm3": 408491.2457111829,
+          "mean_spill_pct_of_demand": 2.7003380190842265,
+          "mean_channel_exceed_pct_of_demand": 2.695929122123762,
+          "mean_false_prerelease_pct_of_demand": 0.28210488473838446,
+          "mean_spill_days": 34.30769230769231,
+          "mean_channel_exceed_days": 34.282051282051285,
+          "mean_volumetric_supply_reliability_pct": 88.24253924277696,
+          "pooled_volumetric_supply_reliability_pct": 84.79382694036404,
+          "mean_time_supply_reliability_pct": 74.71311037310764,
+          "per_tier_hf95": {
+            "dry": 0.5067341385011346,
+            "semi_arid": 0.6509416904692427,
+            "humid": 0.5556953765996548,
+            "snow": 0.17737447964036535
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 0.6874552056514016,
+            "semi_arid": 0.1319297454367567,
+            "humid": 1.7998984631490362,
+            "snow": 4.323595707083597
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 79.81765589869435,
+            "semi_arid": 88.89156310724215,
+            "humid": 82.55145069393106,
+            "snow": 95.50482762094954
+          }
+        },
+        "db_ocsc_max": {
+          "inflow_hf95": 0.16204676445275007,
+          "inflow_hf95_untruncated": 0.30380298140835765,
+          "inflow_uncond": 0.016658220651894037,
+          "inflow_gated": 0.027381317765321593,
+          "inflow_mean_width_mm_d": 0.8423470228733922,
+          "inflow_tier_hf95_range": 0.1764414317004762,
+          "total_uncontrolled_spill_mm3": 6572.107410174087,
+          "total_channel_exceed_mm3": 6572.107410174087,
+          "total_false_prerelease_mm3": 17030.366847882986,
+          "total_prerelease_mm3": 176004.29482727742,
+          "total_supply_deficit_mm3": 62703.40669779372,
+          "total_demand_mm3": 408491.2457111829,
+          "mean_spill_pct_of_demand": 2.592711446979316,
+          "mean_channel_exceed_pct_of_demand": 2.592711446979316,
+          "mean_false_prerelease_pct_of_demand": 4.259070973864532,
+          "mean_spill_days": 33.48717948717949,
+          "mean_channel_exceed_days": 33.48717948717949,
+          "mean_volumetric_supply_reliability_pct": 88.09328438305663,
+          "pooled_volumetric_supply_reliability_pct": 84.6499998822185,
+          "mean_time_supply_reliability_pct": 74.32221184811543,
+          "per_tier_hf95": {
+            "dry": 0.25726522577982913,
+            "semi_arid": 0.25707567448655105,
+            "humid": 0.2126629413884896,
+            "snow": 0.08082379407935295
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 0.6843813708165536,
+            "semi_arid": 0.06586450907867192,
+            "humid": 1.5902946740489279,
+            "snow": 4.282457479175702
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 79.48941255139152,
+            "semi_arid": 88.55475155921121,
+            "humid": 82.31466171226232,
+            "snow": 95.50213824817783
+          }
+        },
+        "sb_ocsc_0.020": {
+          "inflow_hf95": 0.19947859667543308,
+          "inflow_hf95_untruncated": 0.3739536011943643,
+          "inflow_uncond": 0.01747160534284887,
+          "inflow_gated": 0.04040621712709138,
+          "inflow_mean_width_mm_d": 0.7424758463548462,
+          "inflow_tier_hf95_range": 0.2108293528906466,
+          "total_uncontrolled_spill_mm3": 6645.0701162456835,
+          "total_channel_exceed_mm3": 6645.0701162456835,
+          "total_false_prerelease_mm3": 15391.298659821221,
+          "total_prerelease_mm3": 175833.67225146823,
+          "total_supply_deficit_mm3": 62634.11984957199,
+          "total_demand_mm3": 408491.2457111829,
+          "mean_spill_pct_of_demand": 2.6335948118926487,
+          "mean_channel_exceed_pct_of_demand": 2.6335948118926487,
+          "mean_false_prerelease_pct_of_demand": 3.263211722463046,
+          "mean_spill_days": 33.666666666666664,
+          "mean_channel_exceed_days": 33.666666666666664,
+          "mean_volumetric_supply_reliability_pct": 88.13893556502227,
+          "pooled_volumetric_supply_reliability_pct": 84.66696153046657,
+          "mean_time_supply_reliability_pct": 74.43350214786032,
+          "per_tier_hf95": {
+            "dry": 0.3085696738247167,
+            "semi_arid": 0.28989721598116625,
+            "humid": 0.2690004179500937,
+            "snow": 0.09774032093407006
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 0.6843947370628963,
+            "semi_arid": 0.06285309933734537,
+            "humid": 1.6677735374664258,
+            "snow": 4.303678583377895
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 79.64707602457624,
+            "semi_arid": 88.60478249435047,
+            "humid": 82.38063777065533,
+            "snow": 95.50178903637511
+          }
+        },
+        "sb_ocsc_0.015": {
+          "inflow_hf95": 0.16537229432395778,
+          "inflow_hf95_untruncated": 0.3170975411928788,
+          "inflow_uncond": 0.013778166205953256,
+          "inflow_gated": 0.032259255968481795,
+          "inflow_mean_width_mm_d": 1.0931028851440914,
+          "inflow_tier_hf95_range": 0.1681809296656085,
+          "total_uncontrolled_spill_mm3": 6600.601398893959,
+          "total_channel_exceed_mm3": 6600.6013988939585,
+          "total_false_prerelease_mm3": 21666.888962804118,
+          "total_prerelease_mm3": 176064.99295270434,
+          "total_supply_deficit_mm3": 62789.03460406848,
+          "total_demand_mm3": 408491.2457111829,
+          "mean_spill_pct_of_demand": 2.6130074893923543,
+          "mean_channel_exceed_pct_of_demand": 2.6130074893923543,
+          "mean_false_prerelease_pct_of_demand": 4.637535976678792,
+          "mean_spill_days": 33.53846153846154,
+          "mean_channel_exceed_days": 33.53846153846154,
+          "mean_volumetric_supply_reliability_pct": 88.1051848045776,
+          "pooled_volumetric_supply_reliability_pct": 84.62903788923241,
+          "mean_time_supply_reliability_pct": 74.34712340651974,
+          "per_tier_hf95": {
+            "dry": 0.2524584346706379,
+            "semi_arid": 0.22988487414659947,
+            "humid": 0.22169990041081897,
+            "snow": 0.0842775050050294
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 0.6820765268277318,
+            "semi_arid": 0.024822028638340665,
+            "humid": 1.6326559241138991,
+            "snow": 4.294520419758341
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 79.58211892486634,
+            "semi_arid": 88.54438906002395,
+            "humid": 82.32397875393434,
+            "snow": 95.50007608800375
+          }
+        },
+        "pid_risk_0.020": {
+          "inflow_hf95": 0.20500279477646707,
+          "inflow_hf95_untruncated": 0.37831670944425216,
+          "inflow_uncond": 0.018128910409264218,
+          "inflow_gated": 0.04256107895575958,
+          "inflow_mean_width_mm_d": 0.7435591365482935,
+          "inflow_tier_hf95_range": 0.1954902392869584,
+          "total_uncontrolled_spill_mm3": 6647.036306191835,
+          "total_channel_exceed_mm3": 6647.036306191834,
+          "total_false_prerelease_mm3": 15701.384407281925,
+          "total_prerelease_mm3": 175850.55883486176,
+          "total_supply_deficit_mm3": 62652.288132540365,
+          "total_demand_mm3": 408491.2457111829,
+          "mean_spill_pct_of_demand": 2.636087094567848,
+          "mean_channel_exceed_pct_of_demand": 2.636087094567847,
+          "mean_false_prerelease_pct_of_demand": 3.3740807855157198,
+          "mean_spill_days": 33.743589743589745,
+          "mean_channel_exceed_days": 33.743589743589745,
+          "mean_volumetric_supply_reliability_pct": 88.13514391032214,
+          "pooled_volumetric_supply_reliability_pct": 84.66251387506168,
+          "mean_time_supply_reliability_pct": 74.42785182271578,
+          "per_tier_hf95": {
+            "dry": 0.30826581095295175,
+            "semi_arid": 0.2903813497356556,
+            "humid": 0.2665061459173257,
+            "snow": 0.11277557166599335
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 0.6855496215658301,
+            "semi_arid": 0.06115566110667643,
+            "humid": 1.664178555041893,
+            "snow": 4.3127076469999475
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 79.64113524735808,
+            "semi_arid": 88.59587295577396,
+            "humid": 82.37274473424031,
+            "snow": 95.50296528551401
+          }
+        },
+        "gpid_unclamped_0.015": {
+          "inflow_hf95": 0.1590382434326674,
+          "inflow_hf95_untruncated": 0.29584938523208093,
+          "inflow_uncond": 0.014714598374718947,
+          "inflow_gated": 0.028726221217162642,
+          "inflow_mean_width_mm_d": 1.0448162079537395,
+          "inflow_tier_hf95_range": 0.1476033414917743,
+          "total_uncontrolled_spill_mm3": 6568.905571006416,
+          "total_channel_exceed_mm3": 6568.905571006415,
+          "total_false_prerelease_mm3": 22263.2396502073,
+          "total_prerelease_mm3": 176153.9727349183,
+          "total_supply_deficit_mm3": 62831.487413806346,
+          "total_demand_mm3": 408491.2457111829,
+          "mean_spill_pct_of_demand": 2.595489414378147,
+          "mean_channel_exceed_pct_of_demand": 2.5954894143781466,
+          "mean_false_prerelease_pct_of_demand": 5.193722850728264,
+          "mean_spill_days": 33.46153846153846,
+          "mean_channel_exceed_days": 33.46153846153846,
+          "mean_volumetric_supply_reliability_pct": 88.07864579903399,
+          "pooled_volumetric_supply_reliability_pct": 84.61864530183095,
+          "mean_time_supply_reliability_pct": 74.29305399245942,
+          "per_tier_hf95": {
+            "dry": 0.24072090834620707,
+            "semi_arid": 0.23567735001510848,
+            "humid": 0.19907840774585162,
+            "snow": 0.09311756685443277
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 0.6833034714552391,
+            "semi_arid": 0.04201225101835625,
+            "humid": 1.5895986719724406,
+            "snow": 4.292545295372413
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 79.49525696974231,
+            "semi_arid": 88.51749355364728,
+            "humid": 82.2819463193487,
+            "snow": 95.50235470979317
+          }
+        },
+        "p6_eq3_unproj": {
+          "inflow_hf95": 0.1635122342081577,
+          "inflow_hf95_untruncated": 0.30529323387841817,
+          "inflow_uncond": 0.017574556218000505,
+          "inflow_gated": 0.029125745816646818,
+          "inflow_mean_width_mm_d": 0.8311308735937382,
+          "inflow_tier_hf95_range": 0.17339282681153717,
+          "total_uncontrolled_spill_mm3": 6577.626214548583,
+          "total_channel_exceed_mm3": 6577.6262145485825,
+          "total_false_prerelease_mm3": 16953.608693175047,
+          "total_prerelease_mm3": 175996.250733671,
+          "total_supply_deficit_mm3": 62702.36127145287,
+          "total_demand_mm3": 408491.2457111829,
+          "mean_spill_pct_of_demand": 2.595129744176176,
+          "mean_channel_exceed_pct_of_demand": 2.5951297441761754,
+          "mean_false_prerelease_pct_of_demand": 4.219705662954426,
+          "mean_spill_days": 33.53846153846154,
+          "mean_channel_exceed_days": 33.53846153846154,
+          "mean_volumetric_supply_reliability_pct": 88.09393540962509,
+          "pooled_volumetric_supply_reliability_pct": 84.65025580602392,
+          "mean_time_supply_reliability_pct": 74.32674970643961,
+          "per_tier_hf95": {
+            "dry": 0.2574991671757156,
+            "semi_arid": 0.25707567448655105,
+            "humid": 0.21268883314069703,
+            "snow": 0.0841063403641784
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 0.6848749250066221,
+            "semi_arid": 0.06586450907867192,
+            "humid": 1.590397056667266,
+            "snow": 4.287792846941809
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 79.48941255139152,
+            "semi_arid": 88.55475155921121,
+            "humid": 82.31479772866105,
+            "snow": 95.50350376428314
+          }
+        },
+        "off_dual_0.020_0.030": {
+          "inflow_hf95": 0.15875911807779433,
+          "inflow_hf95_untruncated": 0.29581015939982874,
+          "inflow_uncond": 0.014475914115950582,
+          "inflow_gated": 0.027682860075398753,
+          "inflow_mean_width_mm_d": 1.0113581444856188,
+          "inflow_tier_hf95_range": 0.1486351002558292,
+          "total_uncontrolled_spill_mm3": 6582.238738558511,
+          "total_channel_exceed_mm3": 6582.23873855851,
+          "total_false_prerelease_mm3": 17276.225724535598,
+          "total_prerelease_mm3": 175977.91956310862,
+          "total_supply_deficit_mm3": 62689.81745722321,
+          "total_demand_mm3": 408491.2457111829,
+          "mean_spill_pct_of_demand": 2.596182710720158,
+          "mean_channel_exceed_pct_of_demand": 2.5961827107201576,
+          "mean_false_prerelease_pct_of_demand": 4.450704120100755,
+          "mean_spill_days": 33.43589743589744,
+          "mean_channel_exceed_days": 33.43589743589744,
+          "mean_volumetric_supply_reliability_pct": 88.09538031938042,
+          "pooled_volumetric_supply_reliability_pct": 84.65332657298929,
+          "mean_time_supply_reliability_pct": 74.332191864222,
+          "per_tier_hf95": {
+            "dry": 0.21073039212025518,
+            "semi_arid": 0.2392288258247351,
+            "humid": 0.20813331563950555,
+            "snow": 0.09059372556890588
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 0.681137940689023,
+            "semi_arid": 0.0386189680278878,
+            "humid": 1.6023389777255554,
+            "snow": 4.28305366915679
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 79.44460870370229,
+            "semi_arid": 88.56485691986963,
+            "humid": 82.3295193706669,
+            "snow": 95.5023161100363
+          }
+        },
+        "dtaci_01": {
+          "inflow_hf95": 0.18280022338021665,
+          "inflow_hf95_untruncated": 0.37791783995997236,
+          "inflow_uncond": 0.013920653109741202,
+          "inflow_gated": 0.03116466925643235,
+          "inflow_mean_width_mm_d": 0.9581830831544846,
+          "inflow_tier_hf95_range": 0.2994677603348669,
+          "total_uncontrolled_spill_mm3": 6616.024534827746,
+          "total_channel_exceed_mm3": 6613.368700151056,
+          "total_false_prerelease_mm3": 19893.31716624308,
+          "total_prerelease_mm3": 176006.1309167553,
+          "total_supply_deficit_mm3": 62752.41969458801,
+          "total_demand_mm3": 408491.2457111829,
+          "mean_spill_pct_of_demand": 2.622947703805488,
+          "mean_channel_exceed_pct_of_demand": 2.620722453961473,
+          "mean_false_prerelease_pct_of_demand": 3.818270543757286,
+          "mean_spill_days": 33.205128205128204,
+          "mean_channel_exceed_days": 33.17948717948718,
+          "mean_volumetric_supply_reliability_pct": 88.14221581550034,
+          "pooled_volumetric_supply_reliability_pct": 84.63800133945685,
+          "mean_time_supply_reliability_pct": 74.42572186800776,
+          "per_tier_hf95": {
+            "dry": 0.30533992850541825,
+            "semi_arid": 0.3448465423711247,
+            "humid": 0.27791978865300904,
+            "snow": 0.04537878203625785
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 0.6739552593910929,
+            "semi_arid": 0.12096877156976607,
+            "humid": 1.7148589845729492,
+            "snow": 4.230556359678997
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 79.67795608646193,
+            "semi_arid": 88.64237793809752,
+            "humid": 82.38709680540984,
+            "snow": 95.49154633505371
+          }
+        }
+      },
+      "L3": {
+        "raw_forecast": {
+          "inflow_hf95": 0.5965649758713258,
+          "inflow_hf95_untruncated": 1.1600274594307725,
+          "inflow_uncond": 0.05598553540724693,
+          "inflow_gated": 0.1121801253793038,
+          "inflow_mean_width_mm_d": 0.0,
+          "inflow_tier_hf95_range": 0.632426231422974,
+          "total_uncontrolled_spill_mm3": 6773.887674722791,
+          "total_channel_exceed_mm3": 6768.53156937259,
+          "total_false_prerelease_mm3": 1292.1851653438712,
+          "total_prerelease_mm3": 175111.44204215478,
+          "total_supply_deficit_mm3": 62146.51274719015,
+          "total_demand_mm3": 408491.2457111829,
+          "mean_spill_pct_of_demand": 2.663809871283394,
+          "mean_channel_exceed_pct_of_demand": 2.65932559107625,
+          "mean_false_prerelease_pct_of_demand": 0.3029478824279523,
+          "mean_spill_days": 33.743589743589745,
+          "mean_channel_exceed_days": 33.69230769230769,
+          "mean_volumetric_supply_reliability_pct": 88.23172224417749,
+          "pooled_volumetric_supply_reliability_pct": 84.78632935229906,
+          "mean_time_supply_reliability_pct": 74.63329416900791,
+          "per_tier_hf95": {
+            "dry": 0.6461589121447453,
+            "semi_arid": 0.9608505005646985,
+            "humid": 0.8235303021165011,
+            "snow": 0.32842426914172435
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 0.7054082750132624,
+            "semi_arid": 0.1319297454367567,
+            "humid": 1.7944747161114736,
+            "snow": 4.240676290078955
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 79.82772741193345,
+            "semi_arid": 88.89079726174383,
+            "humid": 82.54718273985327,
+            "snow": 95.4817493831793
+          }
+        },
+        "db_ocsc_max": {
+          "inflow_hf95": 0.2742113151175102,
+          "inflow_hf95_untruncated": 0.5833649562990499,
+          "inflow_uncond": 0.01820792083190112,
+          "inflow_gated": 0.02710522678328081,
+          "inflow_mean_width_mm_d": 2.1634034565734637,
+          "inflow_tier_hf95_range": 0.23462763715181115,
+          "total_uncontrolled_spill_mm3": 6092.100509882124,
+          "total_channel_exceed_mm3": 6092.100509882123,
+          "total_false_prerelease_mm3": 43604.265481340466,
+          "total_prerelease_mm3": 179070.1910565269,
+          "total_supply_deficit_mm3": 64811.616814216206,
+          "total_demand_mm3": 408491.2457111829,
+          "mean_spill_pct_of_demand": 2.3798726124337484,
+          "mean_channel_exceed_pct_of_demand": 2.3798726124337484,
+          "mean_false_prerelease_pct_of_demand": 10.617455585481311,
+          "mean_spill_days": 31.615384615384617,
+          "mean_channel_exceed_days": 31.615384615384617,
+          "mean_volumetric_supply_reliability_pct": 87.62847348470513,
+          "pooled_volumetric_supply_reliability_pct": 84.13390311428114,
+          "mean_time_supply_reliability_pct": 73.05109284101515,
+          "per_tier_hf95": {
+            "dry": 0.36760885417654776,
+            "semi_arid": 0.3783244638762072,
+            "humid": 0.37651943067559746,
+            "snow": 0.14369682672439607
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 0.6944851467694747,
+            "semi_arid": 0.0,
+            "humid": 1.2913837253899907,
+            "snow": 4.0808795112704965
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 78.69877918171412,
+            "semi_arid": 87.45686341297653,
+            "humid": 81.55672410331307,
+            "snow": 95.46435509986358
+          }
+        },
+        "sb_ocsc_0.020": {
+          "inflow_hf95": 0.2907200176732348,
+          "inflow_hf95_untruncated": 0.6121519283332033,
+          "inflow_uncond": 0.018669966032193352,
+          "inflow_gated": 0.03340425403148236,
+          "inflow_mean_width_mm_d": 2.1205719448192113,
+          "inflow_tier_hf95_range": 0.2361586063060787,
+          "total_uncontrolled_spill_mm3": 6205.93447659178,
+          "total_channel_exceed_mm3": 6205.93447659178,
+          "total_false_prerelease_mm3": 40822.913500516544,
+          "total_prerelease_mm3": 178616.05116786514,
+          "total_supply_deficit_mm3": 64555.09402559206,
+          "total_demand_mm3": 408491.2457111829,
+          "mean_spill_pct_of_demand": 2.4490587336905576,
+          "mean_channel_exceed_pct_of_demand": 2.4490587336905576,
+          "mean_false_prerelease_pct_of_demand": 9.005011594488938,
+          "mean_spill_days": 32.07692307692308,
+          "mean_channel_exceed_days": 32.07692307692308,
+          "mean_volumetric_supply_reliability_pct": 87.7718175033217,
+          "pooled_volumetric_supply_reliability_pct": 84.19670073633974,
+          "mean_time_supply_reliability_pct": 73.44288706222463,
+          "per_tier_hf95": {
+            "dry": 0.39555031148469016,
+            "semi_arid": 0.4019821346055875,
+            "humid": 0.38330719956341064,
+            "snow": 0.1658235282995088
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 0.6949257385730954,
+            "semi_arid": 0.0,
+            "humid": 1.3954396619279628,
+            "snow": 4.1415619452230565
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 79.14599381388787,
+            "semi_arid": 87.96754281949946,
+            "humid": 81.73103785452344,
+            "snow": 95.4638362389777
+          }
+        },
+        "sb_ocsc_0.015": {
+          "inflow_hf95": 0.23245468641204922,
+          "inflow_hf95_untruncated": 0.5063977140925657,
+          "inflow_uncond": 0.014372123415239586,
+          "inflow_gated": 0.026251332776306893,
+          "inflow_mean_width_mm_d": 2.983879604726193,
+          "inflow_tier_hf95_range": 0.178965893002493,
+          "total_uncontrolled_spill_mm3": 6052.795302609412,
+          "total_channel_exceed_mm3": 6052.795302609411,
+          "total_false_prerelease_mm3": 52045.60048293211,
+          "total_prerelease_mm3": 179748.35319624294,
+          "total_supply_deficit_mm3": 65373.28706843143,
+          "total_demand_mm3": 408491.2457111829,
+          "mean_spill_pct_of_demand": 2.3862217869507845,
+          "mean_channel_exceed_pct_of_demand": 2.3862217869507845,
+          "mean_false_prerelease_pct_of_demand": 12.187926752658544,
+          "mean_spill_days": 31.53846153846154,
+          "mean_channel_exceed_days": 31.53846153846154,
+          "mean_volumetric_supply_reliability_pct": 87.60395809283435,
+          "pooled_volumetric_supply_reliability_pct": 83.99640438937274,
+          "mean_time_supply_reliability_pct": 72.90659436744673,
+          "per_tier_hf95": {
+            "dry": 0.3185278592239441,
+            "semi_arid": 0.2754235023972669,
+            "humid": 0.30426380641343376,
+            "snow": 0.13956196622145112
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 0.6848343055268187,
+            "semi_arid": 0.0,
+            "humid": 1.2955328832254311,
+            "snow": 4.093810961021553
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 78.89268717533247,
+            "semi_arid": 87.62298373024397,
+            "humid": 81.43846246406568,
+            "snow": 95.45425000198063
+          }
+        },
+        "pid_risk_0.020": {
+          "inflow_hf95": 0.2916477928524183,
+          "inflow_hf95_untruncated": 0.611579015149769,
+          "inflow_uncond": 0.019057504123732277,
+          "inflow_gated": 0.034180675473846456,
+          "inflow_mean_width_mm_d": 2.149038375139826,
+          "inflow_tier_hf95_range": 0.23280002593135302,
+          "total_uncontrolled_spill_mm3": 6200.471157487966,
+          "total_channel_exceed_mm3": 6200.471157487965,
+          "total_false_prerelease_mm3": 41680.13569754308,
+          "total_prerelease_mm3": 178747.28636737197,
+          "total_supply_deficit_mm3": 64672.73568468814,
+          "total_demand_mm3": 408491.2457111829,
+          "mean_spill_pct_of_demand": 2.450345302452744,
+          "mean_channel_exceed_pct_of_demand": 2.450345302452744,
+          "mean_false_prerelease_pct_of_demand": 9.283932384232662,
+          "mean_spill_days": 32.17948717948718,
+          "mean_channel_exceed_days": 32.17948717948718,
+          "mean_volumetric_supply_reliability_pct": 87.7508792191827,
+          "pooled_volumetric_supply_reliability_pct": 84.16790167140718,
+          "mean_time_supply_reliability_pct": 73.3797113831918,
+          "per_tier_hf95": {
+            "dry": 0.3927930928522465,
+            "semi_arid": 0.4042992533998046,
+            "humid": 0.3799378860045026,
+            "snow": 0.1714992274684516
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 0.6961772891528413,
+            "semi_arid": 0.0,
+            "humid": 1.3834393871457626,
+            "snow": 4.155513379100792
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 79.10757061826219,
+            "semi_arid": 87.92324763673558,
+            "humid": 81.69301162105987,
+            "snow": 95.46584269792048
+          }
+        },
+        "gpid_unclamped_0.015": {
+          "inflow_hf95": 0.2373466054240444,
+          "inflow_hf95_untruncated": 0.5186741682392478,
+          "inflow_uncond": 0.015335017291133214,
+          "inflow_gated": 0.024533722811446144,
+          "inflow_mean_width_mm_d": 2.769865188238542,
+          "inflow_tier_hf95_range": 0.18627493875558407,
+          "total_uncontrolled_spill_mm3": 5997.906182257293,
+          "total_channel_exceed_mm3": 5997.906182257292,
+          "total_false_prerelease_mm3": 53143.49978078247,
+          "total_prerelease_mm3": 180001.83969485655,
+          "total_supply_deficit_mm3": 65540.0945220615,
+          "total_demand_mm3": 408491.2457111829,
+          "mean_spill_pct_of_demand": 2.351938935460216,
+          "mean_channel_exceed_pct_of_demand": 2.3519389354602156,
+          "mean_false_prerelease_pct_of_demand": 12.92145824036315,
+          "mean_spill_days": 31.256410256410255,
+          "mean_channel_exceed_days": 31.256410256410255,
+          "mean_volumetric_supply_reliability_pct": 87.51386148375441,
+          "pooled_volumetric_supply_reliability_pct": 83.95556937628953,
+          "mean_time_supply_reliability_pct": 72.70068741971984,
+          "per_tier_hf95": {
+            "dry": 0.3173789276960976,
+            "semi_arid": 0.31731168805185694,
+            "humid": 0.3187591661665017,
+            "snow": 0.13248422741091762
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 0.680856468283854,
+            "semi_arid": 0.0,
+            "humid": 1.235203335571677,
+            "snow": 4.072878778862717
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 78.53678510268949,
+            "semi_arid": 87.16493178000283,
+            "humid": 81.35957491340824,
+            "snow": 95.4594350165369
+          }
+        },
+        "p6_eq3_unproj": {
+          "inflow_hf95": 0.27496368275893224,
+          "inflow_hf95_untruncated": 0.5841710828886845,
+          "inflow_uncond": 0.018867335557636797,
+          "inflow_gated": 0.027657967823558165,
+          "inflow_mean_width_mm_d": 2.15393914468136,
+          "inflow_tier_hf95_range": 0.23309499156641478,
+          "total_uncontrolled_spill_mm3": 6103.335653645341,
+          "total_channel_exceed_mm3": 6103.33565364534,
+          "total_false_prerelease_mm3": 43457.12594057433,
+          "total_prerelease_mm3": 179049.16651453133,
+          "total_supply_deficit_mm3": 64807.39712086135,
+          "total_demand_mm3": 408491.2457111829,
+          "mean_spill_pct_of_demand": 2.3847074309260035,
+          "mean_channel_exceed_pct_of_demand": 2.384707430926003,
+          "mean_false_prerelease_pct_of_demand": 10.547135200713056,
+          "mean_spill_days": 31.666666666666668,
+          "mean_channel_exceed_days": 31.666666666666668,
+          "mean_volumetric_supply_reliability_pct": 87.63067421284161,
+          "pooled_volumetric_supply_reliability_pct": 84.13493610908803,
+          "mean_time_supply_reliability_pct": 73.0606521515801,
+          "per_tier_hf95": {
+            "dry": 0.36843069494247827,
+            "semi_arid": 0.3783244638762072,
+            "humid": 0.37651943067559746,
+            "snow": 0.14522947230979244
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 0.6971471896813832,
+            "semi_arid": 0.0,
+            "humid": 1.291462548616503,
+            "snow": 4.091270604089679
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 78.69886383886438,
+            "semi_arid": 87.45686341297653,
+            "humid": 81.55702044451661,
+            "snow": 95.46910500042036
+          }
+        },
+        "off_dual_0.020_0.030": {
+          "inflow_hf95": 0.260068970491922,
+          "inflow_hf95_untruncated": 0.5593533597140274,
+          "inflow_uncond": 0.01617893375063031,
+          "inflow_gated": 0.026830580703025894,
+          "inflow_mean_width_mm_d": 2.3234223559876552,
+          "inflow_tier_hf95_range": 0.24101332463262834,
+          "total_uncontrolled_spill_mm3": 6114.373060013941,
+          "total_channel_exceed_mm3": 6114.37306001394,
+          "total_false_prerelease_mm3": 41512.86430808578,
+          "total_prerelease_mm3": 178826.29617183295,
+          "total_supply_deficit_mm3": 64663.119134315864,
+          "total_demand_mm3": 408491.2457111829,
+          "mean_spill_pct_of_demand": 2.3793139412818087,
+          "mean_channel_exceed_pct_of_demand": 2.3793139412818087,
+          "mean_false_prerelease_pct_of_demand": 10.83527422246909,
+          "mean_spill_days": 31.487179487179485,
+          "mean_channel_exceed_days": 31.487179487179485,
+          "mean_volumetric_supply_reliability_pct": 87.62459417721094,
+          "pooled_volumetric_supply_reliability_pct": 84.1702558345559,
+          "mean_time_supply_reliability_pct": 73.06079426881944,
+          "per_tier_hf95": {
+            "dry": 0.26529319832194576,
+            "semi_arid": 0.32156820632205296,
+            "humid": 0.37986688369720467,
+            "snow": 0.13885355906457633
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 0.6722626207279633,
+            "semi_arid": 0.0,
+            "humid": 1.3012367549264114,
+            "snow": 4.075553244015064
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 78.34350512953483,
+            "semi_arid": 87.32804647286426,
+            "humid": 81.65833794943117,
+            "snow": 95.45856777979176
+          }
+        },
+        "dtaci_01": {
+          "inflow_hf95": 0.3430569692103773,
+          "inflow_hf95_untruncated": 0.7477253996626941,
+          "inflow_uncond": 0.02208972221999091,
+          "inflow_gated": 0.03193298195030925,
+          "inflow_mean_width_mm_d": 1.2875477602017782,
+          "inflow_tier_hf95_range": 0.5557742851297643,
+          "total_uncontrolled_spill_mm3": 6168.055732489619,
+          "total_channel_exceed_mm3": 6168.055732489618,
+          "total_false_prerelease_mm3": 36886.276389400635,
+          "total_prerelease_mm3": 178493.13641596865,
+          "total_supply_deficit_mm3": 64449.6799083992,
+          "total_demand_mm3": 408491.2457111829,
+          "mean_spill_pct_of_demand": 2.4115139751341306,
+          "mean_channel_exceed_pct_of_demand": 2.41151397513413,
+          "mean_false_prerelease_pct_of_demand": 7.606660538001877,
+          "mean_spill_days": 30.641025641025642,
+          "mean_channel_exceed_days": 30.641025641025642,
+          "mean_volumetric_supply_reliability_pct": 87.83735429359473,
+          "pooled_volumetric_supply_reliability_pct": 84.22250645881226,
+          "mean_time_supply_reliability_pct": 73.64553380719823,
+          "per_tier_hf95": {
+            "dry": 0.4491265133642921,
+            "semi_arid": 0.664864054064994,
+            "humid": 0.5249038478574158,
+            "snow": 0.10908976893522973
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 0.6560739003617673,
+            "semi_arid": 0.08843500958103824,
+            "humid": 1.5500538901992391,
+            "snow": 3.908648068613772
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 79.36284101250355,
+            "semi_arid": 88.36028994653387,
+            "humid": 81.8301454246958,
+            "snow": 95.42367921835178
+          }
+        }
+      },
+      "L5": {
+        "raw_forecast": {
+          "inflow_hf95": 0.6738297844057929,
+          "inflow_hf95_untruncated": 1.271583341734912,
+          "inflow_uncond": 0.06361460104711626,
+          "inflow_gated": 0.11665616529910075,
+          "inflow_mean_width_mm_d": 0.0,
+          "inflow_tier_hf95_range": 0.5655387845025432,
+          "total_uncontrolled_spill_mm3": 6730.043705690171,
+          "total_channel_exceed_mm3": 6724.56642722279,
+          "total_false_prerelease_mm3": 1522.3067451919442,
+          "total_prerelease_mm3": 175224.2004628108,
+          "total_supply_deficit_mm3": 62189.91743160065,
+          "total_demand_mm3": 408491.2457111829,
+          "mean_spill_pct_of_demand": 2.628247585307244,
+          "mean_channel_exceed_pct_of_demand": 2.6236746622794405,
+          "mean_false_prerelease_pct_of_demand": 0.3754887776987285,
+          "mean_spill_days": 33.256410256410255,
+          "mean_channel_exceed_days": 33.205128205128204,
+          "mean_volumetric_supply_reliability_pct": 88.21752603336671,
+          "pooled_volumetric_supply_reliability_pct": 84.77570374284814,
+          "mean_time_supply_reliability_pct": 74.57055739957302,
+          "per_tier_hf95": {
+            "dry": 0.7071921836043282,
+            "semi_arid": 0.9872696693390113,
+            "humid": 0.8941642797819144,
+            "snow": 0.42173088483646803
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 0.7108498894484541,
+            "semi_arid": 0.1319297454367567,
+            "humid": 1.798691240259365,
+            "snow": 4.153843349068549
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 79.8271487797551,
+            "semi_arid": 88.889487336282,
+            "humid": 82.53748075969008,
+            "snow": 95.4586031385104
+          }
+        },
+        "db_ocsc_max": {
+          "inflow_hf95": 0.30277373949512704,
+          "inflow_hf95_untruncated": 0.6187928840577315,
+          "inflow_uncond": 0.018663654825804114,
+          "inflow_gated": 0.0273722961893188,
+          "inflow_mean_width_mm_d": 2.5779890237633003,
+          "inflow_tier_hf95_range": 0.22319947324938164,
+          "total_uncontrolled_spill_mm3": 5643.893487795744,
+          "total_channel_exceed_mm3": 5643.893487795743,
+          "total_false_prerelease_mm3": 63279.0437172788,
+          "total_prerelease_mm3": 183357.54127894045,
+          "total_supply_deficit_mm3": 68094.9919271595,
+          "total_demand_mm3": 408491.2457111829,
+          "mean_spill_pct_of_demand": 2.1658766821747166,
+          "mean_channel_exceed_pct_of_demand": 2.1658766821747166,
+          "mean_false_prerelease_pct_of_demand": 15.265618808131366,
+          "mean_spill_days": 29.256410256410255,
+          "mean_channel_exceed_days": 29.256410256410255,
+          "mean_volumetric_supply_reliability_pct": 87.02025531882018,
+          "pooled_volumetric_supply_reliability_pct": 83.33012209145237,
+          "mean_time_supply_reliability_pct": 71.32361258232113,
+          "per_tier_hf95": {
+            "dry": 0.4058434975578179,
+            "semi_arid": 0.3760426337398738,
+            "humid": 0.39548551058471987,
+            "snow": 0.18264402430843626
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 0.6951111929574271,
+            "semi_arid": 0.0,
+            "humid": 1.0309480834014488,
+            "snow": 3.834916264621238
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 77.73732302141963,
+            "semi_arid": 86.15859010930792,
+            "humid": 80.54349016572937,
+            "snow": 95.40162602811895
+          }
+        },
+        "sb_ocsc_0.020": {
+          "inflow_hf95": 0.31894534709353967,
+          "inflow_hf95_untruncated": 0.6457504146336717,
+          "inflow_uncond": 0.019071923984088673,
+          "inflow_gated": 0.033550981914945044,
+          "inflow_mean_width_mm_d": 2.5255298959756765,
+          "inflow_tier_hf95_range": 0.2269855242213415,
+          "total_uncontrolled_spill_mm3": 5794.887794421859,
+          "total_channel_exceed_mm3": 5794.887794421858,
+          "total_false_prerelease_mm3": 60029.36117315882,
+          "total_prerelease_mm3": 182635.37732739552,
+          "total_supply_deficit_mm3": 67642.25020551652,
+          "total_demand_mm3": 408491.2457111829,
+          "mean_spill_pct_of_demand": 2.260606360593832,
+          "mean_channel_exceed_pct_of_demand": 2.2606063605938314,
+          "mean_false_prerelease_pct_of_demand": 13.51396645170547,
+          "mean_spill_days": 30.076923076923077,
+          "mean_channel_exceed_days": 30.076923076923077,
+          "mean_volumetric_supply_reliability_pct": 87.2657746363694,
+          "pooled_volumetric_supply_reliability_pct": 83.44095475344852,
+          "mean_time_supply_reliability_pct": 71.86703475144996,
+          "per_tier_hf95": {
+            "dry": 0.43283956619223984,
+            "semi_arid": 0.39881068624879856,
+            "humid": 0.4006481366172634,
+            "snow": 0.20585404197089835
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 0.6951848817931883,
+            "semi_arid": 0.0,
+            "humid": 1.1755059916485946,
+            "snow": 3.9161654511534807
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 78.53393634828828,
+            "semi_arid": 87.20322785193197,
+            "humid": 80.80877784588678,
+            "snow": 95.40485671689414
+          }
+        },
+        "sb_ocsc_0.015": {
+          "inflow_hf95": 0.2541646520956027,
+          "inflow_hf95_untruncated": 0.5311712836678706,
+          "inflow_uncond": 0.01449679204612802,
+          "inflow_gated": 0.02622200171697864,
+          "inflow_mean_width_mm_d": 3.440924050667247,
+          "inflow_tier_hf95_range": 0.17677770682035446,
+          "total_uncontrolled_spill_mm3": 5559.5068741719,
+          "total_channel_exceed_mm3": 5559.506874171899,
+          "total_false_prerelease_mm3": 73699.82607641081,
+          "total_prerelease_mm3": 184919.9413023249,
+          "total_supply_deficit_mm3": 69420.04342825271,
+          "total_demand_mm3": 408491.2457111829,
+          "mean_spill_pct_of_demand": 2.1572516756057207,
+          "mean_channel_exceed_pct_of_demand": 2.1572516756057203,
+          "mean_false_prerelease_pct_of_demand": 17.35146120762094,
+          "mean_spill_days": 29.076923076923077,
+          "mean_channel_exceed_days": 29.076923076923077,
+          "mean_volumetric_supply_reliability_pct": 86.92695645932717,
+          "pooled_volumetric_supply_reliability_pct": 83.00574512744025,
+          "mean_time_supply_reliability_pct": 70.86581489549013,
+          "per_tier_hf95": {
+            "dry": 0.34824416458278556,
+            "semi_arid": 0.27059604763642064,
+            "humid": 0.31645768101019955,
+            "snow": 0.1714664577624311
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 0.6789248395246341,
+            "semi_arid": 0.0,
+            "humid": 1.0218816122766667,
+            "snow": 3.8274711878881114
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 78.02609839572474,
+            "semi_arid": 86.49775697853647,
+            "humid": 80.22739084340756,
+            "snow": 95.37724358113333
+          }
+        },
+        "pid_risk_0.020": {
+          "inflow_hf95": 0.3172656982411336,
+          "inflow_hf95_untruncated": 0.6425082289525559,
+          "inflow_uncond": 0.019316530461709672,
+          "inflow_gated": 0.033537738347184404,
+          "inflow_mean_width_mm_d": 2.562364704633135,
+          "inflow_tier_hf95_range": 0.22383235416486869,
+          "total_uncontrolled_spill_mm3": 5774.537711175687,
+          "total_channel_exceed_mm3": 5774.537711175686,
+          "total_false_prerelease_mm3": 61316.50486895658,
+          "total_prerelease_mm3": 182950.12748846706,
+          "total_supply_deficit_mm3": 67925.20985991698,
+          "total_demand_mm3": 408491.2457111829,
+          "mean_spill_pct_of_demand": 2.257240292193622,
+          "mean_channel_exceed_pct_of_demand": 2.257240292193622,
+          "mean_false_prerelease_pct_of_demand": 13.934269666682649,
+          "mean_spill_days": 30.153846153846153,
+          "mean_channel_exceed_days": 30.153846153846153,
+          "mean_volumetric_supply_reliability_pct": 87.22209319108795,
+          "pooled_volumetric_supply_reliability_pct": 83.37168529972796,
+          "mean_time_supply_reliability_pct": 71.7551812112429,
+          "per_tier_hf95": {
+            "dry": 0.4298676099741882,
+            "semi_arid": 0.401549353605144,
+            "humid": 0.39676210847117116,
+            "snow": 0.20603525580931953
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 0.6962404205725496,
+            "semi_arid": 0.0,
+            "humid": 1.156117703802739,
+            "snow": 3.926442732495132
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 78.46746464636678,
+            "semi_arid": 87.1199902180984,
+            "humid": 80.72905916163073,
+            "snow": 95.40510875556903
+          }
+        },
+        "gpid_unclamped_0.015": {
+          "inflow_hf95": 0.25678600477193775,
+          "inflow_hf95_untruncated": 0.5421625634484543,
+          "inflow_uncond": 0.01531007457050185,
+          "inflow_gated": 0.02351870279407338,
+          "inflow_mean_width_mm_d": 3.2287257230172757,
+          "inflow_tier_hf95_range": 0.19325917847155277,
+          "total_uncontrolled_spill_mm3": 5484.023503972287,
+          "total_channel_exceed_mm3": 5484.023503972286,
+          "total_false_prerelease_mm3": 74700.72269965404,
+          "total_prerelease_mm3": 185368.89719547195,
+          "total_supply_deficit_mm3": 69750.5968537739,
+          "total_demand_mm3": 408491.2457111829,
+          "mean_spill_pct_of_demand": 2.1072185845860583,
+          "mean_channel_exceed_pct_of_demand": 2.1072185845860583,
+          "mean_false_prerelease_pct_of_demand": 17.973795143072014,
+          "mean_spill_days": 28.71794871794872,
+          "mean_channel_exceed_days": 28.71794871794872,
+          "mean_volumetric_supply_reliability_pct": 86.79681153134264,
+          "pooled_volumetric_supply_reliability_pct": 82.92482456206909,
+          "mean_time_supply_reliability_pct": 70.5533580698063,
+          "per_tier_hf95": {
+            "dry": 0.35149628851161635,
+            "semi_arid": 0.3103974273842781,
+            "humid": 0.33111520666309185,
+            "snow": 0.15823711004006358
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 0.6712539358138019,
+            "semi_arid": 0.0,
+            "humid": 0.9387358737625953,
+            "snow": 3.792749122082327
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 77.48376320308493,
+            "semi_arid": 85.71367377892956,
+            "humid": 80.13893543417285,
+            "snow": 95.38178131796462
+          }
+        },
+        "p6_eq3_unproj": {
+          "inflow_hf95": 0.30337607224967456,
+          "inflow_hf95_untruncated": 0.6194507062462451,
+          "inflow_uncond": 0.019226426771827888,
+          "inflow_gated": 0.027562958147532717,
+          "inflow_mean_width_mm_d": 2.5701934943220297,
+          "inflow_tier_hf95_range": 0.22596539554344702,
+          "total_uncontrolled_spill_mm3": 5655.605364431047,
+          "total_channel_exceed_mm3": 5655.605364431046,
+          "total_false_prerelease_mm3": 63044.19575174959,
+          "total_prerelease_mm3": 183329.1020999665,
+          "total_supply_deficit_mm3": 68087.01203993964,
+          "total_demand_mm3": 408491.2457111829,
+          "mean_spill_pct_of_demand": 2.171196471803789,
+          "mean_channel_exceed_pct_of_demand": 2.171196471803789,
+          "mean_false_prerelease_pct_of_demand": 15.163852228744787,
+          "mean_spill_days": 29.435897435897434,
+          "mean_channel_exceed_days": 29.435897435897434,
+          "mean_volumetric_supply_reliability_pct": 87.02341308672652,
+          "pooled_volumetric_supply_reliability_pct": 83.33207559408031,
+          "mean_time_supply_reliability_pct": 71.33768605994055,
+          "per_tier_hf95": {
+            "dry": 0.4092011954828876,
+            "semi_arid": 0.3760426337398738,
+            "humid": 0.39548551058471987,
+            "snow": 0.18323579993944056
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 0.6974699181852961,
+            "semi_arid": 0.0,
+            "humid": 1.0310772532214418,
+            "snow": 3.8464439221213835
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 77.73748618104091,
+            "semi_arid": 86.15859010930792,
+            "humid": 80.5438264088774,
+            "snow": 95.4085154645598
+          }
+        },
+        "off_dual_0.020_0.030": {
+          "inflow_hf95": 0.28029233296913914,
+          "inflow_hf95_untruncated": 0.5832354840002186,
+          "inflow_uncond": 0.01604711303949926,
+          "inflow_gated": 0.026381500350426867,
+          "inflow_mean_width_mm_d": 2.7498114808491803,
+          "inflow_tier_hf95_range": 0.23304431122392646,
+          "total_uncontrolled_spill_mm3": 5672.689199206309,
+          "total_channel_exceed_mm3": 5672.689199206307,
+          "total_false_prerelease_mm3": 59340.78406282744,
+          "total_prerelease_mm3": 182709.59667817803,
+          "total_supply_deficit_mm3": 67605.50187748799,
+          "total_demand_mm3": 408491.2457111829,
+          "mean_spill_pct_of_demand": 2.1588636390738367,
+          "mean_channel_exceed_pct_of_demand": 2.1588636390738367,
+          "mean_false_prerelease_pct_of_demand": 15.373359041975759,
+          "mean_spill_days": 29.102564102564102,
+          "mean_channel_exceed_days": 29.102564102564102,
+          "mean_volumetric_supply_reliability_pct": 87.01263791115406,
+          "pooled_volumetric_supply_reliability_pct": 83.44995086497218,
+          "mean_time_supply_reliability_pct": 71.21003062258079,
+          "per_tier_hf95": {
+            "dry": 0.2750081693486526,
+            "semi_arid": 0.3141016552188661,
+            "humid": 0.3989369178415404,
+            "snow": 0.16589260661761393
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 0.6509825128881863,
+            "semi_arid": 0.0,
+            "humid": 1.037281910571034,
+            "snow": 3.8232494884229613
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 76.99141882695828,
+            "semi_arid": 85.94554203312282,
+            "humid": 80.75699358193737,
+            "snow": 95.38377775587837
+          }
+        },
+        "dtaci_01": {
+          "inflow_hf95": 0.39499007467149866,
+          "inflow_hf95_untruncated": 0.8195240445395968,
+          "inflow_uncond": 0.024789874510030684,
+          "inflow_gated": 0.033720485558690436,
+          "inflow_mean_width_mm_d": 1.466496882612919,
+          "inflow_tier_hf95_range": 0.5850483403458466,
+          "total_uncontrolled_spill_mm3": 5786.547928063492,
+          "total_channel_exceed_mm3": 5786.547928063492,
+          "total_false_prerelease_mm3": 50569.72731088528,
+          "total_prerelease_mm3": 181734.23406491397,
+          "total_supply_deficit_mm3": 66966.93434894265,
+          "total_demand_mm3": 408491.2457111829,
+          "mean_spill_pct_of_demand": 2.220584709291376,
+          "mean_channel_exceed_pct_of_demand": 2.220584709291376,
+          "mean_false_prerelease_pct_of_demand": 10.864935348102199,
+          "mean_spill_days": 28.487179487179485,
+          "mean_channel_exceed_days": 28.487179487179485,
+          "mean_volumetric_supply_reliability_pct": 87.46562225726981,
+          "pooled_volumetric_supply_reliability_pct": 83.60627429546176,
+          "mean_time_supply_reliability_pct": 72.6161323534924,
+          "per_tier_hf95": {
+            "dry": 0.4944704077040214,
+            "semi_arid": 0.7351100448062771,
+            "humid": 0.5878413884957806,
+            "snow": 0.15006170446043046
+          },
+          "per_tier_spill_pct_of_demand": {
+            "dry": 0.6330211409507633,
+            "semi_arid": 0.025869183807770455,
+            "humid": 1.4153020975938237,
+            "snow": 3.6102439511437585
+          },
+          "per_tier_volumetric_reliability_pct": {
+            "dry": 79.05266555754197,
+            "semi_arid": 87.99582809002763,
+            "humid": 81.14954399831966,
+            "snow": 95.32730856765791
+          }
+        }
+      }
+    }
+  },
+  "wall_time_seconds": 75.35
+}

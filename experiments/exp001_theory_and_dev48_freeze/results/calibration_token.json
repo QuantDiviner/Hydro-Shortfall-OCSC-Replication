@@ -33,7 +33,7 @@
   },
   "confirmation_protocol": {
     "candidate_id": "db_ocsc_max_lower_projected_piecewise_k1",
-    "candidate_version": "v1.0",
+    "candidate_version": "v1.1",
     "lineage_id": "hydro-shortfall-ocsc-camels-us-671",
     "claim": {
       "id": "blind623_continental_evaluation",

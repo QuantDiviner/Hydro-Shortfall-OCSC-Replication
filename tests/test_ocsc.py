@@ -114,10 +114,7 @@ class TestHydroShortfallOCSC(unittest.TestCase):
         )
         self.assertGreaterEqual(st_proj["lam_b_min"], 0.0)
         self.assertGreaterEqual(st_proj["lam_g_min"], 0.0)
-        # Unprojected state winds down linearly by 500 * eta_b * alpha_b = 500 * 0.05 * 0.02 = 0.50 -> -0.35
         self.assertAlmostEqual(st_unproj["lam_b_min"], -0.35, places=12)
-        # Under ungated steps, projected state recovers on the very next flood step (index 501: +0.049 > 0),
-        # whereas unprojected state remains negative (-0.301 < 0) due to accumulated dry-period debt
         u_unproj_ungated, _ = run_db_ocsc_basin(
             q_obs=q_obs,
             q_tilde=q_tilde,
@@ -140,7 +137,6 @@ class TestHydroShortfallOCSC(unittest.TestCase):
         )
         self.assertGreater(u_proj_ungated[500], u_unproj_ungated[500])
         self.assertGreater(u_proj_ungated[501], u_unproj_ungated[501])
-        # Exact discrete pathwise shortfall ledger closure (< 1e-12)
         self.assertLess(st_proj["layer_a_uncond_identity_err"], 1e-12)
         self.assertLess(st_proj["layer_a_gated_identity_err"], 1e-12)
 
@@ -163,7 +159,6 @@ class TestHydroShortfallOCSC(unittest.TestCase):
         self.assertEqual(st["n_valid_days"], 3)
         self.assertTrue(math.isnan(u_out[1]))
         self.assertTrue(math.isnan(u_out[2]))
-        # State stays frozen across invalid indices 1 and 2
         self.assertEqual(st["lam_b_trace"][1], st["lam_b_trace"][2])
         self.assertEqual(st["lam_b_trace"][2], st["lam_b_trace"][3])
         self.assertLess(st["layer_a_uncond_identity_err"], 1e-12)
@@ -187,7 +182,6 @@ class TestHydroShortfallOCSC(unittest.TestCase):
         self.assertEqual(len(u_gpid), 60)
         self.assertEqual(len(u_off), 60)
 
-        # Empty high-flow support returns None rather than zero-filling
         ev_empty = eval_basin(
             q_obs=[1.0, 1.5, 2.0],
             q_tilde=[1.0, 1.4, 1.9],

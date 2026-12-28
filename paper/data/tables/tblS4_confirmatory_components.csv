@@ -5,9 +5,9 @@ Family 3,Nominal $R_{95}^{\text{trunc}}$ reduction (unclamped),+0.0292,"[+0.0189
 Family 3,Nominal 5% $\bar{W}$ NI (unclamped),+0.0703,"[-0.0143, +0.1154]","[+0.0433, +0.0965]",100%
 Family 3,Shock $\text{Ex}_{1.5}$ drop (clamped 0.05),+0.3291,"[+0.2714, +0.3786]","[+0.2263, +0.3563]",100%
 Family 3,Shock 5% $\log(1+Z_H)$ NI (clamped 0.05),+0.1791,"[+0.1551, +0.2113]","[+0.1605, +0.1952]",100%
-Family 4,Matched-risk P95 $W$ reduction,+2.3593,"[-0.4670, +2.8506]","[-0.6358, +2.7557]",100%
-Family 4,Matched-risk $\bar{W}$ reduction,+0.3561,"[+0.0918, +0.3912]","[+0.0810, +0.3837]",100%
-Family 4,Matched-risk $\text{Ex}_{1.5}$ reduction,+0.1509,"[+0.0734, +0.1972]","[+0.0963, +0.1798]",100%
+Family 4,Risk-constrained P95 $W$ reduction,+2.3593,"[-0.4670, +2.8506]","[-0.6358, +2.7557]",100%
+Family 4,Risk-constrained $\bar{W}$ reduction,+0.3561,"[+0.0918, +0.3912]","[+0.0810, +0.3837]",100%
+Family 4,Risk-constrained $\text{Ex}_{1.5}$ reduction,+0.1509,"[+0.0734, +0.1972]","[+0.0963, +0.1798]",100%
 Family 5,Climate range drop vs. Split-CP,+0.1038,"[+0.0571, +0.1505]","[+0.0892, +0.1266]",100%
 Family 5,Worst-tier $R_{\max}$ drop vs. Split-CP,+0.1290,"[+0.0876, +0.1668]","[+0.1095, +0.1494]",100%
 Family 5,Climate range drop vs. DtACI,+0.0959,"[+0.0484, +0.1430]","[+0.0809, +0.1250]",100%

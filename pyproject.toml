@@ -1,7 +1,7 @@
 [project]
 name = "hydro-shortfall-ocsc"
-version = "1.0.0"
-description = "Dual-Budget Online Conformal Shortfall Control (DB-OCSC) for daily streamflow post-processing across hydro-climatic regimes."
+version = "1.1.0"
+description = "Dual-Budget Online Conformal Shortfall Control (DB-OCSC) streaming software, CSDMS BMI v2.0 adapter, and coupled reservoir decision-support module."
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
@@ -16,6 +16,9 @@ dependencies = [
     "matplotlib>=3.6.0",
     "pyyaml>=6.0",
 ]
+
+[project.scripts]
+ocsc = "hydro_shortfall_ocsc.cli:main"
 
 [project.optional-dependencies]
 upstream = [

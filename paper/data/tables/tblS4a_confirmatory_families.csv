@@ -4,4 +4,4 @@ Family 2,Conformal PID,Equal-width $R_{95}^{\text{trunc}}$ (-30.0%),Pass,0.0060,
 Family 3,Gated-PID,"Risk, $\bar{W}$ & $\log(1+Z_H)$ NI",Pass,0.1648,0.0060,No,Regionally heterogeneous
 Family 4,Offline Dual-CRC,Width & $\text{Ex}_{1.5}$ (+0.0308 gap),Pass,0.1778,0.2298,No,Not significant (HUC & WY)
 Family 5,Binary 0–1 CP,Climate range & $R_{\max}$,Pass,0.1648,0.0060,No,Regionally heterogeneous
-Family 6,Capped Exponential,Tail $W$ & $\log(1+Z_H)$ NI,Pass,0.0719,0.0060,Yes,Regionally heterogeneous
+Family 6,Capped Exponential,Tail $W$ & $\log(1+Z_H)$ NI,Pass (pt.),0.0719,0.0060,Yes,Regionally heterogeneous

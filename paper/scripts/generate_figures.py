@@ -8,11 +8,15 @@ Reads frozen experiment summary JSON files and deterministic plotting caches:
   - experiments/exp001..exp005/results/*.json (frozen experiment outputs)
   - paper/data/plot_conus_basins.json (671 CAMELS-US coordinates, tiers, & SB-vs-DB deltas)
   - paper/data/plot_hydro_slices.json (real daily hydrograph slices for USGS 11224500 & 06447000)
+  - paper/data/reservoir_edss_exp006.json (50 ResOpsUS reservoirs, 1-5 d deterministic lead-time bounds)
+  - paper/data/plot_reservoir_edss_slice.json (W. Kerr Scott Dam July 2013 flood pre-release trajectory)
 
 Outputs:
   - paper/data/tables/tbl1_main_comparison.csv
   - paper/data/tables/tbl3_drought_loro_summary.csv
+  - paper/data/tables/tbl4_reservoir_edss.csv
   - paper/data/tables/tblS1_all38_methods.csv
+  - paper/data/tables/tblS1b_regime_breakdown.csv
   - paper/data/tables/tblS2_sensitivity_10x2.csv
   - paper/data/tables/tblS3_loro18_huc02.csv
   - paper/data/tables/tblS4a_confirmatory_families.csv
@@ -25,6 +29,8 @@ Outputs:
   - paper/figures/fig4_tightness_shock.{pdf,png}
   - paper/figures/fig5_drought_hydrographs.{pdf,png}
   - paper/figures/fig6_loro_delay.{pdf,png}
+  - paper/figures/fig7_software_reservoir_edss.{pdf,png}
+  - paper/figures/figS1_humid_snow_hydrographs.{pdf,png}
   - paper/figures/graphical_abstract.{pdf,png}
 """
 
@@ -182,7 +188,7 @@ MAIN_T1_NAMES = {
     "pid_risk_0.020": "Conformal PID (nominal budget)",
     "gpid_unclamped_0.015": "Gated-PID (unclamped)",
     "gpid_clamped_0.020": "Gated-PID (clamped, scorecaster 0.03)",
-    "off_dual_0.015_0.020": "Offline Dual-CRC (matched)",
+    "off_dual_0.015_0.020": "Offline Dual-CRC (0.015, 0.020)",
     "split_cp_basin": "Split-CP (per-basin, 90%)",
     "dtaci_01": "DtACI (0–1 coverage, 90%)",
     "capped_exp_k20": "Capped Exponential Envelope",
@@ -208,9 +214,9 @@ COMPONENT_DISPLAY_NAMES = {
     "H3.2": r"Nominal 5% $\bar{W}$ NI (unclamped)",
     "H3.3": r"Shock $\text{Ex}_{1.5}$ drop (clamped 0.05)",
     "H3.4": r"Shock 5% $\log(1+Z_H)$ NI (clamped 0.05)",
-    "H4.1": r"Matched-risk P95 $W$ reduction",
-    "H4.2": r"Matched-risk $\bar{W}$ reduction",
-    "H4.3": r"Matched-risk $\text{Ex}_{1.5}$ reduction",
+    "H4.1": r"Risk-constrained P95 $W$ reduction",
+    "H4.2": r"Risk-constrained $\bar{W}$ reduction",
+    "H4.3": r"Risk-constrained $\text{Ex}_{1.5}$ reduction",
     "H5.split_cp_basin.range": r"Climate range drop vs. Split-CP",
     "H5.split_cp_basin.rmax": r"Worst-tier $R_{\max}$ drop vs. Split-CP",
     "H5.dtaci_01.range": r"Climate range drop vs. DtACI",
@@ -230,9 +236,23 @@ COMPONENT_DISPLAY_NAMES = {
 # 2. Export Summary CSV Tables (Main Tables 1-2 & Supplement Tables S1-S6)
 # ---------------------------------------------------------------------------
 
+RES_EDSS_DISPLAY_NAMES = {
+    "raw_forecast": "Deterministic Point Forecast",
+    "db_ocsc_max": "DB-OCSC (Proposed)",
+    "sb_ocsc_0.020": "Single-Budget OCSC (budget 0.020)",
+    "sb_ocsc_0.015": "Single-Budget OCSC (budget 0.015)",
+    "pid_risk_0.020": "Conformal PID (budget 0.020)",
+    "gpid_unclamped_0.015": "Gated-PID (unclamped, budget 0.015)",
+    "p6_eq3_unproj": "Unprojected Mult.-Gate",
+    "off_dual_0.020_0.030": "Offline Dual-CRC (0.020, 0.030)",
+    "dtaci_01": "DtACI (0–1 coverage, 90%)",
+}
+
+
 def export_tables(e2_mm: dict, e2_cv: dict, e3_dw: dict, e3_q99: dict,
                   e4_te: dict, e4_lo: dict, e5_ms: dict, e5_sens: dict,
-                  e5_delay: dict, e5_ac: dict, hydro_diag: dict) -> None:
+                  e5_delay: dict, e5_ac: dict, hydro_diag: dict, e5_zh: dict,
+                  res_edss: dict) -> None:
     TABLES_DIR.mkdir(parents=True, exist_ok=True)
     mt = e2_mm["main_table"]
 
@@ -298,7 +318,9 @@ def export_tables(e2_mm: dict, e2_cv: dict, e3_dw: dict, e3_q99: dict,
          "+43.8% vs. gauged"),
         ("In-region telemetry lag ($n = 623$)", "1 d / 3 d delay",
          f"{e5_delay['nominal']['d1']['hf95']:.4f} / {e5_delay['nominal']['d3']['hf95']:.4f}",
-         "+1.07% / +2.12%"),
+         f"+{100.0 * (e5_delay['nominal']['d1']['hf95'] - e5_delay['nominal']['d0']['hf95']) / e5_delay['nominal']['d0']['hf95']:.2f}% / "
+         f"+{100.0 * (e5_delay['nominal']['d3']['hf95'] - e5_delay['nominal']['d0']['hf95']) / e5_delay['nominal']['d0']['hf95']:.2f}% "
+         f"(+{e5_delay['nominal']['d1']['delta_vs_d0']['q99_volume_abs_mm3']:,.0f} / +{e5_delay['nominal']['d3']['delta_vs_d0']['q99_volume_abs_mm3']:,.0f} " + r"$\text{Mm}^3$)"),
         (r"5-seed LSTM ($n = 623$, mean $\pm$ SD)", "Nominal / +35% shock",
          f"{e5_ms['repeated_measures_nominal']['methods_5seed_summary']['db_ocsc_max']['hf95_mean_across_5seeds']:.4f} "
          r"$\pm$ "
@@ -375,9 +397,11 @@ def export_tables(e2_mm: dict, e2_cv: dict, e3_dw: dict, e3_q99: dict,
             r"Nom. $R_{95}^{\text{trunc}}$": f"{r_nom['hf95']:.4f}",
             r"Nom. $Z_H$": f"{r_nom['hf95_untruncated']:.4f}",
             r"Nom. $\bar{W}$": f"{r_nom['mean_w']:.4f}",
+            r"Nom. $\text{Ex}_{1.5}$ (%)": f"{100.0 * r_nom['gated_exceed_1p5x_frac']:.2f}",
             r"Shk. $R_{95}^{\text{trunc}}$": f"{r_shk['hf95']:.4f}",
             r"Shk. $Z_H$": f"{r_shk['hf95_untruncated']:.4f}",
             r"Shk. $\bar{W}$": f"{r_shk['mean_w']:.4f}",
+            r"Shk. $\text{Ex}_{1.5}$ (%)": f"{100.0 * r_shk['gated_exceed_1p5x_frac']:.2f}",
         })
     with open(TABLES_DIR / "tblS2_sensitivity_10x2.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(s2_rows[0].keys()))
@@ -427,11 +451,14 @@ def export_tables(e2_mm: dict, e2_cv: dict, e3_dw: dict, e3_q99: dict,
             status = "Regionally heterogeneous"
         else:
             status = "Not significant (HUC & WY)"
+        pract_str = "Pass" if fv["practical_pass"] else "Fail"
+        if fid == "H6" and fv["practical_pass"] and not e5_zh["comparisons"]["H6_shock_vs_capped_exp_k20"]["raw_scale_5pct_noninferiority_ci_supported_both_dims"]:
+            pract_str = "Pass (pt.)"
         s4a_rows.append({
             "Family": flbl,
             "Comparator": comp_label,
             "Endpoint": endpoint,
-            "Pract.": "Pass" if fv["practical_pass"] else "Fail",
+            "Pract.": pract_str,
             r"Holm $p$ (HUC)": f"{fv['p_holm_huc']:.4f}",
             r"Holm $p$ (WY)": f"{fv['p_holm_wy']:.4f}",
             "95% CI > 0": "Yes" if fv["all_component_ci95_lo_gt_0"] else "No",
@@ -496,7 +523,7 @@ def export_tables(e2_mm: dict, e2_cv: dict, e3_dw: dict, e3_q99: dict,
     h0 = e1_prot["dev48_boundary_h0_diagnostics"]
     scen_labels = {
         "DGP-Comp-Match-H1": "Equal-width matched single-channel",
-        "DGP-Comp-Match-H41": "Matched-risk static width comparison",
+        "DGP-Comp-Match-H41": "Risk-constrained static width comparison",
         "DGP-Comp-NI": "Variance-stabilized non-inferiority",
         "DGP-IUT-LFC-H4": "Static-width intersection-union LFC",
         "DGP-IUT-LFC-H3": "Gated-PID intersection-union LFC",
@@ -516,6 +543,28 @@ def export_tables(e2_mm: dict, e2_cv: dict, e3_dw: dict, e3_q99: dict,
         w = csv.DictWriter(f, fieldnames=list(s6_rows[0].keys()))
         w.writeheader()
         w.writerows(s6_rows)
+
+    # --- Supplement Table S9: 50-Reservoir Multi-Horizon Coupled Operations ---
+    t4_rows = []
+    horizons_primary = res_edss["primary_cohort"]["horizons"]
+    for l_hor in (1, 3, 5):
+        h_dict = horizons_primary[f"L{l_hor}"]
+        for mkey, mlbl in RES_EDSS_DISPLAY_NAMES.items():
+            md = h_dict[mkey]
+            t4_rows.append({
+                "Horizon": f"{l_hor} d",
+                "Controller": mlbl,
+                r"$R_{95}^{\text{trunc}}$": f"{md['inflow_hf95']:.4f}",
+                r"$Z_H$": f"{md['inflow_hf95_untruncated']:.4f}",
+                r"$\bar{W}$": f"{md['inflow_mean_width_mm_d']:.3f}",
+                "Spill (Mm$^3$)": f"{md['total_uncontrolled_spill_mm3']:,.1f}",
+                "False Pre-Rel. (Mm$^3$)": f"{md['total_false_prerelease_mm3']:,.1f}",
+                "Supply Rel. (%)": f"{md['mean_volumetric_supply_reliability_pct']:.2f}",
+            })
+    with open(TABLES_DIR / "tbl4_reservoir_edss.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(t4_rows[0].keys()))
+        w.writeheader()
+        w.writerows(t4_rows)
 
 
 # ---------------------------------------------------------------------------
@@ -616,7 +665,9 @@ def make_fig1_study_map(conus_basins: list[dict]) -> None:
                  bbox=dict(boxstyle="round,pad=0.14", fc="#F2F8FC", ec=OI["blue"], lw=0.45, alpha=0.92),
                  zorder=8)
 
-    ax2.text(0.98, 0.04, "87.3% improved\n(543/622 basins)",
+    n_improved = sum(1 for d in deltas_v if d > 0.0)
+    pct_improved = 100.0 * n_improved / len(valid)
+    ax2.text(0.98, 0.04, f"{pct_improved:.1f}% improved\n({n_improved}/{len(valid)} basins)",
              transform=ax2.transAxes, ha="right", va="bottom", fontsize=5.6,
              fontweight="bold", color=OI["blue"],
              bbox=dict(boxstyle="round,pad=0.18", fc="white", ec=OI["blue"], lw=0.45, alpha=0.92),
@@ -639,7 +690,7 @@ def make_fig1_study_map(conus_basins: list[dict]) -> None:
 def make_fig2_operator(e1: dict) -> None:
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(7.2, 3.25), gridspec_kw={"width_ratios": [1.05, 1.15]})
 
-    theta = np.linspace(-1.08, 2.85, 440)
+    theta = np.linspace(-1.22, 2.85, 440)
     kappa = 1.0
     q_ratio = 0.50
     eps_ratio = 0.005
@@ -650,7 +701,7 @@ def make_fig2_operator(e1: dict) -> None:
     w_explicit_neg = np.where(theta < 0.0, np.maximum(-q_ratio, theta), w_piecewise_proj)
     w_pure_exp = (q_ratio + eps_ratio) * (np.exp(np.maximum(theta, 0.0)) - 1.0)
 
-    ax1.axvspan(-1.08, 0.0, color="#FDECE8", alpha=0.85, zorder=0)
+    ax1.axvspan(-1.22, 0.0, color="#FDECE8", alpha=0.85, zorder=0)
     ax1.axhline(0.0, color=OI["grey"], lw=0.7, ls=":")
     ax1.axvline(0.0, color=OI["dark"], lw=0.8, ls="--")
     ax1.axvline(kappa, color=OI["grey"], lw=0.8, ls="-.")
@@ -674,10 +725,10 @@ def make_fig2_operator(e1: dict) -> None:
     ax1.annotate("Exponential\nblow-up", xy=(2.52, 5.75), xytext=(1.88, 6.15),
                  arrowprops=dict(arrowstyle="->", color=OI["vermilion"], lw=0.85),
                  fontsize=6.6, color=OI["vermilion"], ha="center", va="center")
-    ax1.text(-0.54, 2.35, "Negative-state\nlockout zone\n" r"(cleared by $[\cdot]_+$)",
-             ha="center", va="center", fontsize=5.6, color="#A8321A",
+    ax1.text(-0.61, 2.35, "Negative-state\nlockout zone\n" r"(cleared by $[\cdot]_+$)",
+             ha="center", va="center", fontsize=6.6, color="#A8321A",
              bbox=dict(boxstyle="round,pad=0.14", fc="#FFF7F5", ec="none", alpha=0.88))
-    ax1.set_xlim(-1.08, 2.85)
+    ax1.set_xlim(-1.22, 2.85)
     ax1.set_ylim(-0.7, 7.5)
     ax1.set_xlabel(r"Effective control state $\theta_t = \max(\lambda_{b,t},\, w_t \lambda_{g,t})$")
     ax1.set_ylabel(r"Normalized signed margin $(U_t - \tilde{Q}_t) / S_b$")
@@ -886,10 +937,12 @@ def make_fig4_tightness(e5_lc: dict, e5_zh: dict) -> None:
 
     idx15 = hucs.index("15")
     ax2.scatter([idx15], [shk_vals[idx15]], color=OI["vermilion"], s=55, zorder=6, edgecolors=OI["dark"], lw=0.8)
-    ax2.annotate(f"Excluding HUC-15\n(Lower Colorado)\ndrops to +{shk_vals[idx15]:.2f}%",
-                 xy=(idx15, shk_vals[idx15]), xytext=(idx15 - 7.0, 1.25),
+    ax2.annotate(f"Excluding HUC-15 (Lower Colorado)\ndrops to +{shk_vals[idx15]:.2f}%",
+                 xy=(idx15 - 0.15, shk_vals[idx15] - 0.03), xytext=(6.8, 3.08),
+                 ha="center", va="center",
                  arrowprops=dict(arrowstyle="->", color=OI["vermilion"], lw=0.9),
-                 fontsize=6.4, color=OI["vermilion"], fontweight="bold")
+                 fontsize=6.0, color=OI["vermilion"], fontweight="bold",
+                 bbox=dict(boxstyle="round,pad=0.16", fc="white", ec=OI["vermilion"], lw=0.45, alpha=0.94))
 
     ax2.set_xticks(xh)
     ax2.set_xticklabels(hucs, fontsize=6.4, rotation=0)
@@ -951,8 +1004,8 @@ def make_fig5_drought_hydrographs(e3_dw: dict, e3_q99: dict, slices: dict) -> No
     ax_a2.fill_between(t1, lb_eq31, 0.0, where=(lb_eq31 < 0.0), color="#F9D9D2", alpha=0.85, zorder=0)
     ax_a2.plot(t1, lb_db1, color=OI["blue"], lw=1.4, label=r"DB-OCSC $\lambda_{b,t} \geq 0$", zorder=3)
     ax_a2.plot(t1, lb_eq31, color=OI["vermilion"], lw=1.2, ls="-.", label=r"Unproj. mult. $\lambda_{b,t}$", zorder=3)
-    ax_a2.text(30, -1.65, "Negative-state windup debt\n(locked below 0 through storm)",
-               ha="center", va="center", fontsize=5.4, color="#A8321A", fontweight="bold")
+    ax_a2.text(39.0, -1.25, "Negative-state windup debt\n(locked below 0 through storm)",
+               ha="center", va="center", fontsize=5.9, color="#A8321A", fontweight="bold")
     ax_a2.set_ylim(-3.55, 0.72)
     ax_a2.set_ylabel(r"State $\lambda_{b,t}$", fontsize=7.0)
     ax_a2.set_xlim(0, len(t1) - 1)
@@ -987,7 +1040,8 @@ def make_fig5_drought_hydrographs(e3_dw: dict, e3_q99: dict, slices: dict) -> No
 
     unflagged_q99 = [i for i in range(len(qo2)) if w2[i] <= 0 and qo2[i] > q99_2]
     dm_idx = max(unflagged_q99, key=lambda i: float(qo2[i]))
-    ax_b.annotate(r"$\Delta V_t = 10^{-3} A_b (Q_t - U_t)_+$" "\n(35.6 Mm³ core dual-miss,\n8–10 Oct unflagged)",
+    dm_vol_mm3 = 1e-3 * float(sl2["area_km2"]) * sum(max(0.0, float(qo2[i] - udb2[i])) for i in unflagged_q99)
+    ax_b.annotate(r"$\Delta V_t = 10^{-3} A_b (Q_t - U_t)_+$" f"\n({dm_vol_mm3:.1f} Mm³ core dual-miss,\n8–10 Oct unflagged)",
                   xy=(dm_idx, float(qo2[dm_idx]) - 0.14), xytext=(0.5, 1.66),
                   arrowprops=dict(arrowstyle="->", color=OI["vermilion"], lw=0.8),
                   fontsize=5.2, color="#A8321A", fontweight="bold",
@@ -1153,11 +1207,13 @@ def make_fig6_loro(e4_te: dict, e5_delay: dict) -> None:
         ax2.text(d_val, y_n - 0.005, f"{y_n:.4f}", ha="center", va="top", fontsize=6.2, color=OI["blue"])
         ax2.text(d_val, y_s + 0.005, f"{y_s:.4f}", ha="center", va="bottom", fontsize=6.2, color=OI["orange"])
 
-    ax2.annotate("+2.12% at 3-day lag\n(vs. +43.8% ungauged)",
-                 xy=(2.78, nom_d[-1] - 0.001), xytext=(1.30, 0.104),
+    d3_rel_pct = 100.0 * (nom_d[-1] - nom_d[0]) / nom_d[0]
+    d3_vol_mm3 = float(e5_delay["nominal"]["d3"]["delta_vs_d0"]["q99_volume_abs_mm3"])
+    ax2.annotate(f"+{d3_rel_pct:.2f}% risk (+{d3_vol_mm3:,.0f} Mm³ Q99)\nat 3-d lag vs. +43.8% ungauged",
+                 xy=(2.78, nom_d[-1] - 0.001), xytext=(1.42, 0.103),
                  arrowprops=dict(arrowstyle="->", color=OI["blue"], lw=0.9),
-                 fontsize=6.3, color=OI["blue"], fontweight="bold", ha="center", va="center",
-                 bbox=dict(boxstyle="round,pad=0.2", fc="white", ec="none", alpha=0.88))
+                 fontsize=6.0, color=OI["blue"], fontweight="bold", ha="center", va="center",
+                 bbox=dict(boxstyle="round,pad=0.18", fc="white", ec="none", alpha=0.88))
 
     ax2.set_xticks(lags)
     ax2.set_xticklabels(["0 d\n(real-time)", "1 d", "2 d", "3 d"], fontsize=7.0)
@@ -1204,20 +1260,20 @@ def make_figS1_humid_snow_hydrographs(slices: dict) -> None:
     pk_h = int(np.argmax(qoh))
     ax1.annotate(
         f"Storm peak covered\n(DB {udbh[pk_h]:.1f} vs. SB {usbh[pk_h]:.1f})",
-        xy=(pk_h, udbh[pk_h]), xytext=(max(2, pk_h - 38), 41.5),
+        xy=(pk_h, udbh[pk_h]), xytext=(max(2, pk_h - 39), 41.5),
         arrowprops=dict(arrowstyle="->", color=OI["blue"], lw=0.8),
-        fontsize=5.6, color=OI["blue"], fontweight="bold",
+        fontsize=6.0, color=OI["blue"], fontweight="bold",
         bbox=dict(boxstyle="round,pad=0.16", fc="white", ec=OI["blue"], lw=0.45, alpha=0.92),
         zorder=8,
     )
-    ax1.text(68.0, q95h + 1.1, r"$q_{95}^{\mathrm{cal}}$", fontsize=5.8, color=OI["grey"])
+    ax1.text(68.0, q95h + 1.1, r"$q_{95}^{\mathrm{cal}}$", fontsize=6.0, color=OI["grey"])
     ax1.set_xlim(0, len(th) - 1)
     ax1.set_ylim(-0.8, 50.0)
     ax1.set_xticks([0, 30, 61, 89])
     ax1.set_xticklabels(["Apr 1\n2012", "May 1", "Jun 1", "Jun 29"], fontsize=6.4)
     ax1.set_ylabel(r"Discharge (mm d$^{-1}$)", fontsize=7.5)
     ax1.set_title("(a) Humid Basin (USGS 02143040, NC; NSE = 0.80)", loc="left", fontsize=7.3)
-    ax1.legend(loc="upper right", fontsize=5.5, ncol=1, frameon=True, facecolor="white", framealpha=0.9, edgecolor="none")
+    ax1.legend(loc="upper right", fontsize=5.9, ncol=1, frameon=True, facecolor="white", framealpha=0.9, edgecolor="none")
 
     # Panel (b): Snow-Dominated Catchment USGS 13310700 (SF Salmon River, ID, HUC-17)
     ss = slices["snow_13310700"]
@@ -1244,30 +1300,255 @@ def make_figS1_humid_snow_hydrographs(slices: dict) -> None:
     pk_s = int(np.argmax(qos))
     ax2.annotate(
         "14-yr risk: 0.082 vs. 0.167 (SB)\n" r"at narrower $\bar{W}$ (0.32 vs. 0.34)",
-        xy=(pk_s, udbs[pk_s]), xytext=(1.5, 22.0),
+        xy=(pk_s, udbs[pk_s]), xytext=(1.2, 22.0),
         arrowprops=dict(arrowstyle="->", color=OI["blue"], lw=0.8),
-        fontsize=5.5, color=OI["blue"], fontweight="bold",
+        fontsize=6.0, color=OI["blue"], fontweight="bold",
         bbox=dict(boxstyle="round,pad=0.16", fc="white", ec=OI["blue"], lw=0.45, alpha=0.92),
         zorder=8,
     )
-    ax2.text(81.0, q95s + 0.45, r"$q_{95}^{\mathrm{cal}}$", fontsize=5.8, color=OI["grey"])
+    ax2.text(81.0, q95s + 0.45, r"$q_{95}^{\mathrm{cal}}$", fontsize=6.0, color=OI["grey"])
     ax2.set_xlim(0, len(ts) - 1)
     ax2.set_ylim(-0.4, 27.5)
     ax2.set_xticks([0, 16, 47, 77, 99])
     ax2.set_xticklabels(["Apr 15\n2010", "May 1", "Jun 1", "Jul 1", "Jul 23"], fontsize=6.4)
     ax2.set_ylabel(r"Discharge (mm d$^{-1}$)", fontsize=7.5)
     ax2.set_title("(b) Snowmelt Basin (USGS 13310700, ID; NSE = 0.84)", loc="left", fontsize=7.3)
-    ax2.legend(loc="upper right", fontsize=5.5, ncol=1, frameon=True, facecolor="white", framealpha=0.9, edgecolor="none")
+    ax2.legend(loc="upper right", fontsize=5.9, ncol=1, frameon=True, facecolor="white", framealpha=0.9, edgecolor="none")
 
     fig.tight_layout(w_pad=1.5)
     save_fig(fig, "figS1_humid_snow_hydrographs")
 
 
 # ---------------------------------------------------------------------------
+# 8c. Figure 7 (NEW): v1.1 Interoperable Software Architecture & 50-Reservoir Operations
+# ---------------------------------------------------------------------------
+
+def make_fig7_software_reservoir_edss(res_edss: dict, res_slice: dict) -> None:
+    fig = plt.figure(figsize=(7.2, 5.75))
+    outer = gridspec.GridSpec(
+        2, 2, figure=fig, height_ratios=[0.66, 1.32], width_ratios=[1.02, 1.08],
+        hspace=0.38, wspace=0.34
+    )
+
+    # --- Panel (a) Top Full-Width: Hydro-Shortfall-OCSC v1.1 Interoperable Architecture ---
+    ax_a = fig.add_subplot(outer[0, :])
+    ax_a.set_xlim(-0.012, 1.012)
+    ax_a.set_ylim(-0.02, 1.0)
+    ax_a.axis("off")
+    ax_a.set_title(
+        "(a) Hydro-Shortfall-OCSC v1.1 Stateful Streaming, CSDMS BMI 2.0 & Reservoir Coupling Architecture",
+        loc="left", fontsize=7.6, pad=4
+    )
+
+    boxes = [
+        (
+            0.005, 0.22, 0.205, 0.68, "#F2F8FC", OI["blue"],
+            "1. CalibrationArtifact",
+            "WY1991–2000 frozen rules\n"
+            r"Scale $S_b = q_{95}^{\mathrm{cal}} + c_0$" "\n"
+            "Discharge & precip. gates\n"
+            "Zero-snow auto-guard &\n"
+            "CRC bisection warm-starts"
+        ),
+        (
+            0.262, 0.22, 0.222, 0.68, "#EBF5FB", OI["blue"],
+            "2. OnlineShortfallController",
+            "Two-phase bound issuance\n"
+            "& delayed assimilation\n"
+            r"$O(d+1)$ telemetry ring buffer" "\n"
+            r"$[\cdot]_+$ anti-windup & $\max$-gate" "\n"
+            "SHA-256 JSON checkpoint"
+        ),
+        (
+            0.536, 0.22, 0.208, 0.68, "#F4FBF7", OI["green"],
+            "3. Interoperable Wrappers",
+            "41-method CSDMS BMI 2.0\n"
+            "(BmiDbOcsc 0-D / network)\n"
+            "CF-1.8 xarray NetCDF,\n"
+            "pandas & NeuralHydrology\n"
+            "adapters + CLI tools"
+        ),
+        (
+            0.796, 0.22, 0.199, 0.68, "#FFF7F2", OI["vermilion"],
+            "4. Reservoir Operations",
+            r"1–5 d upper bounds $U_{t+\ell|t}$" "\n"
+            r"Safe pre-release $\leq R_{\mathrm{safe}}$" "\n"
+            "Daily mass-balance routing\n"
+            "Spillway surcharge vs.\n"
+            "water-supply reliability"
+        ),
+    ]
+    for bx, by, bw, bh, fc, ec, title_txt, body_txt in boxes:
+        rect = mpatches.FancyBboxPatch(
+            (bx, by), bw, bh, boxstyle="round,pad=0.008,rounding_size=0.022",
+            facecolor=fc, edgecolor=ec, linewidth=1.15, zorder=2
+        )
+        ax_a.add_patch(rect)
+        ax_a.text(
+            bx + bw / 2.0, by + bh - 0.10, title_txt,
+            ha="center", va="center", fontsize=5.55, fontweight="bold", color=ec, zorder=3
+        )
+        ax_a.text(
+            bx + bw / 2.0, by + 0.285, body_txt,
+            ha="center", va="center", fontsize=5.45, color=OI["dark"], linespacing=1.22, zorder=3
+        )
+
+    arrow_xs = [(0.219, 0.253), (0.493, 0.527), (0.753, 0.787)]
+    arrow_lbls = ["Init", "Couple", "Bounds"]
+    for (x0, x1), albl in zip(arrow_xs, arrow_lbls):
+        ax_a.annotate(
+            "", xy=(x1, 0.55), xytext=(x0, 0.55),
+            arrowprops=dict(arrowstyle="->,head_width=0.20,head_length=0.22", color=OI["dark"], lw=1.15),
+            zorder=4
+        )
+        ax_a.text((x0 + x1) / 2.0, 0.615, albl, ha="center", va="bottom", fontsize=4.85, fontweight="bold", color=OI["dark"])
+
+    # Lagged telemetry feedback loop routed cleanly below Boxes 2-4
+    ax_a.plot([0.895, 0.895, 0.373], [0.21, 0.095, 0.095], color=OI["grey"], lw=0.9, ls="--", zorder=3)
+    ax_a.annotate(
+        "", xy=(0.373, 0.21), xytext=(0.373, 0.095),
+        arrowprops=dict(arrowstyle="->,head_width=0.18,head_length=0.20", color=OI["grey"], lw=0.9, ls="--"),
+        zorder=3
+    )
+    ax_a.text(
+        0.634, -0.01, r"Delayed observed inflow feedback $Q_{t-d}$ ($d = \ell \in \{1,\dots,5\}$ d)",
+        ha="center", va="bottom", fontsize=5.5, color=OI["grey"], style="italic"
+    )
+
+    # --- Panel (b) Bottom-Left: 50-Reservoir Multi-Horizon Spill vs. False Pre-Release ---
+    ax_b = fig.add_subplot(outer[1, 0])
+    hz = res_edss["primary_cohort"]["horizons"]
+    h_keys = ["L1", "L3", "L5"]
+
+    series_cfg = [
+        ("raw_forecast", "Point forecast (1, 3, 5 d)", OI["grey"], "X", "--", 1.15, 5.2),
+        ("dtaci_01", "DtACI (0–1, 90%)", OI["purple"], "^", ":", 1.2, 5.0),
+        ("sb_ocsc_0.020", "Single-Budget (0.020)", OI["orange"], "o", "--", 1.3, 4.8),
+        ("pid_risk_0.020", "Conformal PID (0.020)", OI["skyblue"], "s", ":", 1.25, 4.6),
+        ("off_dual_0.020_0.030", "Offline Dual-CRC", OI["green"], "D", "-.", 1.2, 4.4),
+        ("sb_ocsc_0.015", "Single-Budget (0.015)", "#B26B00", "v", "--", 1.25, 4.8),
+        ("gpid_unclamped_0.015", "Unclamped Gated-PID", "#882255", "P", ":", 1.2, 5.0),
+        ("db_ocsc_max", "DB-OCSC (Proposed)", OI["blue"], "*", "-", 1.9, 8.8),
+    ]
+    for mkey, lbl, col, mk, ls, lw, ms in series_cfg:
+        xs = [hz[hk][mkey]["total_false_prerelease_mm3"] / 1000.0 for hk in h_keys]
+        ys = [hz[hk][mkey]["total_uncontrolled_spill_mm3"] / 1000.0 for hk in h_keys]
+        zord = 8 if mkey == "db_ocsc_max" else 4
+        ax_b.plot(
+            xs, ys, color=col, marker=mk, ls=ls, lw=lw, ms=ms, zorder=zord,
+            markeredgecolor="white" if mkey == "db_ocsc_max" else "none",
+            markeredgewidth=0.45, label=lbl
+        )
+
+    for hk, h_lbl, off_xy in [("L1", "1 d", (-7.5, -0.17)), ("L3", "3 d", (-9.5, -0.17)), ("L5", "5 d", (-9.5, -0.15))]:
+        x_db = hz[hk]["db_ocsc_max"]["total_false_prerelease_mm3"] / 1000.0
+        y_db = hz[hk]["db_ocsc_max"]["total_uncontrolled_spill_mm3"] / 1000.0
+        ax_b.text(
+            x_db + off_xy[0], y_db + off_xy[1], f"DB {h_lbl}",
+            fontsize=5.7, fontweight="bold", color=OI["blue"]
+        )
+
+    sp_raw5 = hz["L5"]["raw_forecast"]["total_uncontrolled_spill_mm3"]
+    sp_db5 = hz["L5"]["db_ocsc_max"]["total_uncontrolled_spill_mm3"]
+    drop5_pct = 100.0 * (sp_raw5 - sp_db5) / sp_raw5
+    fp_sb3 = (hz["L3"]["sb_ocsc_0.015"]["total_false_prerelease_mm3"] - hz["L3"]["db_ocsc_max"]["total_false_prerelease_mm3"]) / 1000.0
+    ax_b.annotate(
+        f"−{drop5_pct:.1f}% spill at 5 d\n(−{(sp_raw5 - sp_db5)/1000.0:.2f}k Mm³ vs. raw)",
+        xy=(hz["L5"]["db_ocsc_max"]["total_false_prerelease_mm3"] / 1000.0, sp_db5 / 1000.0),
+        xytext=(24.0, 6.50),
+        arrowprops=dict(arrowstyle="->", color=OI["blue"], lw=0.85),
+        fontsize=5.55, fontweight="bold", color=OI["blue"],
+        bbox=dict(boxstyle="round,pad=0.16", fc="#F2F8FC", ec=OI["blue"], lw=0.45, alpha=0.94),
+        zorder=9
+    )
+    ax_b.annotate(
+        f"Tight 0.015 rules dump\n+{fp_sb3:.1f}k Mm³ false release (3 d)",
+        xy=(hz["L3"]["sb_ocsc_0.015"]["total_false_prerelease_mm3"] / 1000.0,
+            hz["L3"]["sb_ocsc_0.015"]["total_uncontrolled_spill_mm3"] / 1000.0),
+        xytext=(54.0, 7.82),
+        arrowprops=dict(arrowstyle="->", color="#882255", lw=0.8),
+        fontsize=5.3, color="#882255", ha="center",
+        bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="#882255", lw=0.4, alpha=0.92),
+        zorder=9
+    )
+    ax_b.set_xlim(-3.0, 105.0)
+    ax_b.set_ylim(6.30, 8.42)
+    ax_b.set_xlabel(r"Cumulative false pre-release ($10^3$ Mm$^3$)", fontsize=7.0)
+    ax_b.set_ylabel(r"Uncontrolled spillway surcharge ($10^3$ Mm$^3$)", fontsize=7.0)
+    ax_b.set_title("(b) 50-Reservoir Spill vs. False Pre-Release (1–5 d)", loc="left", fontsize=7.4)
+    ax_b.legend(loc="upper center", bbox_to_anchor=(0.48, -0.22), ncol=2, fontsize=5.35, columnspacing=0.6, handlelength=1.4)
+
+    # --- Panel (c) Bottom-Right: W. Kerr Scott Dam (NC) July 2013 3-d Flood Pre-Release ---
+    sub_c = gridspec.GridSpecFromSubplotSpec(2, 1, subplot_spec=outer[1, 1], height_ratios=[1.15, 1.0], hspace=0.12)
+    ax_c1 = fig.add_subplot(sub_c[0])
+    ax_c2 = fig.add_subplot(sub_c[1], sharex=ax_c1)
+
+    t_c = np.arange(len(res_slice["dates"]))
+    v_cons = float(res_slice["spec"]["v_cons_mm3"])
+    v_max = float(res_slice["spec"]["v_max_mm3"])
+    inflow_c = np.asarray(res_slice["inflow_obs_mm3_d"], dtype=float)
+    m_raw = res_slice["methods"]["raw_forecast"]
+    m_db = res_slice["methods"]["db_ocsc_max"]
+    m_dt = res_slice["methods"]["dtaci_01"]
+
+    ax_c1.axhspan(v_cons, v_max, color="#FDECE8", alpha=0.55, zorder=0)
+    ax_c1.axhline(v_max, color=OI["vermilion"], ls="--", lw=0.8, zorder=1)
+    ax_c1.axhline(v_cons, color=OI["grey"], ls=":", lw=0.8, zorder=1)
+    ax_c1.plot(t_c, m_raw["storage_end_mm3"], color=OI["grey"], ls="--", lw=1.2, label="Point forecast", zorder=3)
+    ax_c1.plot(t_c, m_dt["storage_end_mm3"], color=OI["purple"], ls=":", lw=1.2, label="DtACI (90%)", zorder=3)
+    ax_c1.plot(t_c, m_db["storage_end_mm3"], color=OI["blue"], ls="-", lw=1.55, label="DB-OCSC (3 d)", zorder=4)
+
+    st_raw_pre = float(m_raw["storage_end_mm3"][10])
+    st_db_pre = float(m_db["storage_end_mm3"][10])
+    ax_c1.annotate(
+        f"Safe pre-evacuation\n({st_db_pre:.1f} vs. {st_raw_pre:.1f} Mm³)",
+        xy=(10, st_db_pre), xytext=(0.6, 63.0),
+        arrowprops=dict(arrowstyle="->", color=OI["blue"], lw=0.8),
+        fontsize=5.4, fontweight="bold", color=OI["blue"],
+        bbox=dict(boxstyle="round,pad=0.15", fc="white", ec=OI["blue"], lw=0.45, alpha=0.92),
+        zorder=7
+    )
+    ax_c1.text(29.8, v_max + 0.9, r"$V_{\max}$ (83.1)", ha="right", va="bottom", fontsize=5.3, color=OI["vermilion"])
+    ax_c1.text(17.5, v_cons + 1.1, r"$V_{\mathrm{cons}}$ (51.2)", ha="center", va="bottom", fontsize=5.3, color=OI["grey"])
+    ax_c1.set_ylim(37.5, 88.8)
+    ax_c1.set_ylabel(r"Storage (Mm$^3$)", fontsize=6.9)
+    ax_c1.set_title("(c) W. Kerr Scott Dam (NC, 3 d): July 2013 Flood", loc="left", fontsize=7.4)
+    ax_c1.legend(loc="lower right", fontsize=5.3, frameon=True, facecolor="white", framealpha=0.9, edgecolor="none")
+    plt.setp(ax_c1.get_xticklabels(), visible=False)
+
+    sp_raw_arr = np.asarray(m_raw["uncontrolled_spill_mm3_d"], dtype=float)
+    sp_dt_arr = np.asarray(m_dt["uncontrolled_spill_mm3_d"], dtype=float)
+    sp_db_arr = np.asarray(m_db["uncontrolled_spill_mm3_d"], dtype=float)
+    ax_c2.plot(t_c, inflow_c, color="#111111", lw=1.15, label=r"Obs. inflow $I_t$", zorder=3)
+    ax_c2.bar(t_c - 0.22, sp_raw_arr, width=0.25, color=OI["vermilion"], alpha=0.85, label="Spill (point)", zorder=4)
+    ax_c2.bar(t_c + 0.03, sp_dt_arr, width=0.22, color=OI["purple"], alpha=0.82, label="Spill (DtACI)", zorder=4)
+    ax_c2.bar(t_c + 0.26, sp_db_arr, width=0.25, color=OI["blue"], alpha=0.92, label="Spill (DB-OCSC)", zorder=5)
+
+    pk_idx = int(np.argmax(sp_raw_arr))
+    pk_drop = 100.0 * (sp_raw_arr[pk_idx] - sp_db_arr[pk_idx]) / sp_raw_arr[pk_idx]
+    ax_c2.annotate(
+        f"Peak spill −{pk_drop:.1f}%\n({sp_raw_arr[pk_idx]:.2f} → {sp_db_arr[pk_idx]:.2f} Mm³ d⁻¹)",
+        xy=(pk_idx + 0.26, sp_db_arr[pk_idx] + 0.4), xytext=(17.2, 13.6),
+        arrowprops=dict(arrowstyle="->", color=OI["blue"], lw=0.85),
+        fontsize=5.4, fontweight="bold", color=OI["blue"],
+        bbox=dict(boxstyle="round,pad=0.15", fc="#F2F8FC", ec=OI["blue"], lw=0.45, alpha=0.94),
+        zorder=8
+    )
+    ax_c2.set_xlim(-0.6, len(t_c) - 0.4)
+    ax_c2.set_ylim(0.0, 21.8)
+    ax_c2.set_xticks([0, 10, 15, 22, 30])
+    ax_c2.set_xticklabels(["Jun 20\n2013", "Jun 30", "Jul 5", "Jul 12", "Jul 20"], fontsize=6.1)
+    ax_c2.set_ylabel(r"Flow / Spill (Mm$^3$ d$^{-1}$)", fontsize=6.9)
+    ax_c2.legend(loc="upper center", bbox_to_anchor=(0.48, -0.26), ncol=2, fontsize=5.35, columnspacing=0.6, handlelength=1.3)
+
+    save_fig(fig, "fig7_software_reservoir_edss")
+
+
+# ---------------------------------------------------------------------------
 # 9. Graphical Abstract (Elsevier >= 1328 x 531 px @ >= 300 dpi landscape)
 # ---------------------------------------------------------------------------
 
-def make_graphical_abstract(conus_basins: list[dict], slices: dict, e2_mm: dict, e2_cv: dict, e5_ms: dict) -> None:
+def make_graphical_abstract(conus_basins: list[dict], slices: dict, e2_mm: dict, e2_cv: dict, e5_ms: dict, e5_delay: dict) -> None:
     fig = plt.figure(figsize=(9.3, 3.85))
     gs = gridspec.GridSpec(
         1, 3, figure=fig, width_ratios=[1.02, 1.15, 1.08],
@@ -1303,8 +1584,8 @@ def make_graphical_abstract(conus_basins: list[dict], slices: dict, e2_mm: dict,
     ax1.axis("off")
     ax1.text(0.5, -0.05,
              "CAMELS-US (48 design + 623 blind basins, 18 HUC-02)\n"
-             "Hydro-Shortfall-OCSC v1.0: 2-state Python post-processor\n"
-             "Anti-windup, linear-tail & zero-snow safeguards; 1–3 d lag robust",
+             "Hydro-Shortfall-OCSC v1.1: BMI 2.0 & stateful streaming\n"
+             "50 ResOpsUS reservoirs (1–5 d pre-release) & 1–3 d lag audits",
              transform=ax1.transAxes, ha="center", va="top", fontsize=5.8, color="#333333",
              bbox=dict(boxstyle="round,pad=0.22", fc="#F7F9FB", ec="#C8D1DA", lw=0.5))
 
@@ -1378,13 +1659,16 @@ def make_graphical_abstract(conus_basins: list[dict], slices: dict, e2_mm: dict,
     ax3.axvline(db_w, color=OI["blue"], lw=0.65, ls=":", alpha=0.6)
     ax3.annotate("", xy=(db_w, db_r + 0.004), xytext=(db_w, y_pid_interp),
                  arrowprops=dict(arrowstyle="<->", color=OI["blue"], lw=1.05))
-    ax3.text(db_w + 0.08, 0.163,
-             "−27.3% vs. Single-Budget\n−30.0% vs. Conformal PID\n0% lockout (2,135 shifts)\n+1.1–2.1% at 1–3 d lag",
-             fontsize=5.4, fontweight="bold", color=OI["blue"], va="center",
+    d1_rel = 100.0 * (e5_delay["nominal"]["d1"]["hf95"] - db_r) / db_r
+    d3_rel = 100.0 * (e5_delay["nominal"]["d3"]["hf95"] - db_r) / db_r
+    d3_vol = float(e5_delay["nominal"]["d3"]["delta_vs_d0"]["q99_volume_abs_mm3"])
+    ax3.text(0.86, 0.186,
+             f"−27.3% vs. Single-Budget\n−30.0% vs. Conformal PID\n0% lockout (2,135 shifts)\n+{d1_rel:.1f}–{d3_rel:.1f}% risk (+{d3_vol:,.0f} Mm³)\nat 1–3 d telemetry lag",
+             fontsize=5.1, fontweight="bold", color=OI["blue"], va="center", ha="left",
              bbox=dict(boxstyle="round,pad=0.18", fc="#F2F8FC", ec=OI["blue"], lw=0.45))
 
-    ax3.set_xlim(0.18, 1.62)
-    ax3.set_ylim(0.088, 0.270)
+    ax3.set_xlim(0.18, 1.64)
+    ax3.set_ylim(0.086, 0.282)
     ax3.set_xlabel(r"Mean safety-margin width $\bar{W}$ (mm d$^{-1}$)", fontsize=6.8)
     ax3.set_ylabel(r"Flood-shortfall risk $R_{95}^{\mathrm{trunc}}$", fontsize=6.8)
     ax3.legend(loc="upper right", fontsize=5.4, frameon=True, facecolor="white", framealpha=0.9, edgecolor="none")
@@ -1413,17 +1697,20 @@ def main() -> None:
     conus_basins = load_json("paper/data/plot_conus_basins.json")
     slices = load_json("paper/data/plot_hydro_slices.json")
     hydro_diag = load_json("paper/data/hydro_diagnostics_summary.json")
+    res_edss = load_json("paper/data/reservoir_edss_exp006.json")
+    res_slice = load_json("paper/data/plot_reservoir_edss_slice.json")
 
-    export_tables(e2_mm, e2_cv, e3_dw, e3_q99, e4_te, e4_lo, e5_ms, e5_sens, e5_delay, e5_ac, hydro_diag)
+    export_tables(e2_mm, e2_cv, e3_dw, e3_q99, e4_te, e4_lo, e5_ms, e5_sens, e5_delay, e5_ac, hydro_diag, e5_zh, res_edss)
     make_fig1_study_map(conus_basins)
     make_fig2_operator(e1)
     make_fig3_pareto(e2_mm, e2_cv, e5_ms)
     make_fig4_tightness(e5_lc, e5_zh)
     make_fig5_drought_hydrographs(e3_dw, e3_q99, slices)
     make_fig6_loro(e4_te, e5_delay)
+    make_fig7_software_reservoir_edss(res_edss, res_slice)
     make_figS1_humid_snow_hydrographs(slices)
-    make_graphical_abstract(conus_basins, slices, e2_mm, e2_cv, e5_ms)
-    print("✓ Generated 10 CSV tables in paper/data/tables/ and 6 main + 1 supp figures + graphical abstract (PDF+PNG) in paper/figures/")
+    make_graphical_abstract(conus_basins, slices, e2_mm, e2_cv, e5_ms, e5_delay)
+    print("✓ Generated 11 CSV tables in paper/data/tables/ and 7 main + 1 supp figures + graphical abstract (PDF+PNG) in paper/figures/")
 
 
 if __name__ == "__main__":

@@ -1,11 +1,11 @@
 Dimension,Null Scenario,Rejections,Emp. Rate,Clopper–Pearson 95% CI
 HUC-02,Equal-width matched single-channel,1/200,0.005,"[0.0001, 0.0275]"
-HUC-02,Matched-risk static width comparison,0/200,0.000,"[0.0000, 0.0183]"
+HUC-02,Risk-constrained static width comparison,0/200,0.000,"[0.0000, 0.0183]"
 HUC-02,Variance-stabilized non-inferiority,3/200,0.015,"[0.0031, 0.0432]"
 HUC-02,Static-width intersection-union LFC,0/200,0.000,"[0.0000, 0.0183]"
 HUC-02,Gated-PID intersection-union LFC,0/200,0.000,"[0.0000, 0.0183]"
 WY-block,Equal-width matched single-channel,0/200,0.000,"[0.0000, 0.0183]"
-WY-block,Matched-risk static width comparison,0/200,0.000,"[0.0000, 0.0183]"
+WY-block,Risk-constrained static width comparison,0/200,0.000,"[0.0000, 0.0183]"
 WY-block,Variance-stabilized non-inferiority,4/200,0.020,"[0.0055, 0.0504]"
 WY-block,Static-width intersection-union LFC,0/200,0.000,"[0.0000, 0.0183]"
 WY-block,Gated-PID intersection-union LFC,7/200,0.035,"[0.0142, 0.0708]"
